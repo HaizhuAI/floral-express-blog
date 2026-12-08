@@ -1,97 +1,71 @@
 -- Auto-generated seed from synchronized Notion / HaizhuAI editorial archive
-INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('haizhuai-is-now-live-floral-express', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 10', 'HaizhuAI Is Now Live：花店列车换季全屏品牌站与脱敏 MCP 工作台实录', '从 Veo 3.1 四季花店列车匀速推进镜头，到花体衬线与无衬线混排的四段滚动文案、全局动态交互引擎，再到 Windows DPAPI 加密封存的本地 MCP 工作台与 Notion + Cloudflare 边缘博客全链路复盘。', 'Spring', 'Editorial', 'Published', 1, '2026-12-08', 4, '/media/poster-spring.jpg', 'HaizhuAI', '["AI Office","Video AI","UI/UX","Cloudflare","Notion","MCP"]', '一节稳步向前推进的复古花店列车，是我们为 **HaizhuAI** 打造的第一期发刊号。从单镜头四季切换的电影背景，到克制留白的四段滚动文案、可拖拽四季对比幕布、全局季节光尘画布与 `⌘K` 快捷命令面板，再到零密钥暴露的本地 MCP 工作台插件，这篇文章完整记录了整套作品的设计思路、提示词结构与工程实现。
+INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('haizhuai-ios-liquid-glass-redesign', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 10', 'HaizhuAI 2.0：纯白苹果灰与异频弹簧重构 iOS 液态玻璃站', '参考 @VaneAILab 五步量化工作流，彻底删除深色霓虹与装饰噪点：以 #FFFFFF / #EFEFF4 交替、32/40/48px 控件三档、X/Y 异频弹簧与一组件一动词重构 HaizhuAI 资讯 SaaS 落地页与 60fps 演示视频。', 'Spring', 'Design Craft', 'Published', 1, '2026-12-09', 4, '/media/haizhuai-cover-liquid.jpg', 'HaizhuAI', '["UI/UX","Video AI","Cloudflare","Notion","MCP"]', '做苹果风 UI 与动效时，**告诉模型删什么，往往比告诉它加什么更重要。** 参考 X 博主 **@VaneAILab（不叫韦恩）** 的实操长文《[怎么让 Gemini 4 Neon 做出苹果风的 UI 动效](https://x.com/VaneAILab/status/2130228591401251178)》，我们彻底摒弃了深色背景、霓虹光晕与炫技式技术读数，为 **HaizhuAI** 重构了一套纯白高调、遵循真实物理弹簧方程的 **iOS Liquid Glass 沉浸式资讯与文章平台**。
 
-![春季车厢：粉白绣球与黄铜扶手围绕居中赭黄色车门](/media/poster-spring.jpg)
-*图 1：春季车厢关键帧（16:9 对称一点透视，居中哑光赭黄色车门作为视觉锚点）。*
-
----
-
-## 一、导演提示词：为什么以“黄色车门”居中锚定？
-
-很多 AI 视频做全屏网页背景时容易让人头晕，根本原因不是分辨率不够，而是**缺乏稳定的视觉锚点**与**镜头速度忽快忽慢**。我们将中文原版构想拆解为四项硬约束：
-
-1. **稳定一点透视**：相机严格沿车厢中轴匀速向前推进（steady forward dolly shot），杜绝左右摇晃与急停。
-2. **单一居中锚点**：远端一扇哑光赭黄色滑门始终锁定画面正中，让叠加在前景的超大标题自然获得构图平衡。
-3. **随空间推进的自然换季**：春夏的粉白绣球、蕨类与尤加利 → 秋季的金黄菊花、干麦穗与银杏叶 → 冬季的覆霜白枝与淡色铁筷子花，色温随车厢纵深缓缓过渡。
-4. **纯净无文字底片**：严格禁止画面出现站牌文字、水印与人物，把全部阅读焦点留给网页排版。
-
-> 镜头以稳定匀速向前推进，穿过一节复古地铁车厢内部；车厢座椅、扶手、车顶被茂密鲜花与绿植填满，黄色车门居中作为视觉锚点；柔和自然光，浅景深，电影感。随镜头推进花卉换季：从春夏的粉白绣球与绿植，过渡到秋季金黄色花束，再到冬季覆霜的白色花枝。写实、高级、氛围感强，无文字。
-
-![夏季玻璃穹顶花房车厢](/media/plate-summer.jpg)
-*图 2：夏季车厢剧照，拱形天窗与翠绿蕨类让画面保持通透呼吸感。*
+![HaizhuAI 3×2 纯白苹果灰液态玻璃 60fps 动效画廊](/media/haizhuai-motion-poster.jpg)
+*图 1：纯白 `#FFFFFF` 与苹果浅灰 `#EFEFF4` 交替的 3×2 iOS 26 液态玻璃 60fps 动效画廊（每格 640×540，总 1920×1080）。*
 
 ---
 
-## 二、四段滚动叙事与排版纪律
+## 一、先把所有「炫技噪点」全部删掉
 
-打开首页首屏（`y = 0`），全屏视频直接贴边铺满整个视口，导航栏以无边框透明态浮于画面之上。当访问者向下滚动穿过 `380vh` 的固定影片轨道时，四段文字区块经由 `requestAnimationFrame` 驱动依次平滑淡入淡出：
+很多 AI 生成的玻璃拟态页面显得廉价，不是折射算法不够强，而是画面在拼命证明“我很复杂”：
 
-| 幕次 | 季节氛围 | 主句 | 叙事落点 |
-| :--- | :--- | :--- | :--- |
-| **Act I** | 春 · 绣球 | `Haizhu AI IS NOW Live` | 花体斜体衬线与极细无衬线混排主视觉 |
-| **Act II** | 夏 · 蕨类 | `Work blooms where noise recedes.` | 把繁杂工具与提示词整理为安静工作流 |
-| **Act III** | 秋 · 麦穗 | `Every draft matures in season.` | 以 Notion 为唯一稿库，边缘网络即时送达 |
-| **Act IV** | 冬 · 霜枝 | `Private keys stay beneath the frost.` | 密钥封存于本机加密库，与 AI 上下文彻底隔离 |
+- 深黑底色上强塞霓虹蓝紫绿光晕
+- 背景铺满工程网格线与四角十字准星
+- 角落堆叠 `STRETCH 116%`、`GAP 0PX` 等虚假等宽技术读数
+- 按钮背后硬塞彩色斜条纹以证明透明折射
 
-整站严格遵守两套字体与三阶正文字号：
-
-- **花体衬线（Cormorant Garamond + 宋体衬线回退）**：承担 `AI`、`Live` 与章节标题的情绪张力。
-- **几何无衬线（Plus Jakarta Sans + 中文无衬线回退）**：承担 `Haizhu`、`IS NOW`、正文段落与导航链接的秩序感，数字列统一开启 `tabular-nums`。
-- **零装饰噪点**：不堆叠无意义的胶囊标签、眉题 kicker、虚假呼吸灯或套娃卡片边框，所有层级仅靠留白、明度与 `1px` 细线拉开。
-
-![冬季绿丝绒座椅与覆霜白枝车厢](/media/plate-winter.jpg)
-*图 3：冬季车厢剧照，冷冽天光穿过车门玻璃窗，与前景霜枝形成克制对比。*
+苹果的视觉克制恰恰相反：**删到不能再删。** 我们在 `DESIGN.md` 中直接写死反向约束：只保留纯白 `#FFFFFF` 与 iOS 系统浅灰 `#EFEFF4` 交替，让每一颗凸面液态玻璃控件在充足留白中自然投下干净柔和的冷灰漫反射阴影。
 
 ---
 
-## 三、脱敏 MCP 工作台插件：让模型永远读不到 API Key
+## 二、把「液体感」全部写成精确数字
 
-为了在后续所有 Antigravity 项目中安全复用生图与视频模型，我们将三组接口封装为全局本地插件 **`haizhu-media-workbench`**，并采用四层隔离机制：
+“高级一点、有苹果味、像液体”这类形容词每次都会被不同理解，但**物理参数不会说谎**。HaizhuAI 2.0 的整套交互引擎直接由以下量化规范驱动：
 
-```text
-Antigravity Agent
-  │  仅传递不透明别名：studio-image-a / studio-image-b / studio-video-a
-  ▼
-MCP Stdio Server (server/mcp_server.mjs)
-  │  仅在发请求瞬间于内存中解封凭证
-  ▼
-Windows DPAPI Vault (%LOCALAPPDATA%\HaizhuMediaWorkbench\vault.dpapi)
-  │  CurrentUser 加密 + 256-bit 随机盐 + 严格用户 ACL
-  ▼
-Literal + Regex Redactor
-  │  清洗一切 Key / Bearer / URL / IP / 签名下载链接
-  ▼
-仅返回 { ok, profile, model, savedPath, bytes, durationMs }
-```
-
-需要新增或轮换密钥时，人类开发者无需在聊天窗口粘贴任何明文，直接运行本地只写工作台（`http://127.0.0.1:47891`）或交互式 PowerShell 命令行即可完成加密封存：
-
-```powershell
-# 交互式隐藏输入封存密钥
-powershell -ExecutionPolicy Bypass -File .\scripts\vault_helper.ps1 -Action interactive
-
-# 或启动本地人类专用只写工作台 Web UI
-node .\server\workbench_ui.mjs
-```
+| 规范维度 | 精确数值 | 作用 |
+| :--- | :--- | :--- |
+| **背景交替色** | `#FFFFFF` / `#EFEFF4` | 消除深色霓虹依赖，拉开控件层次 |
+| **系统主色 / 正文色** | `#3291FF` / `#1D1D1F` | 按钮、滑块轨道、输入光标与 WCAG AA 高对比正文 |
+| **语义确认绿** | `#34C759` | 仅用于开关 `ON` 与 `✓ Done` 完成反馈 |
+| **控件高度三档** | `32px / 40px / 48px` | 统一全站胶囊按钮、选项卡与搜索栏比例 |
+| **最小玻璃间距** | `≥ 8px`（粘连 `< 6px`） | 防止独立按钮误粘连；仅在液态融合实验区演示桥接 |
+| **按压弹簧** | `ω = 16, ζ = 0.6` | 干脆的指尖下压回弹 |
+| **X / Y 异频悬停弹簧** | X: `ω=17, ζ=0.42` · Y: `ω=12, ζ=0.34` | 横纵晃动错拍，产生液体而非硬橡皮的阻尼感 |
 
 ---
 
-## 四、Notion 数据库 + Cloudflare 边缘架构
+## 三、一个组件，只配一个动词
 
-博客采用 **Notion Database 作为内容源**，结合 Cloudflare 全家桶提供全球低延迟访问：
+在首页的 **3×2 纯白/苹果灰液态玻璃动效画廊** 与同步导出的 **60fps 1080p 无缝循环演示视频** 中，每个原生 iOS 控件都严格克制为**单一交互动词**：
 
-- **Cloudflare Workers**：承载全栈 API（`/api/posts`、`/api/posts/:slug`、`/api/meta`、`/api/notes`、`/api/sync/notion`）、RSS 2.0（`/rss.xml`）、Sitemap（`/sitemap.xml`）与动态 OpenGraph 元信息注入。
-- **Cloudflare D1**：存储从 Notion 同步的文章元数据、完整 Markdown 正文、同步日志以及读者留言。
-- **Cloudflare R2**：托管全屏循环 `floral-express-loop.mp4`、滚动录屏成片 `floral-express-showcase.mp4`、四季 2K 剧照与文章配图，完整支持 HTTP `Range` 206 分段流式播放与不可变强缓存。
+1. **Switch · 翻过去**：`#E5E5EA → #34C759` 胶囊翻转，白色 `|` 标识配半透明高光玻璃球（同时真实控制全站 Web Audio 轻触音效）。
+2. **Tabs · 滑过去**：分段选项卡内悬浮白色凸面玻璃块，按真实速度微幅横向拉伸后平稳落位。
+3. **Slider · 放大成透镜**：按住或拖动 `#3291FF` 滑块时，滑钮放大为椭圆光学玻璃透镜，内部实时折射蓝色进度条并泛出 `#5AC8FA` 青色边缘高光。
+4. **Action · 融回去**：`Save Issue` 与 `✓ Done` 在同一颗白玻璃胶囊内丝滑形变回弹。
+5. **Button · 异频弹簧**：`#3291FF` 液态蓝玻璃按钮搭载 X/Y 异频二阶弹簧方程，指针掠过时如水膜般柔和晃动。
+6. **Search · 捏出清除**：输入任意字符的瞬间，右侧以 `10px` 间距（`≥ 8px`）“捏”出一颗独立的圆形玻璃 `×` 清除按钮。
 
-![秋季金黄菊花与干麦穗车厢](/media/plate-autumn.jpg)
-*图 4：秋季车厢剧照，暖金色午后光线贯穿整个复古地铁走廊。*
+> 你可以直接在首页 `#motion` 板块实时把玩全部 6 个控件，也可以在 `Bounce`（同频）与 `Liquid`（X/Y 异频）对比卡片、以及 `Copy / Share` 间距滑块中亲手把两颗按钮拉近到 `< 6px` 观察 SVG 液态桥接效果。
 
 ---
 
-## 五、开源与复刻
+## 四、先看关键帧，再渲染 60fps 视频
 
-完整前端源码、Cloudflare Worker 配置、`DESIGN.md` 设计系统规范、脱敏版 MCP 工作台插件源码与 1080p 滚动录屏流程均已同步至 GitHub 仓库，所有密钥均已剔除，可一键复刻并部署到你自己的 Cloudflare 与 Notion 空间。', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+按照五步工作流（**给参考 → 写成数字 → 说不要什么 → 先看截图 → 短反馈迭代**），我们在导出 `haizhuai-liquid-glass-60fps.mp4` 时先做两件事：
+
+- **先验算分辨率**：3 列 × `640px` 宽 = `1920px`，2 行 × `540px` 高 = `1080px`，精确对应标准 16:9，避免比例错位或黑边。
+- **先抓 6 张关键帧肉眼复核**：确认零边缘重影、零字距裁切、开关落位干净后，再以确定性时间步 `window.__setTime(t)` 渲染 360 帧并经 FFmpeg 封装为 `60fps H.264 faststart` 无缝循环成片。
+
+---
+
+## 五、全站底层：Notion + Cloudflare + 脱敏 MCP 工作台
+
+- **Notion Database**：作为唯一文章编排库（`HaizhuAI Journal · Floral Express DB`），支持 CSV 一键合并与 `POST /api/sync/notion` 在线同步。
+- **Cloudflare Workers + D1 + R2**：托管全部 API、全文阅读器动态 OpenGraph、RSS 2.0、留言表与 HTTP `Range 206` 视频流媒体。
+- **haizhu-media-workbench（Antigravity 本地插件）**：生图与视频模型密钥均经 **Windows DPAPI (`CurrentUser`) + 256-bit 随机盐** 封存于本机，Agent 全程仅通过 `studio-image-a`、`studio-image-b`、`studio-video-a` 不透明别名调用，永不接触明文凭证。
+
+*致谢参考：[不叫韦恩 @VaneAILab 原帖](https://x.com/VaneAILab/status/2130228591401251178) · [dinggao.design](https://dinggao.design/) · [dinggao-ui](https://github.com/VaneAi888/dinggao-ui)*', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
 INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('qwenwork-5-workflows-guide', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 09', '别再通宵改 PPT 了！千问办公 5 套高效实战指令，新客顺手领 1 个月 VIP', '整理 5 套可直接套用的千问办公高频指令模板：会议纪要转 PPT、杂乱表格清洗、长合同核查、一句话做网页与浏览器自动巡检，附最新下载直链与首月 VIP 领取指南。', 'Spring', 'AI Workflows', 'Published', 0, '2026-12-08', 4, '/media/articles/qwenwork-5-workflows-guide/cover.jpg', 'HaizhuAI', '["AI Office","Workflow","Agents"]', '很多人装了 AI 办公软件，打开后对着输入框发呆三分钟，最后还是问了一句“帮我润色这段话”，关掉窗口继续通宵手动调 PPT、算 Excel、翻几十页 PDF。
 
 问题不在工具不够强，而在于**把能直接交付文件的桌面 Agent，当成了普通聊天框**。
@@ -194,7 +168,7 @@ https://qwenwork.cn/download?utm_source=rentuibang&utm_content=banner2135
 
 > **活动与推广说明**：本文包含千问办公官方域名（`qwenwork.cn`）推广下载直链。首月 VIP 领取资格、名额截止时间、积分额度及限时免费模型名单均以官方客户端实时页面规则为准；合同审查等专业内容建议结合人工复核。
 
-**收藏这 5 套指令，下回要赶 PPT 或合报表时直接拿来套用。** 长按上方黑色代码框即可复制最新下载直链。', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+**收藏这 5 套指令，下回要赶 PPT 或合报表时直接拿来套用。** 长按上方黑色代码框即可复制最新下载直链。', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
 INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('manus-hk-100k-credits-guide', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 08', '速冲！Manus 香港「今日 App」免费领 10 万积分，约值 500 美元（附 AI 设计实操攻略）', '庆祝登顶香港 App Store 今日 App，Manus 限时 72 小时面向香港地区新老用户免费送 100,000 积分（12 月 10 日 17:00 截止），附领取步骤与 Design View 2K 视觉出图攻略。', 'Autumn', 'Design Craft', 'Published', 0, '2026-12-08', 5, '/media/articles/manus-hk-100k-credits-guide/01-design-view-studio.jpg', 'HaizhuAI', '["AI Office","UI/UX","Agents"]', '年底最大的一波 AI Agent 与 AI 设计算力羊毛来了。
 
 为了庆祝 **Manus** 拿下香港 App Store **「今日 App」（App of the Day）** 推荐，官方上线了 **限时 72 小时** 的香港地区专属线上活动：**新老用户均可免费领取 100,000 积分（10 万 Credits）**。
@@ -295,7 +269,7 @@ INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, seas
 
 ---
 
-> 距离 12 月 10 日 17:00 截止还剩不到两天，赶紧转发给身边做设计、写报告、玩 AI 模型的朋友一起上车。如果你成功领到这 10 万积分，第一个最想让它帮你做什么重磅项目？欢迎在评论区晒战果。', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+> 距离 12 月 10 日 17:00 截止还剩不到两天，赶紧转发给身边做设计、写报告、玩 AI 模型的朋友一起上车。如果你成功领到这 10 万积分，第一个最想让它帮你做什么重磅项目？欢迎在评论区晒战果。', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
 INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('browser-3d-arduino-robotics-labs', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 07', '不用买一颗电阻！4 个浏览器 3D 开源实验室，零硬件玩转 Arduino 与机械臂', '想学 Arduino 和机器人却怕买完开发板吃灰或接错烧芯片？实测 4 个纯浏览器 3D 实验室，覆盖 X-Ray 透视面包板、LED 烧毁物理、ESP32 虚拟 Wi-Fi 与 Webots 机械臂仿真。', 'Winter', 'Open Source', 'Published', 0, '2026-12-08', 6, '/media/articles/browser-3d-arduino-robotics-labs/cover.jpg', 'HaizhuAI', '["Workflow","UI/UX"]', '很多人对硬件、Arduino 和机器人满怀热情，第一步却往往卡在“买套件”上：花两三百元买回一堆开发板、杜邦线和传感器，第一天装驱动报错，第二天把面包板孔位插错烧掉两颗 LED，第三天盒子一盖，从此在柜子里吃灰。
 
 其实在 2026 年，想入门嵌入式电路和机器人控制，完全不需要先掏钱买一颗电阻。借助 WebGL / Three.js 实时渲染与浏览器端指令级芯片仿真器，打开网页就能拥有一整套 **可 360 度旋转、能跑真 C++ 代码、接错线甚至会逼真冒烟的 3D 硬件实验室**。
@@ -418,7 +392,7 @@ void loop() {
 
 ---
 
-> 建议先收藏文章和图 3 的全景路线图，挑一个周末打开电脑花 30 分钟点亮你的第一颗虚拟 LED。如果只选一个小项目练手，你最想先做倒车雷达、桌面小气象站，还是多轴机械臂？欢迎在评论区聊聊。', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+> 建议先收藏文章和图 3 的全景路线图，挑一个周末打开电脑花 30 分钟点亮你的第一颗虚拟 LED。如果只选一个小项目练手，你最想先做倒车雷达、桌面小气象站，还是多轴机械臂？欢迎在评论区聊聊。', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
 INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('17-open-source-uiux-repos-agent', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 06', 'X 狂揽 9100 收藏！AI 写前端告别模板感：17 个开源 UI/UX 仓库装机指南', '拆解 X 平台 46 万浏览、9100+ 收藏的前端 Agent 精华帖：4 个审美 Skill 实操命令、13 个组件动效验收仓库与三套按需装机组合，彻底告别模板感。', 'Spring', 'Design Craft', 'Published', 0, '2026-12-07', 8, '/media/articles/17-open-source-uiux-repos-agent/cover.jpg', 'HaizhuAI', '["UI/UX","Agents","Workflow"]', '用 Claude Code、Codex 或 Google Antigravity 写前端页面，现在早就不是“能不能跑起来”的问题了。模型 30 秒就能吐出完整 React 页面，但只要放到一起看，几乎全是一个模子刻出来的：深灰背景、紫蓝渐变按钮、未调优的 Inter 字体、生硬的 `ease-in` 弹窗动画，外加一层套一层的圆角卡片。
 
 2026 年 11 月 30 日，X 社区博主 **Leo（`@double_burger_2`）** 发布了一条汇总帖，把 **17 个免费开源的 UI/UX 仓库**按工作流串成了一套可直接喂给 AI 编程 Agent 的“免费设计工作室”。帖子迅速冲到 **46.9 万浏览、9,106 次收藏、4,996 次点赞**。
@@ -613,7 +587,7 @@ npm init playwright@latest
 - `github.com/Leonxlnx/taste-skill`
 - `github.com/pbakaus/impeccable`（`impeccable.style`）
 - `github.com/emilkowalski/skills`（`aiforui.dev/skills`）
-- 其余基础库与验收工具均来自上述各自官方 GitHub 仓库', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+- 其余基础库与验收工具均来自上述各自官方 GitHub 仓库', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
 INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('qwenwork-vip-free-guide', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 05', '阿里也开卷了！千问办公 VIP 免费领 1 个月：免拉新、直接交 PPT 与表格（附直链）', '新用户下载千问办公并完成首次任务即可领 1 个月 VIP，无需拉新看广告。支持直出文档/表格/PPT、多模型切换与接管浏览器，附直链与领取步骤。', 'Summer', 'AI Workflows', 'Published', 0, '2026-12-07', 4, '/media/articles/qwenwork-vip-free-guide/cover.jpg', 'HaizhuAI', '["AI Office","Workflow"]', '每次大厂在 AI 赛道正面交锋，最占便宜的其实都是普通打工人。
 
 前阵子腾讯 WorkBuddy 补贴打得火热，阿里这边的一站式 AI 办公桌面端 **千问办公（QwenWork）** 也紧跟着放出了诚意福利：**新用户下载安装并跑完第一个有效任务，免费领取 1 个月个人标准版 VIP。**
@@ -694,7 +668,7 @@ https://qwenwork.cn/download?utm_source=rentuibang&utm_content=banner1252
 
 > **透明提示**：本文包含推广下载直链（`qwenwork.cn` 官方域名）。具体 VIP 权益内容、积分额度、限时免费模型及活动有效期均以千问办公官方页面实时规则为准。
 
-**现在就去领 1 个月 VIP**：长按上方代码块复制直链，发到微信「文件传输助手」在电脑浏览器打开即可下载；安装登录后记得跑完第一次有效对话任务！', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+**现在就去领 1 个月 VIP**：长按上方代码块复制直链，发到微信「文件传输助手」在电脑浏览器打开即可下载；安装登录后记得跑完第一次有效对话任务！', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
 INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('gcp-free-t4-ollama-qwen4', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 04', '退场倒计时！谷歌云 T4 16G 免费跑 1500 小时大模型：300 美元额度保姆级教程', '谷歌云将于 2027 年 8 月停服 T4。详解 300 美元新客额度解锁 GPU 配额、Spot 省 70% 开机、部署 Ollama 与 Qwen4 及 30 分钟闲置自动关机脚本。', 'Autumn', 'Hardware & Video', 'Published', 0, '2026-12-07', 9, '/media/articles/gcp-free-t4-ollama-qwen4/cover.jpg', 'HaizhuAI', '["GPU","Workflow"]', '上一篇聊完 Devin 云端 Ubuntu 挂载 NVIDIA T4（16 GB）跑 `Qwen4-35B-A3B`，后台立刻有读者追问：**如果没有 Devin Pro 或开发者扶持额度，能不能直接在 Google Cloud（谷歌云）上零自费开一台带独立磁盘、可随时启停的 T4 16G 云主机？**
 
 不仅能，而且现在正是最后窗口期。Google Cloud 官方已经敲定：**NVIDIA Tesla T4 显卡将于 2027 年 8 月 1 日正式结束支持（EOS）**，届时所有 Compute Engine、GKE 与 Vertex AI 上的 T4 实例都会下线停止创建。距今只剩不到 8 个月。
@@ -956,7 +930,7 @@ gcloud compute instances delete t4-llm-box --zone=us-central1-a
 - Compute Engine GPU 价格与 Spot 实例说明（`cloud.google.com/compute/gpus-pricing`）
 - Google Cloud NVIDIA T4 支持区域与 EOS 公告（2027-08-01 结束支持）
 - Deep Learning VM 预装镜像文档（`ml-images` / Ubuntu 22.04 + CUDA 12.9）
-- Cloud Run 无服务器 NVIDIA L4 GPU 计费说明（`cloud.google.com/run/pricing`）', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+- Cloud Run 无服务器 NVIDIA L4 GPU 计费说明（`cloud.google.com/run/pricing`）', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
 INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('16gb-local-ai-video-models-guide', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 03', '16G 显存也能当导演！2026 年底四大本地开源 AI 视频模型横评与实操指南', '横评 MiniMax H3、HunyuanVideo-1.5、LTX-2.5 与 Wan2.2 四大开源视频模型，附 ComfyUI 防爆显存参数、TeaCache 加速与 Veo-3.1 实测分镜。', 'Autumn', 'Hardware & Video', 'Published', 0, '2026-12-07', 6, '/media/articles/16gb-local-ai-video-models-guide/cover.jpg', 'HaizhuAI', '["Video AI","GPU"]', '一年前，想在自己电脑上离线生成一段能看的 AI 视频，几乎是 24 GB 甚至 48 GB 显存工作站的专利。到了 2026 年底，随着 **FP8 量化、步数蒸馏（Step Distillation）与 TeaCache 帧间缓存**成熟，一块主流的 **16 GB 消费级显卡**（RTX 4060 Ti 16G、RTX 4070 / 4080 移动端或同级桌面卡）终于跨过了“能跑通、能出片”的门槛。
 
 但新手一头扎进开源社区，往往会被满屏模型名字绕晕：MiniMax H3 开源版 33B 到底能不能塞进 16G？腾讯混元 1.5、LTX-2.5 和阿里 Wan2.2 谁更省显存？它们和谷歌云端 Veo-3.1 差距在哪？
@@ -1079,7 +1053,7 @@ rel_l1_thresh = 0.15 ~ 0.25
 - **想研究 33B 架构或探索定制 LoRA**：尝试 **MiniMax H3-Base 量化版**，提前准备好 32 GB+ 内存并留意社区协议条款。
 - **赶商业交付、追求稳定首尾帧与电影质感**：直接走 **Veo-3.1 等云端 API** 精出关键镜头。
 
-> **合规提示**：请严格遵守各开源模型对应的许可证协议（尤其是含地域或商用限制的社区协议），生成内容不得侵犯他人肖像权、版权或用于制造虚假误导信息。', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+> **合规提示**：请严格遵守各开源模型对应的许可证协议（尤其是含地域或商用限制的社区协议），生成内容不得侵犯他人肖像权、版权或用于制造虚假误导信息。', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
 INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('10-open-source-agent-repos', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 02', '别再靠手写长提示词了！这 10 个开源仓库，给 AI 装上纪律、记忆与评审团', '按工作流纪律、长期记忆与工具、多模型评审优化三层拆解 10 个高星开源仓库，附实操安装命令与三套轻量化装机方案，告别上下文失忆与返工。', 'Summer', 'Open Source', 'Published', 0, '2026-12-07', 6, '/media/articles/10-open-source-agent-repos/cover.jpg', 'HaizhuAI', '["Agents","MCP","Workflow"]', '同样的前沿大模型，为什么有人用起来返工不断、越改越乱、换个对话就彻底失忆，而另一批开发者却能像带一个严谨的工程团队一样稳定交付？
 
 差距往往不在谁背了更长的“万能提示词”，而在有没有给模型配齐**三层工程外骨骼**：先靠 **Skill 规范**管住它的执行纪律，再靠 **MCP 与记忆层**补齐外部工具和跨会话上下文，最后用 **多模型互评与程序化优化**兜底输出质量。
@@ -1293,7 +1267,7 @@ git clone https://github.com/dair-ai/Prompt-Engineering-Guide.git
 3. **长期记忆做好敏感信息隔离**：给 `mem0` 写入记忆时，避免把 API Key、生产密码、客户隐私或内部机密直接存进云端记忆库。
 4. **控制多模型评审的 Token 账单**：`llm-council` 单次提问会触发“多模型回答 + 交叉互评 + 主席汇总”三轮调用，成本明显高于单次对话，建议只用于高价值决策问题。
 
-> **使用提示**：各开源仓库的版本号、CLI 子命令与依赖要求会随更新迭代变化，安装前请结合项目最新 README 与本地 Python / Node 环境确认。', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+> **使用提示**：各开源仓库的版本号、CLI 子命令与依赖要求会随更新迭代变化，安装前请结合项目最新 README 与本地 Python / Node 环境确认。', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
 INSERT INTO posts (slug, notion_page_id, notion_url, issue, title, excerpt, season, category, status, featured, published_date, read_minutes, cover_image, author, tags_json, content_md, synced_at) VALUES ('devin-t4-16g-qwen4-deploy', NULL, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', 'No. 01', 'Devin 云端 Ubuntu 挂载 NVIDIA T4 16G 实操：部署 Qwen4-35B-A3B 量化版全攻略', '详解 Devin Cloud 挂载独占 T4 16GB 显卡与官方免费额度申请，并利用 Engram 卸载与 llama.cpp 在 16G 显存跑通 Qwen4-35B-A3B 无审查量化版。', 'Winter', 'Hardware & Video', 'Published', 0, '2026-12-06', 11, '/media/articles/devin-t4-16g-qwen4-deploy/cover.jpg', 'HaizhuAI', '["GPU","Agents"]', '2026 年 12 月 4 日，阿里通义团队正式开源原生多模态 MoE 模型 **Qwen4-35B-A3B**（Apache 2.0 协议），支持 100 万 Token 上下文，并引入约 205 亿参数的 **Engram**（逐层 N-gram 嵌入表）架构。几乎在同一周期，Cognition 为 **Devin Cloud** 接入了独占 PCI 直通的 **NVIDIA T4（16 GB GDDR6）** 显卡，并推出面向独立开发者与游戏工作室的专项免费额度计划。
 
 消息发布后，X 社区、Reddit、GitHub、Hugging Face 与中文 AI 论坛迅速出现大量讨论：能否在 Devin 的云端 Ubuntu 沙箱里挂载 T4 16G 显卡，直接跑通社区基于方向消融（Abliteration / Heretic）制作的 **Qwen4-35B-A3B 无审查量化版（GGUF）**？
@@ -1579,5 +1553,5 @@ Qwen4-35B-A3B 原生支持四档思考强度：`xhigh`、`high`（默认）、`l
 - Devin for Indie Devs / Gaming Credits 官方额度计划（`devin.ai/gaming-credits`）
 - Qwen4-35B-A3B 官方发布说明与架构参数（Apache 2.0，2026-12-04）
 - Hugging Face 社区量化仓库：`mondk/Qwen4-35B-A3B-Uncensored-GGUF`、`Abiray/Qwen4-35B-A3B-Uncensored-abliterated-i1-GGUF`、`OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF`
-- Unsloth 与 `llama.cpp` 官方 Engram / MoE 混合卸载文档', '2026-12-08T16:15:28.407Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
-INSERT INTO sync_log (source, post_count, notion_database_url, synced_at) VALUES ('notion-mcp-sync', 10, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', '2026-12-08T16:15:28.407Z');
+- Unsloth 与 `llama.cpp` 官方 Engram / MoE 混合卸载文档', '2026-12-08T17:59:25.805Z') ON CONFLICT(slug) DO UPDATE SET notion_page_id=COALESCE(excluded.notion_page_id, posts.notion_page_id), notion_url=excluded.notion_url, issue=excluded.issue, title=excluded.title, excerpt=excluded.excerpt, season=excluded.season, category=excluded.category, status=excluded.status, featured=excluded.featured, published_date=excluded.published_date, read_minutes=excluded.read_minutes, cover_image=excluded.cover_image, author=excluded.author, tags_json=excluded.tags_json, content_md=excluded.content_md, synced_at=excluded.synced_at;
+INSERT INTO sync_log (source, post_count, notion_database_url, synced_at) VALUES ('notion-mcp-sync', 10, 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3', '2026-12-08T17:59:25.805Z');

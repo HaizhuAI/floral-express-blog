@@ -1,9 +1,9 @@
 {
   "name": "floral-express-blog",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "HaizhuAI globally interactive seasonal Floral Express brand site and Notion-backed minimalist editorial blog on Cloudflare Workers, R2, and D1.",
+  "description": "HaizhuAI pure-light Apple iOS 26 Liquid Glass dynamic video SaaS landing page and Notion-backed AI journal on Cloudflare Workers, R2, and D1.",
   "scripts": {
     "dev:local": "node scripts/local_preview.mjs",
     "content:prepare": "node scripts/prepare_content.mjs",

@@ -1,628 +1,721 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-season-mood="spring">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HaizhuAI Is Now Live · Floral Express Journal</title>
-  <meta name="description" content="HaizhuAI globally interactive seasonal botanical subway brand stage and minimalist Notion-backed journal deployed on Cloudflare Workers." />
+  <title>HaizhuAI · AI 深度资讯与 iOS 液态玻璃动效站</title>
+  <meta name="description" content="每日追踪前沿大模型、开源 Agent 与工程工作流。纯白与苹果浅灰 iOS Liquid Glass 沉浸式体验，基于 Notion 与 Cloudflare 边缘网络。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="__OG_TITLE__" />
   <meta property="og:description" content="__OG_DESC__" />
   <meta property="og:image" content="__OG_IMAGE__" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="alternate" type="application/rss+xml" title="HaizhuAI Journal RSS" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="HaizhuAI RSS" href="/rss.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Noto+Serif+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <!-- Global Ambient Seasonal Bokeh Canvas (velocity + pointer reactive) -->
-  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Hidden SVG Filter for intentional <6px Liquid Glass smooth-min cohesion bridge -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="liquid-goo" x="-25%" y="-40%" width="150%" height="180%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
 
-  <!-- Global Desktop Optical Cursor Lens -->
-  <div id="cursor-lens" class="cursor-lens" aria-hidden="true">
-    <span id="cursor-label" class="cursor-label"></span>
-  </div>
-  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
-
-  <!-- Global Top Scroll Progress Hairline -->
+  <!-- Subtle Top Reading / Scroll Progress Hairline -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <header id="site-header" class="site-header on-film">
-    <div class="header-inner">
-      <a href="/" class="wordmark" data-nav="home" aria-label="HaizhuAI home">
-        <span class="wordmark-sans">Haizhu</span><span class="wordmark-serif">AI</span>
+  <!-- Floating iOS 26 Liquid Glass Pill Navigation Bar (48px height, >=8px gaps) -->
+  <header class="nav-shell">
+    <div class="glass-nav" id="glass-nav">
+      <a href="/" class="brand-lockup" data-nav="home" aria-label="HaizhuAI Home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-name">HaizhuAI</span>
       </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#film" data-scroll="film">Film</a>
-        <a href="#seasons" data-scroll="seasons">Seasons</a>
-        <a href="#journal" data-scroll="journal">Journal</a>
-        <a href="#workbench" data-scroll="workbench">Workbench</a>
-        <a id="nav-notion-link" href="https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3" target="_blank" rel="noopener noreferrer">Notion DB</a>
-        <a id="nav-github-link" href="https://github.com/HaizhuAI/floral-express-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button id="cmd-trigger" class="header-cmd-btn" type="button" data-magnetic aria-label="Open quick search (Ctrl+K)">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <circle cx="7" cy="7" r="5"></circle>
-            <path d="M11 11L14.2 14.2" stroke-linecap="round"></path>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#today" data-scroll="today">Today</a>
+        <a href="#motion" data-scroll="motion">Motion</a>
+        <a href="#library" data-scroll="library">Library</a>
+        <a href="#studio" data-scroll="studio">Studio</a>
+        <a id="nav-notion" href="https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3" target="_blank" rel="noopener noreferrer">Notion</a>
+        <a id="nav-github" href="https://github.com/HaizhuAI/floral-express-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="nav-right">
+        <button id="spotlight-btn" class="glass-pill glass-pill-sm nav-search-btn" type="button" aria-label="Search HaizhuAI (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8"></circle>
+            <path d="M10.8 10.8L14 14" stroke-linecap="round"></path>
           </svg>
           <span>Search</span>
         </button>
-      </nav>
-      <div class="mobile-actions">
-        <button id="cmd-trigger-mobile" class="mobile-icon-btn" type="button" aria-label="Open quick search">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <circle cx="7" cy="7" r="5"></circle>
-            <path d="M11 11L14.2 14.2" stroke-linecap="round"></path>
-          </svg>
-        </button>
-        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <a href="#subscribe" data-scroll="subscribe" class="glass-pill glass-pill-sm glass-blue nav-cta">Subscribe</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
-    <div id="mobile-drawer" class="mobile-drawer" hidden>
-      <a href="#film" data-scroll="film">Film</a>
-      <a href="#seasons" data-scroll="seasons">Seasons</a>
-      <a href="#journal" data-scroll="journal">Journal</a>
-      <a href="#workbench" data-scroll="workbench">Workbench</a>
-      <a href="https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3" target="_blank" rel="noopener noreferrer">Notion DB</a>
+
+    <div id="mobile-sheet" class="mobile-sheet" hidden>
+      <a href="#today" data-scroll="today">Today</a>
+      <a href="#motion" data-scroll="motion">Motion</a>
+      <a href="#library" data-scroll="library">Library</a>
+      <a href="#studio" data-scroll="studio">Studio</a>
+      <a href="https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3" target="_blank" rel="noopener noreferrer">Notion Database</a>
       <a href="https://github.com/HaizhuAI/floral-express-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </header>
 
   <!-- HOME VIEW -->
   <main id="home-view">
-    <!-- Full-bleed 4-act pinned seasonal subway film stage with 3D pointer parallax & dolly zoom -->
-    <section id="film" class="film-track" aria-label="HaizhuAI seasonal flower shop train film showcase">
-      <div class="film-sticky">
-        <div class="film-backdrop">
-          <div id="film-media-rig" class="film-media-rig">
-            <img
-              id="hero-fallback-img"
-              class="film-fallback-img"
-              src="/media/poster-spring.jpg"
-              alt="Vintage subway carriage filled with spring pink and white hydrangeas facing a centered yellow door"
-              decoding="async"
-              fetchpriority="high"
-            />
-            <video
-              id="hero-video"
-              class="film-video"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="auto"
-              poster="/media/poster-spring.jpg"
+    <!-- Pure-Light Apple Studio Hero Stage (y = 0) with live video backdrop & interactive refracting Liquid Glass collage -->
+    <section id="hero" class="hero-stage" aria-label="HaizhuAI showcase">
+      <div class="hero-video-layer" aria-hidden="true">
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="/media/haizhuai-cover-liquid.jpg"
+        >
+          <source src="/media/haizhuai-hero-loop.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-wash"></div>
+      </div>
+
+      <div class="hero-inner">
+        <!-- Layered Display Wordmark refracted live behind interactive iOS 26 Liquid Glass tiles -->
+        <div id="hero-collage" class="hero-collage">
+          <h1 class="hero-wordmark" aria-label="HaizhuAI">HaizhuAI</h1>
+
+          <!-- Floating Tile 1: Green iOS Switch (controls real tactile sound ticks) -->
+          <div class="float-glass fg-switch" data-depth="0.9">
+            <button
+              type="button"
+              class="ios-switch is-on"
+              role="switch"
+              aria-checked="true"
+              aria-label="Toggle iOS haptic tick sound"
+              data-sound-switch
             >
-              <source src="/media/floral-express-loop.mp4" type="video/mp4" />
-            </video>
+              <span class="switch-bar" aria-hidden="true"></span>
+              <span class="switch-orb" aria-hidden="true"></span>
+            </button>
           </div>
-          <div id="film-grade" class="film-grade" aria-hidden="true"></div>
-          <div class="film-vignette" aria-hidden="true"></div>
-        </div>
 
-        <div id="acts-layer" class="acts-layer">
-          <!-- Act 0: Monumental Mixed Sans + Italic Serif Hero Title -->
-          <article class="film-act is-active" data-act="0">
-            <h1 class="hero-title" aria-label="HaizhuAI IS NOW LIVE">
-              <span class="hero-line hero-line-brand">
-                <span class="t-sans t-brand">Haizhu</span><span class="t-serif t-brand-ai">AI</span>
-              </span>
-              <span class="hero-line">
-                <span class="t-sans">IS NOW</span>
-                <span class="t-serif">Live</span>
-              </span>
-            </h1>
-            <p class="act-copy hero-sub">A serene AI studio carried through four seasons of open models, calm writing, and private tooling.</p>
-            <a href="#journal" class="cta-hero" data-scroll="journal" data-magnetic data-cursor="Explore">Enter the journal</a>
-          </article>
-
-          <!-- Act 1: Spring to Summer -->
-          <article class="film-act" data-act="1" aria-hidden="true">
-            <h2 class="act-title">
-              <span class="t-serif">Work blooms</span>
-              <span class="t-sans-act">where noise recedes.</span>
-            </h2>
-            <p class="act-copy">穿过粉白绣球与蕨类铺满的 HaizhuAI 列车，把零散提示词、脚本与模型工作流收束成安静可复用的日常。</p>
-          </article>
-
-          <!-- Act 2: Golden Autumn -->
-          <article class="film-act" data-act="2" aria-hidden="true">
-            <h2 class="act-title">
-              <span class="t-serif">Every draft</span>
-              <span class="t-sans-act">matures in season.</span>
-            </h2>
-            <p class="act-copy">在金黄秋日与麦穗光影间落笔。以 Notion 为唯一稿库，同步至 Cloudflare 全球边缘节点即时发布。</p>
-          </article>
-
-          <!-- Act 3: Frosted Winter -->
-          <article class="film-act" data-act="3" aria-hidden="true">
-            <h2 class="act-title">
-              <span class="t-serif">Private keys</span>
-              <span class="t-sans-act">stay beneath the frost.</span>
-            </h2>
-            <p class="act-copy">踏入覆霜白枝的静谧冬日。本地 DPAPI 加密 MCP 工作台将密钥与模型彻底隔离，创作自由穿越四季。</p>
-          </article>
-        </div>
-
-        <!-- Interactive season hairline rail (scrolls act & syncs video season frame) -->
-        <nav class="season-rail" aria-label="Jump to film season">
-          <button type="button" class="rail-step is-active" data-jump-act="0" data-magnetic aria-current="step">
-            <span class="rail-label">Spring</span>
-            <span class="rail-bar"></span>
-          </button>
-          <button type="button" class="rail-step" data-jump-act="1" data-magnetic>
-            <span class="rail-label">Summer</span>
-            <span class="rail-bar"></span>
-          </button>
-          <button type="button" class="rail-step" data-jump-act="2" data-magnetic>
-            <span class="rail-label">Autumn</span>
-            <span class="rail-bar"></span>
-          </button>
-          <button type="button" class="rail-step" data-jump-act="3" data-magnetic>
-            <span class="rail-label">Winter</span>
-            <span class="rail-bar"></span>
-          </button>
-        </nav>
-
-        <button id="film-toggle" class="film-toggle" type="button" data-magnetic aria-label="Pause background video">
-          <svg id="icon-pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-            <rect x="2.5" y="2" width="3" height="10" rx="0.5"></rect>
-            <rect x="8.5" y="2" width="3" height="10" rx="0.5"></rect>
-          </svg>
-          <svg id="icon-play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden>
-            <polygon points="3,1.8 12,7 3,12.2"></polygon>
-          </svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- Editorial Flagship Lead Story -->
-    <section id="featured" class="section-band section-lead">
-      <div class="container">
-        <div id="featured-slot" class="lead-grid reveal-block">
-          <div class="lead-skeleton">Loading lead essay from Notion archive...</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Four Seasons Cinematography Plate Study & Interactive Split Comparator -->
-    <section id="seasons" class="section-band section-mist">
-      <div class="container">
-        <div class="section-top reveal-block">
-          <h2>Four seasons in one corridor</h2>
-          <p class="section-note">One centered yellow carriage door anchors every seasonal frame. Switch plates or drag the optical curtain to compare two seasons live.</p>
-        </div>
-
-        <div class="seasons-bar">
-          <div id="plate-tabs" class="plate-controls has-ink" role="tablist" aria-label="Seasonal carriage plates">
-            <button type="button" class="underline-tab" role="tab" aria-selected="true" data-plate="spring">Spring hydrangeas</button>
-            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-plate="summer">Summer conservatory</button>
-            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-plate="autumn">Autumn harvest</button>
-            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-plate="winter">Winter frost</button>
-            <span class="tab-ink" aria-hidden="true"></span>
-          </div>
-          <div class="segmented-switch" role="tablist" aria-label="Plate viewing mode">
-            <button type="button" class="seg-opt" role="tab" aria-selected="true" data-plate-mode="single">Single plate</button>
-            <button type="button" class="seg-opt" role="tab" aria-selected="false" data-plate-mode="compare">Compare curtain</button>
-          </div>
-        </div>
-
-        <!-- Single Plate View -->
-        <div id="plate-single-wrap" class="plate-stage reveal-block">
-          <figure class="plate-figure" data-cursor="Zoom" id="plate-figure-zoom">
-            <img id="plate-main-img" src="/media/poster-spring.jpg" alt="Spring carriage filled with blush pink and ivory hydrangeas" loading="lazy" />
-          </figure>
-          <div class="plate-caption-grid">
-            <div>
-              <h3 id="plate-title" class="plate-heading">Spring hydrangeas and trailing eucalyptus</h3>
-              <p id="plate-desc">Soft morning daylight glides over blush-pink and ivory hydrangeas spilling off slatted timber benches around brass straps and the centered ochre-yellow door.</p>
+          <!-- Floating Tile 2: Segmented Control (Today / Agents / Models) -->
+          <div class="float-glass fg-tabs" data-depth="1.1">
+            <div class="ios-seg" role="tablist" aria-label="Hero topic switcher" data-ios-seg="hero">
+              <span class="ios-seg-thumb" aria-hidden="true"></span>
+              <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-seg-idx="0" data-jump-cat="All">Today</button>
+              <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-seg-idx="1" data-jump-cat="Open Source">Agents</button>
+              <button type="button" class="ios-seg-btn" role="tab" aria-selected="true" data-seg-idx="2" data-jump-cat="Design Craft">UI Craft</button>
             </div>
-            <div class="plate-specs">
-              <div class="spec-row">
-                <span class="spec-key">Aspect</span>
-                <span class="spec-val">16:9 widescreen</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-key">Focal anchor</span>
-                <span class="spec-val">Centered ochre door</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-key">Motion loop</span>
-                <span class="spec-val">Seamless forward dolly</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-key">Cinema player</span>
-                <button id="open-cinema-btn" class="text-action" type="button" data-cursor="Watch">Watch 1080p reel</button>
+          </div>
+
+          <!-- Floating Tile 3: Blue Volume/Lens Slider -->
+          <div class="float-glass fg-slider" data-depth="1.35">
+            <div class="ios-slider-wrap" data-ios-slider="hero" data-value="68">
+              <svg class="slider-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M9.5 4.8L5.8 7.8H3.2C2.6 7.8 2.2 8.2 2.2 8.8V11.2C2.2 11.8 2.6 12.2 3.2 12.2H5.8L9.5 15.2C10 15.6 10.8 15.2 10.8 14.5V5.5C10.8 4.8 10 4.4 9.5 4.8Z"/>
+                <path d="M13.2 7.5C14.2 8.3 14.8 9.1 14.8 10C14.8 10.9 14.2 11.7 13.2 12.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              </svg>
+              <div class="ios-slider-track" role="slider" tabindex="0" aria-label="Liquid lens preview slider" aria-valuemin="8" aria-valuemax="96" aria-valuenow="68">
+                <div class="ios-slider-fill"></div>
+                <div class="ios-slider-thumb is-demo-lens">
+                  <span class="lens-refract" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Interactive Before/After Split-Curtain Comparator -->
-        <div id="plate-compare-wrap" class="compare-stage" hidden>
-          <div class="compare-pickers">
-            <label class="picker-pair">
-              <span>Left season</span>
-              <select id="compare-left-select" class="clean-select" aria-label="Left comparison season">
-                <option value="spring" selected>Spring hydrangeas</option>
-                <option value="summer">Summer conservatory</option>
-                <option value="autumn">Autumn harvest</option>
-                <option value="winter">Winter frost</option>
-              </select>
-            </label>
-            <span id="compare-pct" class="compare-pct">50% / 50%</span>
-            <label class="picker-pair">
-              <span>Right season</span>
-              <select id="compare-right-select" class="clean-select" aria-label="Right comparison season">
-                <option value="spring">Spring hydrangeas</option>
-                <option value="summer">Summer conservatory</option>
-                <option value="autumn">Autumn harvest</option>
-                <option value="winter" selected>Winter frost</option>
-              </select>
-            </label>
+          <!-- Floating Tile 4: White Convex Action Pill (✓ Synced) -->
+          <div class="float-glass fg-done" data-depth="0.85">
+            <button type="button" class="glass-pill glass-pill-md glass-white is-done" data-liquid-spring data-morph-done="Synced|10 Issues">
+              <svg class="done-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#34C759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.2 8.4L6.5 11.6L12.8 4.6"/>
+              </svg>
+              <span class="morph-text">Synced</span>
+            </button>
           </div>
-          <div
-            id="compare-viewport"
-            class="compare-viewport"
-            role="slider"
-            tabindex="0"
-            aria-label="Drag to compare seasonal subway carriages"
-            aria-valuemin="5"
-            aria-valuemax="95"
-            aria-valuenow="50"
-            data-cursor="Drag"
-          >
-            <img id="compare-img-right" class="compare-img" src="/media/plate-winter.jpg" alt="Right season carriage comparison" draggable="false" />
-            <div id="compare-clip-left" class="compare-clip-left">
-              <img id="compare-img-left" class="compare-img" src="/media/poster-spring.jpg" alt="Left season carriage comparison" draggable="false" />
-            </div>
-            <div id="compare-divider" class="compare-divider" aria-hidden="true">
-              <div class="compare-knob">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M5.5 4L2.5 8L5.5 12M10.5 4L13.5 8L10.5 12" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Floating Tile 5: Apple Blue Liquid Pill (Get Started) -->
+          <div class="float-glass fg-cta" data-depth="1.2">
+            <a href="#today" data-scroll="today" class="glass-pill glass-pill-md glass-blue" data-liquid-spring>Get Started</a>
+          </div>
+
+          <!-- Floating Tile 6: Liquid Glass Search + Pinch-Out × -->
+          <div class="float-glass fg-search" data-depth="1.0">
+            <div class="ios-search has-value" data-ios-search="hero">
+              <div class="ios-search-field">
+                <svg class="search-glyph" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.8"></circle>
+                  <path d="M10.8 10.8L14 14" stroke-linecap="round"></path>
                 </svg>
+                <input id="hero-search-input" type="text" value="Liquid Glass" placeholder="Search AI news..." aria-label="Quick search AI articles" />
               </div>
+              <button type="button" class="ios-search-clear" aria-label="Clear search">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/>
+                </svg>
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="plate-strip" aria-label="All seasonal plates overview">
-          <button type="button" class="strip-thumb is-active" data-plate="spring" aria-label="Select spring plate" data-cursor="View">
-            <img src="/media/poster-spring.jpg" alt="Spring plate thumbnail" loading="lazy" />
-            <span>Spring</span>
-          </button>
-          <button type="button" class="strip-thumb" data-plate="summer" aria-label="Select summer plate" data-cursor="View">
-            <img src="/media/plate-summer.jpg" alt="Summer plate thumbnail" loading="lazy" />
-            <span>Summer</span>
-          </button>
-          <button type="button" class="strip-thumb" data-plate="autumn" aria-label="Select autumn plate" data-cursor="View">
-            <img src="/media/plate-autumn.jpg" alt="Autumn plate thumbnail" loading="lazy" />
-            <span>Autumn</span>
-          </button>
-          <button type="button" class="strip-thumb" data-plate="winter" aria-label="Select winter plate" data-cursor="View">
-            <img src="/media/plate-winter.jpg" alt="Winter plate thumbnail" loading="lazy" />
-            <span>Winter</span>
-          </button>
-        </div>
+        <p class="hero-copy">每日追踪前沿大模型、开源 Agent 与工程工作流。以纯白液态玻璃交互重构阅读体验，基于 Notion 与 Cloudflare 边缘实时送达。</p>
 
-        <div class="prompt-block reveal-block">
-          <div class="prompt-head">
-            <h3 class="plate-heading">Director prompt reference</h3>
-            <button id="copy-prompt-btn" class="text-action" type="button" data-cursor="Copy">Copy prompt</button>
-          </div>
-          <p id="director-prompt-text" class="prompt-quote">镜头以稳定匀速向前推进，穿过一节复古地铁车厢内部；车厢座椅、扶手、车顶被茂密鲜花与绿植填满，黄色车门居中作为视觉锚点；柔和自然光，浅景深，电影感。随镜头推进花卉换季：从春夏的粉白绣球与绿植，过渡到秋季金黄色花束，再到冬季覆霜的白色花枝。写实、高级、氛围感强，无文字。</p>
+        <div class="hero-action">
+          <a href="#today" data-scroll="today" class="glass-pill glass-pill-lg glass-blue" data-liquid-spring>Explore Today's Brief</a>
         </div>
       </div>
+
+      <button id="hero-video-toggle" class="video-mute-btn" type="button" aria-label="Pause ambient background video" title="Play / Pause video">
+        <svg id="hv-pause" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+          <rect x="2.5" y="2" width="3" height="10" rx="0.8"></rect>
+          <rect x="8.5" y="2" width="3" height="10" rx="0.8"></rect>
+        </svg>
+        <svg id="hv-play" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden>
+          <polygon points="3.2,1.8 12.2,7 3.2,12.2"></polygon>
+        </svg>
+      </button>
     </section>
 
-    <!-- Notion-backed Journal Index -->
-    <section id="journal" class="section-band">
+    <!-- BAND 2: iOS Today Featured AI Briefing (Pure #FFFFFF) -->
+    <section id="today" class="band band-white">
       <div class="container">
-        <div class="section-top reveal-block">
-          <h2>Journal archive</h2>
-          <p id="journal-sync-meta" class="section-note">Synced from Notion database to Cloudflare D1 and R2 edge storage.</p>
+        <div class="band-head">
+          <h2>Today on HaizhuAI</h2>
+          <p id="today-sync-note" class="band-sub">Synced from Notion Database to Cloudflare D1 and R2.</p>
         </div>
 
-        <div class="journal-toolbar">
-          <div id="season-tabs" class="season-tabs has-ink" role="tablist" aria-label="Filter posts by season">
-            <button type="button" class="underline-tab" role="tab" aria-selected="true" data-season="All">All</button>
-            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-season="Spring">Spring</button>
-            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-season="Summer">Summer</button>
-            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-season="Autumn">Autumn</button>
-            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-season="Winter">Winter</button>
-            <span class="tab-ink" aria-hidden="true"></span>
-          </div>
-          <div class="journal-controls">
-            <span id="journal-count" class="journal-count" aria-live="polite">10 issues</span>
-            <label class="sr-only" for="category-select">Category</label>
-            <select id="category-select" class="clean-select" aria-label="Filter by category">
-              <option value="All">All categories</option>
-              <option value="Editorial">Editorial</option>
-              <option value="AI Workflows">AI Workflows</option>
-              <option value="Open Source">Open Source</option>
-              <option value="Hardware & Video">Hardware & Video</option>
-              <option value="Design Craft">Design Craft</option>
-            </select>
-            <label class="sr-only" for="search-input">Search journal</label>
-            <input id="search-input" class="clean-search" type="search" placeholder="Search issues..." autocomplete="off" />
-          </div>
+        <div id="today-grid" class="today-grid">
+          <div class="empty-msg">Loading today's featured AI dispatches...</div>
         </div>
 
-        <div id="journal-list" class="journal-list" aria-live="polite">
-          <div class="lead-skeleton">Loading articles...</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sanitized MCP Media Workbench Interactive Simulator -->
-    <section id="workbench" class="section-band section-mist">
-      <div class="container">
-        <div class="workbench-grid reveal-block">
-          <div class="workbench-copy">
-            <h2>Private model calls without exposed keys</h2>
-            <p>Every seasonal frame for HaizhuAI was created through <strong>haizhu-media-workbench</strong>, a zero-dependency local Antigravity MCP plugin. Upstream base URLs and API keys stay encrypted inside Windows DPAPI with a 256-bit local entropy file outside every repository.</p>
-            <p>Click any studio alias row on the right to simulate a sanitized end-to-end call and inspect the zero-secret JSON receipt returned to the agent.</p>
-            <div class="workbench-actions">
-              <button id="sim-run-btn" class="cta-primary" type="button" data-magnetic data-cursor="Trace">Simulate sealed call</button>
-              <a class="text-link" href="https://github.com/HaizhuAI/floral-express-blog/tree/main/mcp-plugin/haizhu-media-workbench" target="_blank" rel="noopener noreferrer">Inspect plugin source</a>
-            </div>
-          </div>
-          <div class="workbench-diagram">
-            <svg id="flow-svg" class="flow-svg" viewBox="0 0 560 156" role="img" aria-label="Interactive credential isolation flow from agent to sealed vault to local disk">
-              <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#525852"/>
-                </marker>
-              </defs>
-              <g class="flow-node" data-step="0">
-                <rect x="8" y="34" width="118" height="72" fill="#FFFFFF" stroke="#141815" stroke-opacity="0.22"/>
-                <text x="67" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#141815">AI Agent</text>
-                <text x="67" y="83" text-anchor="middle" font-size="11" fill="#525852">Alias only</text>
-              </g>
-
-              <line class="flow-edge" data-edge="0" x1="126" y1="70" x2="154" y2="70" stroke="#525852" stroke-width="1.3" marker-end="url(#arrow)"/>
-
-              <g class="flow-node" data-step="1">
-                <rect x="158" y="22" width="144" height="96" fill="#1E3A2F"/>
-                <text x="230" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="#F8F7F4">MCP Server</text>
-                <text x="230" y="76" text-anchor="middle" font-size="11" fill="#E5B842">DPAPI Vault</text>
-                <text x="230" y="95" text-anchor="middle" font-size="10.5" fill="#F8F7F4" fill-opacity="0.8">In-memory sign</text>
-              </g>
-
-              <line class="flow-edge" data-edge="1" x1="302" y1="70" x2="330" y2="70" stroke="#525852" stroke-width="1.3" marker-end="url(#arrow)"/>
-
-              <g class="flow-node" data-step="2">
-                <rect x="334" y="34" width="102" height="72" fill="#FFFFFF" stroke="#141815" stroke-opacity="0.22"/>
-                <text x="385" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#141815">Redactor</text>
-                <text x="385" y="83" text-anchor="middle" font-size="11" fill="#525852">Zero secret out</text>
-              </g>
-
-              <line class="flow-edge" data-edge="2" x1="436" y1="70" x2="464" y2="70" stroke="#525852" stroke-width="1.3" marker-end="url(#arrow)"/>
-
-              <g class="flow-node" data-step="3">
-                <rect x="468" y="34" width="84" height="72" fill="#FFFFFF" stroke="#C79218" stroke-width="1.4"/>
-                <text x="510" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#141815">Local File</text>
-                <text x="510" y="83" text-anchor="middle" font-size="11" fill="#525852">MP4 / Image</text>
-              </g>
-
-              <circle id="flow-pulse" cx="67" cy="70" r="5" fill="#C79218" opacity="0"></circle>
-              <text x="230" y="139" text-anchor="middle" font-size="11" fill="#525852">Human manages keys strictly via 127.0.0.1 write-only UI</text>
+        <!-- iOS Audio Briefing Deck with Real Magnifying-Lens Slider -->
+        <div class="audio-deck">
+          <button id="brief-play-btn" class="glass-pill glass-pill-md glass-white audio-play-btn" type="button" data-liquid-spring aria-label="Listen to daily AI audio brief">
+            <svg id="brief-ic-play" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+              <polygon points="3,1.8 12,7 3,12.2"></polygon>
             </svg>
+            <svg id="brief-ic-pause" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden>
+              <rect x="2.5" y="2" width="3" height="10" rx="0.8"></rect>
+              <rect x="8.5" y="2" width="3" height="10" rx="0.8"></rect>
+            </svg>
+            <span id="brief-btn-text">Listen Brief</span>
+          </button>
+          <div class="audio-info">
+            <div id="brief-title" class="audio-title">HaizhuAI 每日语音速览 · Issue No. 10</div>
+            <div class="ios-slider-wrap audio-slider" data-ios-slider="brief" data-value="24">
+              <div class="ios-slider-track" role="slider" tabindex="0" aria-label="Audio brief progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24">
+                <div class="ios-slider-fill"></div>
+                <div class="ios-slider-thumb">
+                  <span class="lens-refract" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span id="brief-time" class="audio-time">00:36 / 02:30</span>
+        </div>
+      </div>
+    </section>
 
-            <div class="alias-table-wrap">
-              <table class="alias-table">
-                <thead>
-                  <tr>
-                    <th>Studio alias</th>
-                    <th>Role</th>
-                    <th>Credentials</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="alias-row is-selected" data-alias="studio-image-a" tabindex="0" data-cursor="Trace">
-                    <td><strong>studio-image-a</strong></td>
-                    <td>Primary image & edit (seedream5.0_pro)</td>
-                    <td class="muted-cell">[SEALED]</td>
-                    <td class="status-sealed">DPAPI locked</td>
-                  </tr>
-                  <tr class="alias-row" data-alias="studio-image-b" tabindex="0" data-cursor="Trace">
-                    <td><strong>studio-image-b</strong></td>
-                    <td>Secondary image (gpt-image261k)</td>
-                    <td class="muted-cell">[SEALED]</td>
-                    <td class="status-sealed">DPAPI locked</td>
-                  </tr>
-                  <tr class="alias-row" data-alias="studio-video-a" tabindex="0" data-cursor="Trace">
-                    <td><strong>studio-video-a</strong></td>
-                    <td>Video & hybrid (veo-3.1)</td>
-                    <td class="muted-cell">[SEALED]</td>
-                    <td class="status-sealed">DPAPI locked</td>
-                  </tr>
-                </tbody>
-              </table>
+    <!-- BAND 3: Pure 3×2 iOS 26 Liquid Glass Motion Checkerboard (#FFFFFF / #EFEFF4, 1 Control, 1 Verb) -->
+    <section id="motion" class="band band-gray">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <h2>One component, one verb</h2>
+            <p class="band-sub">Pure white and iOS light gray only. Every control below runs real second-order spring physics with zero decorative noise.</p>
+          </div>
+          <div class="ios-seg" role="tablist" aria-label="Motion showcase view" data-ios-seg="motion-view">
+            <span class="ios-seg-thumb" aria-hidden="true"></span>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="true" data-seg-idx="0" data-motion-mode="live">Live Controls</button>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-seg-idx="1" data-motion-mode="video">60fps Video</button>
+          </div>
+        </div>
+
+        <!-- Live Interactive 3×2 Pure Checkerboard (#FFFFFF alternating with #EFEFF4) -->
+        <div id="motion-live-grid" class="checker-grid">
+          <!-- R1C1 (#FFFFFF): Switch · 翻过去 -->
+          <div class="checker-cell cell-white">
+            <div class="checker-stage">
+              <button
+                type="button"
+                class="ios-switch ios-switch-lg is-on"
+                role="switch"
+                aria-checked="true"
+                aria-label="Haptic audio click switch"
+                data-sound-switch
+              >
+                <span class="switch-bar" aria-hidden="true"></span>
+                <span class="switch-orb" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="checker-label">Switch · 翻过去</div>
+          </div>
+
+          <!-- R1C2 (#EFEFF4): Tabs · 滑过去 -->
+          <div class="checker-cell cell-gray">
+            <div class="checker-stage">
+              <div class="ios-seg ios-seg-lg" role="tablist" aria-label="Demo segmented tabs" data-ios-seg="demo">
+                <span class="ios-seg-thumb" aria-hidden="true"></span>
+                <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-seg-idx="0">Today</button>
+                <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-seg-idx="1">Agents</button>
+                <button type="button" class="ios-seg-btn" role="tab" aria-selected="true" data-seg-idx="2">Models</button>
+              </div>
+            </div>
+            <div class="checker-label">Tabs · 滑过去</div>
+          </div>
+
+          <!-- R1C3 (#FFFFFF): Action · 融回去 -->
+          <div class="checker-cell cell-white">
+            <div class="checker-stage">
+              <button type="button" class="glass-pill glass-pill-lg glass-white is-done" data-liquid-spring data-morph-done="Done|Save Issue">
+                <svg class="done-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#34C759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.2 8.4L6.5 11.6L12.8 4.6"/>
+                </svg>
+                <span class="morph-text">Done</span>
+              </button>
+            </div>
+            <div class="checker-label">Action · 融回去</div>
+          </div>
+
+          <!-- R2C1 (#EFEFF4): Slider · 放大透镜 -->
+          <div class="checker-cell cell-gray">
+            <div class="checker-stage">
+              <div class="ios-slider-wrap ios-slider-demo" data-ios-slider="demo" data-value="72">
+                <svg class="slider-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M9.5 4.8L5.8 7.8H3.2C2.6 7.8 2.2 8.2 2.2 8.8V11.2C2.2 11.8 2.6 12.2 3.2 12.2H5.8L9.5 15.2C10 15.6 10.8 15.2 10.8 14.5V5.5C10.8 4.8 10 4.4 9.5 4.8Z"/>
+                  <path d="M13.2 7.5C14.2 8.3 14.8 9.1 14.8 10C14.8 10.9 14.2 11.7 13.2 12.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                </svg>
+                <div class="ios-slider-track" role="slider" tabindex="0" aria-label="Interactive magnifying lens slider" aria-valuemin="6" aria-valuemax="96" aria-valuenow="72">
+                  <div class="ios-slider-fill"></div>
+                  <div class="ios-slider-thumb is-demo-lens">
+                    <span class="lens-refract" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="checker-label">Slider · 放大透镜</div>
+          </div>
+
+          <!-- R2C2 (#FFFFFF): Button · 异频弹簧 -->
+          <div class="checker-cell cell-white">
+            <div class="checker-stage">
+              <button type="button" class="glass-pill glass-pill-lg glass-blue" data-liquid-spring id="demo-blue-btn">Get Started</button>
+            </div>
+            <div class="checker-label">Button · 异频弹簧</div>
+          </div>
+
+          <!-- R2C3 (#EFEFF4): Search · 捏出清除 -->
+          <div class="checker-cell cell-gray">
+            <div class="checker-stage">
+              <div class="ios-search has-value" data-ios-search="demo">
+                <div class="ios-search-field">
+                  <svg class="search-glyph" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="7" cy="7" r="4.8"></circle>
+                    <path d="M10.8 10.8L14 14" stroke-linecap="round"></path>
+                  </svg>
+                  <input type="text" value="Liquid Glass" placeholder="Type anything..." aria-label="Interactive pinch clear search demo" />
+                </div>
+                <button type="button" class="ios-search-clear" aria-label="Clear demo search">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="checker-label">Search · 捏出清除</div>
+          </div>
+        </div>
+
+        <!-- 60fps Seamless Loop Video Showcase View -->
+        <div id="motion-video-wrap" class="motion-video-wrap" hidden>
+          <video id="motion-loop-video" class="motion-loop-video" controls autoplay muted loop playsinline preload="metadata" poster="/media/haizhuai-motion-poster.jpg">
+            <source src="/media/haizhuai-liquid-glass-60fps.mp4" type="video/mp4" />
+          </video>
+          <div class="motion-video-bar">
+            <span>1920×1080 · 60fps · 6.0s seamless loop (3×2 tiles, 640×540 each)</span>
+            <a class="text-link" href="/media/haizhuai-liquid-glass-60fps.mp4" download>Download 60fps MP4</a>
+          </div>
+        </div>
+
+        <!-- Numeric Physics Lab: Dual-Frequency Spring & >=8px Spacing Cohesion -->
+        <div class="physics-lab">
+          <div class="lab-sheet">
+            <div class="lab-half">
+              <div class="lab-caption is-muted">同频弹簧 · 像硬橡皮 (ω=16, ζ=0.55)</div>
+              <button type="button" class="glass-pill glass-pill-lg glass-white" id="lab-bounce-btn">Bounce</button>
+            </div>
+            <div class="lab-divider"></div>
+            <div class="lab-half">
+              <div class="lab-caption is-blue">X/Y 异频弹簧 · 像液体 (ωx=17, ωy=12)</div>
+              <button type="button" class="glass-pill glass-pill-lg glass-blue" id="lab-liquid-btn" data-liquid-spring>Liquid</button>
+            </div>
+          </div>
+
+          <div class="lab-sheet">
+            <div class="lab-half">
+              <div id="gap-status-label" class="lab-caption is-green">间距 14px · 独立 (≥ 8px)</div>
+              <div id="goo-stage" class="goo-stage" style="--pill-gap: 14px;">
+                <div class="goo-bridge-layer" aria-hidden="true">
+                  <span class="goo-blob"></span>
+                  <span class="goo-blob"></span>
+                </div>
+                <div class="goo-buttons">
+                  <button type="button" class="glass-pill glass-pill-md glass-white goo-btn" id="lab-copy-btn">Copy</button>
+                  <button type="button" class="glass-pill glass-pill-md glass-white goo-btn" id="lab-share-btn">Share</button>
+                </div>
+              </div>
+            </div>
+            <div class="lab-divider"></div>
+            <div class="lab-slider-row">
+              <span class="lab-hint">拖动间距滑块，低于 6px 观察液态桥接</span>
+              <div class="ios-slider-wrap" data-ios-slider="gap" data-value="58">
+                <div class="ios-slider-track" role="slider" tabindex="0" aria-label="Glass button gap spacing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58">
+                  <div class="ios-slider-fill"></div>
+                  <div class="ios-slider-thumb">
+                    <span class="lens-refract" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: HaizhuAI AI News & Article Library (Pure #FFFFFF, Notion + D1) -->
+    <section id="library" class="band band-white">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <h2>Article library</h2>
+            <p id="library-meta" class="band-sub">10 published issues synced from Notion Database.</p>
+          </div>
+          <div class="ios-search library-search" data-ios-search="library">
+            <div class="ios-search-field">
+              <svg class="search-glyph" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.8"></circle>
+                <path d="M10.8 10.8L14 14" stroke-linecap="round"></path>
+              </svg>
+              <input id="library-search-input" type="text" placeholder="Search issues, repos, GPU..." aria-label="Search article library" />
+            </div>
+            <button type="button" class="ios-search-clear" aria-label="Clear library search">
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="library-filter-bar">
+          <div class="ios-seg ios-seg-scroll" role="tablist" aria-label="Filter articles by category" data-ios-seg="category">
+            <span class="ios-seg-thumb" aria-hidden="true"></span>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="true" data-seg-idx="0" data-cat="All">All</button>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-seg-idx="1" data-cat="Design Craft">Design Craft</button>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-seg-idx="2" data-cat="AI Workflows">AI Workflows</button>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-seg-idx="3" data-cat="Open Source">Open Source</button>
+            <button type="button" class="ios-seg-btn" role="tab" aria-selected="false" data-seg-idx="4" data-cat="Hardware & Video">Hardware & Video</button>
+          </div>
+          <span id="library-count" class="library-count" aria-live="polite">10 issues</span>
+        </div>
+
+        <div id="article-grid" class="article-grid" aria-live="polite">
+          <div class="empty-msg">Loading articles...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 5: iOS Settings Inset Grouped Sheet — Sealed MCP Media Studio (#EFEFF4) -->
+    <section id="studio" class="band band-gray">
+      <div class="container">
+        <div class="studio-layout">
+          <div class="studio-intro">
+            <h2>Private model studio</h2>
+            <p>All HaizhuAI covers and videos run through <strong>haizhu-media-workbench</strong>, a local Antigravity MCP plugin backed by Windows DPAPI encryption. Models only pass opaque aliases and never read API keys or endpoint URLs.</p>
+            <p>Tap any sealed studio row to trace a live sanitized MCP call, or review the three copy-paste prompts from our Apple Liquid Glass workflow below.</p>
+            <div class="studio-cta-row">
+              <button id="sim-trace-btn" class="glass-pill glass-pill-md glass-blue" type="button" data-liquid-spring>Simulate Sealed Call</button>
+              <a class="text-link" href="https://github.com/HaizhuAI/floral-express-blog/tree/main/mcp-plugin/haizhu-media-workbench" target="_blank" rel="noopener noreferrer">View plugin source</a>
+            </div>
+          </div>
+
+          <div class="studio-sheets">
+            <!-- iOS Grouped Inset List -->
+            <div class="ios-group" role="list" aria-label="Sealed media studio aliases">
+              <button type="button" class="ios-row is-selected" data-alias="studio-image-a">
+                <span class="ios-app-icon icon-blue" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.6"><rect x="2.5" y="3.5" width="13" height="11" rx="2.2"/><circle cx="6.5" cy="7.2" r="1.2" fill="#FFFFFF" stroke="none"/><path d="M3.5 13L7.2 9.4L10 12L12.2 10L14.5 13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="ios-row-main">
+                  <span class="ios-row-title">studio-image-a</span>
+                  <span class="ios-row-sub">Primary image & edit · seedream5.0_pro</span>
+                </span>
+                <span class="ios-row-val">[SEALED]</span>
+                <span class="ios-chev" aria-hidden="true">&rsaquo;</span>
+              </button>
+
+              <button type="button" class="ios-row" data-alias="studio-image-b">
+                <span class="ios-app-icon icon-green" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.6"><rect x="3" y="3" width="12" height="12" rx="3"/><path d="M6.5 9H11.5M9 6.5V11.5" stroke-linecap="round"/></svg>
+                </span>
+                <span class="ios-row-main">
+                  <span class="ios-row-title">studio-image-b</span>
+                  <span class="ios-row-sub">Secondary image · gpt-image261k</span>
+                </span>
+                <span class="ios-row-val">[SEALED]</span>
+                <span class="ios-chev" aria-hidden="true">&rsaquo;</span>
+              </button>
+
+              <button type="button" class="ios-row" data-alias="studio-video-a">
+                <span class="ios-app-icon icon-cobalt" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.6"><rect x="2" y="4" width="10.5" height="10" rx="2"/><path d="M12.5 7.5L16 5.5V12.5L12.5 10.5Z" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="ios-row-main">
+                  <span class="ios-row-title">studio-video-a</span>
+                  <span class="ios-row-sub">Video studio · veo-3.1 / veo-3.1-fast</span>
+                </span>
+                <span class="ios-row-val">[SEALED]</span>
+                <span class="ios-chev" aria-hidden="true">&rsaquo;</span>
+              </button>
             </div>
 
-            <div class="trace-box" aria-live="polite">
-              <div class="trace-head">
-                <span id="trace-step-label">Selected: studio-image-a · Ready to trace</span>
-                <span class="trace-policy">Secrets exposed: 0</span>
+            <!-- Light iOS Stepper & Sanitized Receipt Sheet -->
+            <div class="trace-sheet" aria-live="polite">
+              <div class="stepper" id="trace-stepper">
+                <span class="step-item is-active" data-step="0">Agent Alias</span>
+                <span class="step-item" data-step="1">DPAPI Vault</span>
+                <span class="step-item" data-step="2">Redactor</span>
+                <span class="step-item" data-step="3">Local Disk</span>
               </div>
-              <pre id="trace-output" class="trace-pre">{
+              <div class="trace-meta">
+                <span id="trace-status">studio-image-a · Ready</span>
+                <span class="trace-zero">Secrets exposed: 0</span>
+              </div>
+              <pre id="trace-json" class="trace-json">{
   "tool": "workbench_generate_image",
-  "arguments": { "profile": "studio-image-a", "model": "seedream5.0_pro", "aspect_ratio": "16:9" },
-  "receipt": { "ok": true, "endpointMask": "[SEALED]", "bytes": 228134, "saved": "poster-spring.jpg" }
+  "profile": "studio-image-a",
+  "model": "seedream5.0_pro",
+  "endpointMask": "[SEALED]",
+  "saved": "haizhuai-cover-liquid.jpg"
 }</pre>
             </div>
           </div>
         </div>
+
+        <!-- Copy-paste 3-step Apple Liquid Glass Prompt Reference (credit @VaneAILab) -->
+        <div class="prompts-strip">
+          <div class="prompts-head">
+            <h3>Apple UI motion workflow prompts</h3>
+            <a class="text-link" href="https://x.com/VaneAILab/status/2130228591401251178" target="_blank" rel="noopener noreferrer">Reference: @VaneAILab</a>
+          </div>
+          <div class="prompts-grid">
+            <div class="prompt-sheet">
+              <div class="prompt-sheet-top">
+                <span class="prompt-name">Learn reference</span>
+                <button type="button" class="text-action" data-copy-target="p-step-1">Copy</button>
+              </div>
+              <pre id="p-step-1">我特别喜欢这个网站的 UI：[网址]
+请你去看它的文档和组件演示，拆解出：
+1. 视觉语言（材质、颜色、圆角、阴影）
+2. 每个组件的核心交互动作
+3. 动画的具体参数（时长、缓动、弹簧刚度和阻尼）
+4. 布局规则（尺寸档位、间距）</pre>
+            </div>
+            <div class="prompt-sheet">
+              <div class="prompt-sheet-top">
+                <span class="prompt-name">Quantify spec</span>
+                <button type="button" class="text-action" data-copy-target="p-step-2">Copy</button>
+              </div>
+              <pre id="p-step-2">把刚才学到的整理成一份设计与动效规范文档，保存成 markdown。
+要求：所有「感觉」都写成具体数字，比如颜色写色值、动画写毫秒或弹簧参数、间距写像素。</pre>
+            </div>
+            <div class="prompt-sheet">
+              <div class="prompt-sheet-top">
+                <span class="prompt-name">Render video</span>
+                <button type="button" class="text-action" data-copy-target="p-step-3">Copy</button>
+              </div>
+              <pre id="p-step-3">按照这份规范，生成一个动效演示视频：
+- 布局：2 行 × 3 列，每格 640×540（总 1920×1080）
+- 背景：纯白 #FFFFFF 和苹果浅灰 #EFEFF4 交替
+- 帧率：60fps，6 秒无缝循环
+- 内容：每格放一个 iOS 原生控件，只演示一个交互动作
+- 不要：网格线、装饰线条、技术读数、霓虹光晕、深色背景、多余文字
+- 渲染前先截几帧给我看</pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Quiet Reader Notes (Cloudflare D1 backed) -->
-    <section id="notes" class="section-band">
-      <div class="container notes-layout reveal-block">
+    <!-- BAND 6: Dispatch & Reader Notes (Pure #FFFFFF, Cloudflare D1) -->
+    <section id="subscribe" class="band band-white">
+      <div class="container notes-grid">
         <div>
-          <h2>Station guestbook</h2>
-          <p class="section-note">Leave a quiet note or project question for HaizhuAI. Entries store directly inside Cloudflare D1; email remains private and optional.</p>
-          <form id="home-note-form" class="note-form">
-            <div class="field">
-              <label for="note-message">Note</label>
-              <textarea id="note-message" rows="3" maxlength="480" placeholder="Share a thought about this issue or workflow..." required></textarea>
+          <h2>Reader dispatch</h2>
+          <p class="band-sub">Leave a note, submit an AI topic, or drop an email for weekly HaizhuAI digests. Stored directly in Cloudflare D1; emails stay private.</p>
+          <form id="home-note-form" class="ios-form">
+            <div class="ios-field-group">
+              <label class="ios-field">
+                <span>Note</span>
+                <textarea id="note-message" rows="3" maxlength="480" placeholder="分享你的想法、想看的 AI 工具评测或问题..." required></textarea>
+              </label>
+              <label class="ios-field">
+                <span>Email</span>
+                <input id="note-email" type="email" maxlength="140" placeholder="Optional, never displayed publicly" />
+              </label>
             </div>
-            <div class="field">
-              <label for="note-email">Email (optional, never shown publicly)</label>
-              <input id="note-email" type="email" maxlength="140" placeholder="name@example.com" />
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="cta-primary" data-magnetic>Leave a note</button>
+            <div class="form-row">
+              <button id="home-note-btn" type="submit" class="glass-pill glass-pill-md glass-blue" data-liquid-spring>Send Note</button>
               <span id="home-note-status" class="form-status" role="status"></span>
             </div>
           </form>
         </div>
+
         <div>
-          <h3 class="notes-list-title">Recent dispatches</h3>
-          <div id="home-notes-list" class="notes-list">
-            <p class="muted-cell">Loading notes...</p>
+          <h3 class="sub-heading">Recent notes</h3>
+          <div id="home-notes-list" class="notes-sheet">
+            <div class="empty-msg">Loading notes...</div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ARTICLE READER VIEW -->
+  <!-- ARTICLE READER VIEW (/journal/:slug) -->
   <main id="article-view" class="article-view" hidden>
-    <article class="article-shell">
-      <div class="container-narrow">
-        <a href="/#journal" class="back-link" data-nav="journal">&larr; Back to journal</a>
-        <header class="article-header">
-          <h1 id="art-title" class="article-title"></h1>
-          <div id="art-meta" class="article-meta"></div>
-          <p id="art-excerpt" class="article-excerpt"></p>
-        </header>
+    <article class="container">
+      <div class="reader-head">
+        <a href="/#library" class="back-pill glass-pill glass-pill-sm glass-white" data-nav="library">&larr; Library</a>
+        <h1 id="art-title" class="reader-title"></h1>
+        <div id="art-meta" class="reader-meta"></div>
+        <p id="art-excerpt" class="reader-excerpt"></p>
       </div>
-      <div class="container-wide">
-        <figure id="art-cover-wrap" class="article-cover" data-cursor="Zoom">
-          <img id="art-cover" src="" alt="" />
-        </figure>
-      </div>
-      <div class="container article-body-layout">
-        <aside id="art-toc-aside" class="art-toc" aria-label="Table of contents" hidden>
-          <div class="toc-heading">Contents</div>
-          <nav id="art-toc-list" class="toc-list"></nav>
-        </aside>
-        <div class="article-main-col">
-          <div id="art-body" class="prose"></div>
-          <div id="art-source-bar" class="article-source-bar"></div>
-          <nav id="art-pager" class="article-pager" aria-label="Adjacent issues"></nav>
 
-          <section class="article-notes">
-            <h2>Reader notes on this issue</h2>
-            <form id="art-note-form" class="note-form">
-              <div class="field">
-                <label for="art-note-message">Note</label>
-                <textarea id="art-note-message" rows="2" maxlength="480" placeholder="Add a comment or takeaway..." required></textarea>
+      <figure id="art-cover-wrap" class="reader-cover">
+        <img id="art-cover" src="" alt="" />
+      </figure>
+
+      <div id="art-layout" class="reader-layout">
+        <aside id="art-toc-aside" class="reader-toc" aria-label="Article contents" hidden>
+          <div class="toc-title">On this page</div>
+          <nav id="art-toc-list" class="toc-links"></nav>
+        </aside>
+
+        <div class="reader-col">
+          <div id="art-body" class="prose"></div>
+          <div id="art-source-bar" class="source-bar"></div>
+          <nav id="art-pager" class="reader-pager" aria-label="Adjacent issues"></nav>
+
+          <section class="reader-notes">
+            <h2>Notes on this issue</h2>
+            <form id="art-note-form" class="ios-form">
+              <div class="ios-field-group">
+                <label class="ios-field">
+                  <span>Comment</span>
+                  <textarea id="art-note-message" rows="2" maxlength="480" placeholder="写下你的阅读笔记或补充..." required></textarea>
+                </label>
               </div>
-              <div class="form-actions">
-                <button type="submit" class="cta-primary" data-magnetic>Post note</button>
+              <div class="form-row">
+                <button type="submit" class="glass-pill glass-pill-md glass-blue" data-liquid-spring>Post Note</button>
                 <span id="art-note-status" class="form-status" role="status"></span>
               </div>
             </form>
-            <div id="art-notes-list" class="notes-list"></div>
+            <div id="art-notes-list" class="notes-sheet"></div>
           </section>
         </div>
       </div>
     </article>
+
+    <!-- Dynamic Floating iOS Liquid Glass Reading Dock -->
+    <div id="reading-dock" class="reading-dock" role="toolbar" aria-label="Reading controls">
+      <button type="button" class="dock-btn" data-nav="library" aria-label="Back to library">&larr; Library</button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <span id="dock-pct" class="dock-pct">0%</span>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <div class="dock-font-ctrl">
+        <span class="dock-aa">Aa</span>
+        <div class="ios-slider-wrap dock-slider" data-ios-slider="fontsize" data-value="34">
+          <div class="ios-slider-track" role="slider" tabindex="0" aria-label="Article font size" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34">
+            <div class="ios-slider-fill"></div>
+            <div class="ios-slider-thumb">
+              <span class="lens-refract" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button id="dock-listen-btn" type="button" class="dock-btn">Listen</button>
+      <button id="dock-share-btn" type="button" class="dock-btn dock-btn-primary">Share</button>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="wordmark-sans">Haizhu</span><span class="wordmark-serif">AI</span>
-        <span class="footer-sep">·</span>
-        <span>Floral Express Journal</span>
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">H</span>
+        <strong>HaizhuAI</strong>
+        <span class="footer-dot">·</span>
+        <span>AI Journal & Liquid Glass Studio</span>
       </div>
       <div class="footer-links">
-        <a href="https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3" target="_blank" rel="noopener noreferrer">Notion Database</a>
+        <a href="https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3" target="_blank" rel="noopener noreferrer">Notion DB</a>
         <a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a>
         <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer">Sitemap</a>
         <a href="https://github.com/HaizhuAI/floral-express-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://x.com/VaneAILab/status/2130228591401251178" target="_blank" rel="noopener noreferrer">@VaneAILab Ref</a>
       </div>
-      <div class="footer-meta">Powered by Notion, Cloudflare Workers, D1 & R2 · HaizhuAI 2026</div>
+      <div class="footer-meta">Powered by Notion, Cloudflare Workers, D1 & R2 · 2026</div>
     </div>
   </footer>
 
-  <!-- Quiet Floating Season Mood Switcher (bottom-left) -->
-  <div id="mood-dock" class="mood-dock on-film">
-    <button id="mood-trigger" class="mood-trigger" type="button" aria-expanded="false" aria-controls="mood-menu" aria-label="Switch global seasonal atmosphere">
-      <span id="mood-swatch" class="mood-swatch"></span>
-      <span id="mood-current-label">Spring</span>
-    </button>
-    <div id="mood-menu" class="mood-menu" role="menu" hidden>
-      <button type="button" role="menuitemradio" aria-checked="true" data-set-mood="auto">Auto by scroll</button>
-      <button type="button" role="menuitemradio" aria-checked="false" data-set-mood="spring">Spring</button>
-      <button type="button" role="menuitemradio" aria-checked="false" data-set-mood="summer">Summer</button>
-      <button type="button" role="menuitemradio" aria-checked="false" data-set-mood="autumn">Autumn</button>
-      <button type="button" role="menuitemradio" aria-checked="false" data-set-mood="winter">Winter</button>
-    </div>
-  </div>
-
-  <!-- Quiet Back-to-Top Button (appears deep on page) -->
-  <button id="back-top-btn" class="back-top-btn" type="button" data-magnetic aria-label="Back to top" hidden>
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-      <path d="M7 11.5V2.5M3 6.5L7 2.5L11 6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </button>
-
-  <!-- Global Command Palette Dialog (Ctrl+K / Cmd+K) -->
-  <dialog id="cmd-dialog" class="cmd-dialog" aria-label="Quick navigation and search">
-    <div class="cmd-shell">
-      <div class="cmd-input-row">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="7" cy="7" r="5"></circle>
-          <path d="M11 11L14.2 14.2" stroke-linecap="round"></path>
-        </svg>
-        <input id="cmd-input" type="text" placeholder="Search HaizhuAI issues, jump to sections, switch season..." autocomplete="off" />
-        <button id="cmd-close" type="button" class="cmd-esc">Esc</button>
+  <!-- Global iOS Spotlight Dialog (Ctrl+K / Cmd+K) -->
+  <dialog id="spotlight-dialog" class="spotlight-dialog" aria-label="HaizhuAI Spotlight Search">
+    <div class="spotlight-shell">
+      <div class="ios-search spotlight-search" data-ios-search="spotlight">
+        <div class="ios-search-field">
+          <svg class="search-glyph" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8"></circle>
+            <path d="M10.8 10.8L14 14" stroke-linecap="round"></path>
+          </svg>
+          <input id="spotlight-input" type="text" placeholder="Search HaizhuAI articles, actions, motion demos..." autocomplete="off" />
+        </div>
+        <button type="button" class="ios-search-clear" aria-label="Clear Spotlight query">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/>
+          </svg>
+        </button>
       </div>
-      <div id="cmd-results" class="cmd-results" role="listbox"></div>
+      <div id="spotlight-results" class="spotlight-results" role="listbox"></div>
     </div>
   </dialog>
 
-  <!-- Full-Screen Cinema Reel Modal -->
-  <dialog id="cinema-dialog" class="cinema-dialog" aria-label="1080p film showcase player">
-    <div class="cinema-shell">
-      <div class="cinema-top">
-        <div class="segmented-switch is-dark" role="tablist" aria-label="Select 1080p film cut">
-          <button type="button" class="seg-opt" role="tab" aria-selected="true" data-reel-src="/media/floral-express-showcase.mp4">4-act showcase (14s)</button>
-          <button type="button" class="seg-opt" role="tab" aria-selected="false" data-reel-src="/media/floral-express-loop.mp4">Seamless loop (8.5s)</button>
-        </div>
-        <div class="cinema-actions">
-          <a id="cinema-download" class="cinema-link" href="/media/floral-express-showcase.mp4" download>Download MP4</a>
-          <button id="cinema-close" class="cinema-close" type="button" aria-label="Close cinema player">Close</button>
-        </div>
-      </div>
-      <video id="cinema-video" class="cinema-video" controls loop playsinline preload="metadata">
-        <source src="/media/floral-express-showcase.mp4" type="video/mp4" />
-      </video>
-    </div>
-  </dialog>
-
-  <!-- Inline Image Lightbox -->
-  <dialog id="img-dialog" class="img-dialog" aria-label="Expanded photograph">
-    <button id="img-close" class="cinema-close img-close" type="button" aria-label="Close photograph">Close</button>
-    <figure class="img-dialog-fig">
-      <img id="img-dialog-pic" src="" alt="" />
-      <figcaption id="img-dialog-cap"></figcaption>
+  <!-- Image Zoom Lightbox -->
+  <dialog id="img-dialog" class="img-dialog" aria-label="Expanded image">
+    <button id="img-close" class="glass-pill glass-pill-sm glass-white img-close" type="button">Done</button>
+    <figure class="img-fig">
+      <img id="img-pic" src="" alt="" />
+      <figcaption id="img-cap"></figcaption>
     </figure>
   </dialog>
 
-  <!-- Subtle Editorial Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <!-- Minimal iOS Glass Toast -->
+  <div id="toast" class="ios-toast" role="status" aria-live="polite" hidden></div>
 
   <script type="module" src="/app.js"></script>
 </body>

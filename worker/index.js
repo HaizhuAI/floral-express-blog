@@ -1,5 +1,5 @@
 /**
- * Floral Express — AI Office Journal Cloudflare Worker
+ * HaizhuAI — iOS 26 Liquid Glass AI Journal Cloudflare Worker
  * Serves:
  *   - GET  /media/*          R2 byte-range video streaming & immutable image delivery
  *   - GET  /api/meta         Site & Notion database sync telemetry
@@ -225,8 +225,8 @@ async function handleApiPosts(url, env) {
 async function handleApiSinglePost(slug, env) {
   let clean = decodeURIComponent(slug).trim();
   if (!clean) return jsonResponse({ error: 'Invalid slug' }, 400);
-  if (clean === 'ai-office-is-now-live-floral-express') {
-    clean = 'haizhuai-is-now-live-floral-express';
+  if (clean === 'ai-office-is-now-live-floral-express' || clean === 'haizhuai-is-now-live-floral-express') {
+    clean = 'haizhuai-ios-liquid-glass-redesign';
   }
 
   const row = await env.DB.prepare(
@@ -268,7 +268,7 @@ async function handleApiMeta(env) {
   ]);
 
   return jsonResponse({
-    siteTitle: env.SITE_TITLE || 'HaizhuAI · Floral Express Journal',
+    siteTitle: env.SITE_TITLE || 'HaizhuAI · AI Journal & Liquid Glass Studio',
     siteUrl: env.SITE_URL || '',
     notionDatabaseId: env.NOTION_DATABASE_ID || '',
     notionDataSourceId: env.NOTION_DATA_SOURCE_ID || '',
@@ -443,7 +443,7 @@ async function handleLiveNotionSync(request, env) {
       props.Featured?.checkbox ? 1 : 0,
       props.Published?.date?.start || syncedAt.slice(0, 10),
       Number(props['Read Minutes']?.number || 5),
-      props['Cover Image']?.url || '/media/poster-spring.jpg',
+      props['Cover Image']?.url || '/media/haizhuai-cover-liquid.jpg',
       richTextToPlain(props.Author?.rich_text) || 'HaizhuAI',
       JSON.stringify(tags),
       contentMd,
@@ -477,7 +477,7 @@ async function handleRss(env) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${escapeXml(env.SITE_TITLE || 'HaizhuAI · Floral Express Journal')}</title>
+    <title>${escapeXml(env.SITE_TITLE || 'HaizhuAI · AI Journal & Liquid Glass Studio')}</title>
     <link>${siteUrl}</link>
     <description>Minimalist editorial journal synced from Notion and hosted on Cloudflare Workers.</description>
     <language>zh-CN</language>${items}
@@ -528,17 +528,17 @@ async function serveSpa(request, env, url) {
 
   if (match && env.DB) {
     let slug = decodeURIComponent(match[1]);
-    if (slug === 'ai-office-is-now-live-floral-express') {
-      slug = 'haizhuai-is-now-live-floral-express';
+    if (slug === 'ai-office-is-now-live-floral-express' || slug === 'haizhuai-is-now-live-floral-express') {
+      slug = 'haizhuai-ios-liquid-glass-redesign';
     }
     const row = await env.DB.prepare(
       `SELECT title, excerpt, cover_image FROM posts WHERE slug = ? AND status = 'Published' LIMIT 1`
     ).bind(slug).first();
     if (row) {
-      const fullTitle = `${row.title} | HaizhuAI Journal`;
+      const fullTitle = `${row.title} | HaizhuAI`;
       const imgUrl = row.cover_image?.startsWith('http')
         ? row.cover_image
-        : `${siteUrl}${row.cover_image || '/media/poster-spring.jpg'}`;
+        : `${siteUrl}${row.cover_image || '/media/haizhuai-cover-liquid.jpg'}`;
       html = html
         .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtmlAttr(fullTitle)}</title>`)
         .replace(/content="__OG_TITLE__"/g, `content="${escapeHtmlAttr(fullTitle)}"`)
@@ -547,9 +547,9 @@ async function serveSpa(request, env, url) {
     }
   }
   html = html
-    .replace(/content="__OG_TITLE__"/g, 'content="HaizhuAI Is Now Live · Floral Express Journal"')
-    .replace(/content="__OG_DESC__"/g, 'content="A globally interactive seasonal botanical subway brand stage and minimalist Notion-backed journal by HaizhuAI."')
-    .replace(/content="__OG_IMAGE__"/g, `content="${siteUrl}/media/poster-spring.jpg"`);
+    .replace(/content="__OG_TITLE__"/g, 'content="HaizhuAI · AI 深度资讯与 iOS 液态玻璃动效站"')
+    .replace(/content="__OG_DESC__"/g, 'content="每日追踪前沿大模型、开源 Agent 与工程工作流。纯白与苹果浅灰 iOS Liquid Glass 沉浸式体验，基于 Notion 与 Cloudflare 边缘网络。"')
+    .replace(/content="__OG_IMAGE__"/g, `content="${siteUrl}/media/haizhuai-cover-liquid.jpg"`);
 
   return new Response(html, {
     status: 200,

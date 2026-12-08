@@ -119,99 +119,75 @@ const ARTICLE_MAP = [
   },
 ];
 
-const FLAGSHIP_MD = `一节稳步向前推进的复古花店列车，是我们为 **HaizhuAI** 打造的第一期发刊号。从单镜头四季切换的电影背景，到克制留白的四段滚动文案、可拖拽四季对比幕布、全局季节光尘画布与 \`⌘K\` 快捷命令面板，再到零密钥暴露的本地 MCP 工作台插件，这篇文章完整记录了整套作品的设计思路、提示词结构与工程实现。
-
-![春季车厢：粉白绣球与黄铜扶手围绕居中赭黄色车门](/media/poster-spring.jpg)
-*图 1：春季车厢关键帧（16:9 对称一点透视，居中哑光赭黄色车门作为视觉锚点）。*
-
----
-
-## 一、导演提示词：为什么以“黄色车门”居中锚定？
-
-很多 AI 视频做全屏网页背景时容易让人头晕，根本原因不是分辨率不够，而是**缺乏稳定的视觉锚点**与**镜头速度忽快忽慢**。我们将中文原版构想拆解为四项硬约束：
-
-1. **稳定一点透视**：相机严格沿车厢中轴匀速向前推进（steady forward dolly shot），杜绝左右摇晃与急停。
-2. **单一居中锚点**：远端一扇哑光赭黄色滑门始终锁定画面正中，让叠加在前景的超大标题自然获得构图平衡。
-3. **随空间推进的自然换季**：春夏的粉白绣球、蕨类与尤加利 → 秋季的金黄菊花、干麦穗与银杏叶 → 冬季的覆霜白枝与淡色铁筷子花，色温随车厢纵深缓缓过渡。
-4. **纯净无文字底片**：严格禁止画面出现站牌文字、水印与人物，把全部阅读焦点留给网页排版。
-
-> 镜头以稳定匀速向前推进，穿过一节复古地铁车厢内部；车厢座椅、扶手、车顶被茂密鲜花与绿植填满，黄色车门居中作为视觉锚点；柔和自然光，浅景深，电影感。随镜头推进花卉换季：从春夏的粉白绣球与绿植，过渡到秋季金黄色花束，再到冬季覆霜的白色花枝。写实、高级、氛围感强，无文字。
-
-![夏季玻璃穹顶花房车厢](/media/plate-summer.jpg)
-*图 2：夏季车厢剧照，拱形天窗与翠绿蕨类让画面保持通透呼吸感。*
-
----
-
-## 二、四段滚动叙事与排版纪律
-
-打开首页首屏（\`y = 0\`），全屏视频直接贴边铺满整个视口，导航栏以无边框透明态浮于画面之上。当访问者向下滚动穿过 \`380vh\` 的固定影片轨道时，四段文字区块经由 \`requestAnimationFrame\` 驱动依次平滑淡入淡出：
-
-| 幕次 | 季节氛围 | 主句 | 叙事落点 |
-| :--- | :--- | :--- | :--- |
-| **Act I** | 春 · 绣球 | \`Haizhu AI IS NOW Live\` | 花体斜体衬线与极细无衬线混排主视觉 |
-| **Act II** | 夏 · 蕨类 | \`Work blooms where noise recedes.\` | 把繁杂工具与提示词整理为安静工作流 |
-| **Act III** | 秋 · 麦穗 | \`Every draft matures in season.\` | 以 Notion 为唯一稿库，边缘网络即时送达 |
-| **Act IV** | 冬 · 霜枝 | \`Private keys stay beneath the frost.\` | 密钥封存于本机加密库，与 AI 上下文彻底隔离 |
-
-整站严格遵守两套字体与三阶正文字号：
-
-- **花体衬线（Cormorant Garamond + 宋体衬线回退）**：承担 \`AI\`、\`Live\` 与章节标题的情绪张力。
-- **几何无衬线（Plus Jakarta Sans + 中文无衬线回退）**：承担 \`Haizhu\`、\`IS NOW\`、正文段落与导航链接的秩序感，数字列统一开启 \`tabular-nums\`。
-- **零装饰噪点**：不堆叠无意义的胶囊标签、眉题 kicker、虚假呼吸灯或套娃卡片边框，所有层级仅靠留白、明度与 \`1px\` 细线拉开。
-
-![冬季绿丝绒座椅与覆霜白枝车厢](/media/plate-winter.jpg)
-*图 3：冬季车厢剧照，冷冽天光穿过车门玻璃窗，与前景霜枝形成克制对比。*
-
----
-
-## 三、脱敏 MCP 工作台插件：让模型永远读不到 API Key
-
-为了在后续所有 Antigravity 项目中安全复用生图与视频模型，我们将三组接口封装为全局本地插件 **\`haizhu-media-workbench\`**，并采用四层隔离机制：
-
-\`\`\`text
-Antigravity Agent
-  │  仅传递不透明别名：studio-image-a / studio-image-b / studio-video-a
-  ▼
-MCP Stdio Server (server/mcp_server.mjs)
-  │  仅在发请求瞬间于内存中解封凭证
-  ▼
-Windows DPAPI Vault (%LOCALAPPDATA%\\HaizhuMediaWorkbench\\vault.dpapi)
-  │  CurrentUser 加密 + 256-bit 随机盐 + 严格用户 ACL
-  ▼
-Literal + Regex Redactor
-  │  清洗一切 Key / Bearer / URL / IP / 签名下载链接
-  ▼
-仅返回 { ok, profile, model, savedPath, bytes, durationMs }
-\`\`\`
-
-需要新增或轮换密钥时，人类开发者无需在聊天窗口粘贴任何明文，直接运行本地只写工作台（\`http://127.0.0.1:47891\`）或交互式 PowerShell 命令行即可完成加密封存：
-
-\`\`\`powershell
-# 交互式隐藏输入封存密钥
-powershell -ExecutionPolicy Bypass -File .\\scripts\\vault_helper.ps1 -Action interactive
-
-# 或启动本地人类专用只写工作台 Web UI
-node .\\server\\workbench_ui.mjs
-\`\`\`
-
----
-
-## 四、Notion 数据库 + Cloudflare 边缘架构
-
-博客采用 **Notion Database 作为内容源**，结合 Cloudflare 全家桶提供全球低延迟访问：
-
-- **Cloudflare Workers**：承载全栈 API（\`/api/posts\`、\`/api/posts/:slug\`、\`/api/meta\`、\`/api/notes\`、\`/api/sync/notion\`）、RSS 2.0（\`/rss.xml\`）、Sitemap（\`/sitemap.xml\`）与动态 OpenGraph 元信息注入。
-- **Cloudflare D1**：存储从 Notion 同步的文章元数据、完整 Markdown 正文、同步日志以及读者留言。
-- **Cloudflare R2**：托管全屏循环 \`floral-express-loop.mp4\`、滚动录屏成片 \`floral-express-showcase.mp4\`、四季 2K 剧照与文章配图，完整支持 HTTP \`Range\` 206 分段流式播放与不可变强缓存。
-
-![秋季金黄菊花与干麦穗车厢](/media/plate-autumn.jpg)
-*图 4：秋季车厢剧照，暖金色午后光线贯穿整个复古地铁走廊。*
-
----
-
-## 五、开源与复刻
-
-完整前端源码、Cloudflare Worker 配置、\`DESIGN.md\` 设计系统规范、脱敏版 MCP 工作台插件源码与 1080p 滚动录屏流程均已同步至 GitHub 仓库，所有密钥均已剔除，可一键复刻并部署到你自己的 Cloudflare 与 Notion 空间。`;
+const FLAGSHIP_MD = [
+  '做苹果风 UI 与动效时，**告诉模型删什么，往往比告诉它加什么更重要。** 参考 X 博主 **@VaneAILab（不叫韦恩）** 的实操长文《[怎么让 Gemini 4 Neon 做出苹果风的 UI 动效](https://x.com/VaneAILab/status/2130228591401251178)》，我们彻底摒弃了深色背景、霓虹光晕与炫技式技术读数，为 **HaizhuAI** 重构了一套纯白高调、遵循真实物理弹簧方程的 **iOS Liquid Glass 沉浸式资讯与文章平台**。',
+  '',
+  '![HaizhuAI 3×2 纯白苹果灰液态玻璃 60fps 动效画廊](/media/haizhuai-motion-poster.jpg)',
+  '*图 1：纯白 `#FFFFFF` 与苹果浅灰 `#EFEFF4` 交替的 3×2 iOS 26 液态玻璃 60fps 动效画廊（每格 640×540，总 1920×1080）。*',
+  '',
+  '---',
+  '',
+  '## 一、先把所有「炫技噪点」全部删掉',
+  '',
+  '很多 AI 生成的玻璃拟态页面显得廉价，不是折射算法不够强，而是画面在拼命证明“我很复杂”：',
+  '',
+  '- 深黑底色上强塞霓虹蓝紫绿光晕',
+  '- 背景铺满工程网格线与四角十字准星',
+  '- 角落堆叠 `STRETCH 116%`、`GAP 0PX` 等虚假等宽技术读数',
+  '- 按钮背后硬塞彩色斜条纹以证明透明折射',
+  '',
+  '苹果的视觉克制恰恰相反：**删到不能再删。** 我们在 `DESIGN.md` 中直接写死反向约束：只保留纯白 `#FFFFFF` 与 iOS 系统浅灰 `#EFEFF4` 交替，让每一颗凸面液态玻璃控件在充足留白中自然投下干净柔和的冷灰漫反射阴影。',
+  '',
+  '---',
+  '',
+  '## 二、把「液体感」全部写成精确数字',
+  '',
+  '“高级一点、有苹果味、像液体”这类形容词每次都会被不同理解，但**物理参数不会说谎**。HaizhuAI 2.0 的整套交互引擎直接由以下量化规范驱动：',
+  '',
+  '| 规范维度 | 精确数值 | 作用 |',
+  '| :--- | :--- | :--- |',
+  '| **背景交替色** | `#FFFFFF` / `#EFEFF4` | 消除深色霓虹依赖，拉开控件层次 |',
+  '| **系统主色 / 正文色** | `#3291FF` / `#1D1D1F` | 按钮、滑块轨道、输入光标与 WCAG AA 高对比正文 |',
+  '| **语义确认绿** | `#34C759` | 仅用于开关 `ON` 与 `✓ Done` 完成反馈 |',
+  '| **控件高度三档** | `32px / 40px / 48px` | 统一全站胶囊按钮、选项卡与搜索栏比例 |',
+  '| **最小玻璃间距** | `≥ 8px`（粘连 `< 6px`） | 防止独立按钮误粘连；仅在液态融合实验区演示桥接 |',
+  '| **按压弹簧** | `ω = 16, ζ = 0.6` | 干脆的指尖下压回弹 |',
+  '| **X / Y 异频悬停弹簧** | X: `ω=17, ζ=0.42` · Y: `ω=12, ζ=0.34` | 横纵晃动错拍，产生液体而非硬橡皮的阻尼感 |',
+  '',
+  '---',
+  '',
+  '## 三、一个组件，只配一个动词',
+  '',
+  '在首页的 **3×2 纯白/苹果灰液态玻璃动效画廊** 与同步导出的 **60fps 1080p 无缝循环演示视频** 中，每个原生 iOS 控件都严格克制为**单一交互动词**：',
+  '',
+  '1. **Switch · 翻过去**：`#E5E5EA → #34C759` 胶囊翻转，白色 `|` 标识配半透明高光玻璃球（同时真实控制全站 Web Audio 轻触音效）。',
+  '2. **Tabs · 滑过去**：分段选项卡内悬浮白色凸面玻璃块，按真实速度微幅横向拉伸后平稳落位。',
+  '3. **Slider · 放大成透镜**：按住或拖动 `#3291FF` 滑块时，滑钮放大为椭圆光学玻璃透镜，内部实时折射蓝色进度条并泛出 `#5AC8FA` 青色边缘高光。',
+  '4. **Action · 融回去**：`Save Issue` 与 `✓ Done` 在同一颗白玻璃胶囊内丝滑形变回弹。',
+  '5. **Button · 异频弹簧**：`#3291FF` 液态蓝玻璃按钮搭载 X/Y 异频二阶弹簧方程，指针掠过时如水膜般柔和晃动。',
+  '6. **Search · 捏出清除**：输入任意字符的瞬间，右侧以 `10px` 间距（`≥ 8px`）“捏”出一颗独立的圆形玻璃 `×` 清除按钮。',
+  '',
+  '> 你可以直接在首页 `#motion` 板块实时把玩全部 6 个控件，也可以在 `Bounce`（同频）与 `Liquid`（X/Y 异频）对比卡片、以及 `Copy / Share` 间距滑块中亲手把两颗按钮拉近到 `< 6px` 观察 SVG 液态桥接效果。',
+  '',
+  '---',
+  '',
+  '## 四、先看关键帧，再渲染 60fps 视频',
+  '',
+  '按照五步工作流（**给参考 → 写成数字 → 说不要什么 → 先看截图 → 短反馈迭代**），我们在导出 `haizhuai-liquid-glass-60fps.mp4` 时先做两件事：',
+  '',
+  '- **先验算分辨率**：3 列 × `640px` 宽 = `1920px`，2 行 × `540px` 高 = `1080px`，精确对应标准 16:9，避免比例错位或黑边。',
+  '- **先抓 6 张关键帧肉眼复核**：确认零边缘重影、零字距裁切、开关落位干净后，再以确定性时间步 `window.__setTime(t)` 渲染 360 帧并经 FFmpeg 封装为 `60fps H.264 faststart` 无缝循环成片。',
+  '',
+  '---',
+  '',
+  '## 五、全站底层：Notion + Cloudflare + 脱敏 MCP 工作台',
+  '',
+  '- **Notion Database**：作为唯一文章编排库（`HaizhuAI Journal · Floral Express DB`），支持 CSV 一键合并与 `POST /api/sync/notion` 在线同步。',
+  '- **Cloudflare Workers + D1 + R2**：托管全部 API、全文阅读器动态 OpenGraph、RSS 2.0、留言表与 HTTP `Range 206` 视频流媒体。',
+  '- **haizhu-media-workbench（Antigravity 本地插件）**：生图与视频模型密钥均经 **Windows DPAPI (`CurrentUser`) + 256-bit 随机盐** 封存于本机，Agent 全程仅通过 `studio-image-a`、`studio-image-b`、`studio-video-a` 不透明别名调用，永不接触明文凭证。',
+  '',
+  '*致谢参考：[不叫韦恩 @VaneAILab 原帖](https://x.com/VaneAILab/status/2130228591401251178) · [dinggao.design](https://dinggao.design/) · [dinggao-ui](https://github.com/VaneAi888/dinggao-ui)*',
+].join('\n');
 
 function stripFrontmatterAndLead(rawMd, slug, coverFile) {
   let md = String(rawMd || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
@@ -262,21 +238,21 @@ function main() {
   const syncedAt = new Date().toISOString();
   const posts = [
     {
-      slug: 'haizhuai-is-now-live-floral-express',
+      slug: 'haizhuai-ios-liquid-glass-redesign',
       notionPageId: null,
       notionUrl: NOTION_DB_URL,
       issue: 'No. 10',
-      title: 'HaizhuAI Is Now Live：花店列车换季全屏品牌站与脱敏 MCP 工作台实录',
-      excerpt: '从 Veo 3.1 四季花店列车匀速推进镜头，到花体衬线与无衬线混排的四段滚动文案、全局动态交互引擎，再到 Windows DPAPI 加密封存的本地 MCP 工作台与 Notion + Cloudflare 边缘博客全链路复盘。',
+      title: 'HaizhuAI 2.0：纯白苹果灰与异频弹簧重构 iOS 液态玻璃站',
+      excerpt: '参考 @VaneAILab 五步量化工作流，彻底删除深色霓虹与装饰噪点：以 #FFFFFF / #EFEFF4 交替、32/40/48px 控件三档、X/Y 异频弹簧与一组件一动词重构 HaizhuAI 资讯 SaaS 落地页与 60fps 演示视频。',
       season: 'Spring',
-      category: 'Editorial',
+      category: 'Design Craft',
       status: 'Published',
       featured: true,
-      publishedDate: '2026-12-08',
+      publishedDate: '2026-12-09',
       readMinutes: estimateReadMinutes(FLAGSHIP_MD),
-      coverImage: '/media/poster-spring.jpg',
+      coverImage: '/media/haizhuai-cover-liquid.jpg',
       author: 'HaizhuAI',
-      tags: ['AI Office', 'Video AI', 'UI/UX', 'Cloudflare', 'Notion', 'MCP'],
+      tags: ['UI/UX', 'Video AI', 'Cloudflare', 'Notion', 'MCP'],
       contentMd: FLAGSHIP_MD,
       syncedAt,
     },
@@ -309,7 +285,7 @@ function main() {
 
     const coverPath = fs.existsSync(path.join(dstImgDir, cfg.coverFile))
       ? `/media/articles/${cfg.slug}/${cfg.coverFile}`
-      : '/media/poster-spring.jpg';
+      : '/media/haizhuai-cover-liquid.jpg';
 
     posts.push({
       slug: cfg.slug,

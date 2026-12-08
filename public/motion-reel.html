@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
+  <title>HaizhuAI — Pure 3×2 iOS Liquid Glass 60fps Motion Reel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Exact 1920x1080 = 3 cols (640px) × 2 rows (540px)
+     * ZERO gridlines, ZERO crosshairs, ZERO technical readouts, ZERO neon glows, ZERO dark background, ZERO extra text!
+     */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .grid {
+      width: 1920px;
+      height: 1080px;
+      display: grid;
+      grid-template-columns: repeat(3, 640px);
+      grid-template-rows: repeat(2, 540px);
+    }
+    .cell {
+      width: 640px;
+      height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .w { background: #ffffff; }
+    .g { background: #efeff4; }
+
+    /* Cell 1: iOS Switch (翻过去) */
+    .sw {
+      position: relative;
+      width: 176px;
+      height: 96px;
+      border-radius: 999px;
+      background: #dcdce2;
+      box-shadow: inset 0 3px 6px rgba(15,23,42,0.12), 0 18px 44px rgba(15,23,42,0.06);
+    }
+    .sw-bar {
+      position: absolute;
+      left: 44px;
+      top: 50%;
+      width: 4px;
+      height: 28px;
+      margin-top: -14px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.96);
+    }
+    .sw-orb {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 84px;
+      height: 84px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 46% 36%, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.88) 46%, rgba(230,252,238,0.62) 100%);
+      border: 2.5px solid rgba(255,255,255,0.98);
+      box-shadow:
+        inset 0 4px 6px #ffffff,
+        inset 0 -4px 8px rgba(15,45,25,0.14),
+        0 10px 26px rgba(15,23,42,0.18);
+    }
+
+    /* Cell 2: Segmented Tabs (滑过去) */
+    .seg {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 92px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(118,118,128,0.13);
+      box-shadow: inset 0 2px 4px rgba(15,23,42,0.06);
+    }
+    .seg-thumb {
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 8px;
+      width: 146px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(246,248,252,0.84) 100%);
+      border: 1.8px solid rgba(255,255,255,0.99);
+      box-shadow:
+        inset 0 2.5px 2px #ffffff,
+        inset 0 -2.5px 4px rgba(15,23,42,0.07),
+        0 14px 34px rgba(15,23,42,0.12),
+        0 3px 8px rgba(15,23,42,0.06);
+    }
+    .seg-item {
+      position: relative;
+      z-index: 2;
+      width: 146px;
+      text-align: center;
+      font-size: 23px;
+      font-weight: 500;
+      color: #5b5b60;
+      letter-spacing: -0.015em;
+    }
+    .seg-item.on {
+      color: #1d1d1f;
+      font-weight: 600;
+    }
+
+    /* Cell 3: White Convex Action Pill (✓ Done) */
+    .act-pill {
+      height: 88px;
+      width: 224px;
+      padding: 0 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(244,247,252,0.82) 100%);
+      border: 2px solid rgba(255,255,255,0.99);
+      box-shadow:
+        inset 0 3px 2px #ffffff,
+        inset 0 -3px 5px rgba(15,23,42,0.08),
+        inset 4px 0 6px rgba(255,255,255,0.85),
+        inset -4px 0 6px rgba(255,255,255,0.85),
+        0 24px 56px rgba(15,23,42,0.11),
+        0 4px 12px rgba(15,23,42,0.06);
+      font-size: 25px;
+      font-weight: 600;
+      color: #1d1d1f;
+      letter-spacing: -0.015em;
+    }
+
+    /* Cell 4: Slider with Magnifying Glass Lens (放大透镜) */
+    .sl-wrap {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      width: 440px;
+    }
+    .sl-track {
+      position: relative;
+      flex: 1;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(120,120,128,0.22);
+    }
+    .sl-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1b82ff 0%, #3291ff 100%);
+    }
+    .sl-thumb {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2.5px solid rgba(255,255,255,0.97);
+    }
+    .sl-beam {
+      position: absolute;
+      left: -4px;
+      top: 50%;
+      width: 55%;
+      transform: translateY(-50%);
+      border-radius: 0 999px 999px 0;
+      background: linear-gradient(90deg, #007aff 0%, #3291ff 68%, #5ac8fa 100%);
+    }
+
+    /* Cell 5: Apple Blue Liquid Pill (X/Y 异频弹簧) */
+    .blue-pill {
+      height: 88px;
+      padding: 0 54px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #47a3ff 0%, #2484ff 55%, #0c6ae2 100%);
+      border: 2px solid rgba(155,216,255,0.78);
+      box-shadow:
+        inset 0 3px 3px rgba(255,255,255,0.7),
+        inset 0 -4px 6px rgba(0,56,148,0.24),
+        inset 4px 0 6px rgba(90,200,250,0.68),
+        inset -4px 0 6px rgba(90,200,250,0.68),
+        0 20px 44px rgba(50,145,255,0.25),
+        0 5px 14px rgba(0,102,214,0.18);
+      color: #ffffff;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    /* Cell 6: Search Pill + Pinch-Out Circular × (捏出清除) */
+    .sr-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sr-pill {
+      height: 86px;
+      width: 344px;
+      padding: 0 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(246,248,252,0.84) 100%);
+      border: 2px solid rgba(255,255,255,0.99);
+      box-shadow:
+        inset 0 3px 2px #ffffff,
+        inset 0 -3px 5px rgba(15,23,42,0.07),
+        0 20px 46px rgba(15,23,42,0.1);
+      font-size: 24px;
+      font-weight: 500;
+      color: #1d1d1f;
+    }
+    .sr-caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 28px;
+      background: #3291ff;
+      border-radius: 2px;
+      margin-left: 1px;
+    }
+    .sr-x {
+      height: 86px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(246,248,252,0.84) 100%);
+      border: 2px solid rgba(255,255,255,0.99);
+      box-shadow:
+        inset 0 3px 2px #ffffff,
+        inset 0 -3px 5px rgba(15,23,42,0.07),
+        0 18px 42px rgba(15,23,42,0.1);
+      color: #5b5b60;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <!-- R1C1 (#FFFFFF): Switch -->
+    <div class="cell w">
+      <div id="sw" class="sw">
+        <div id="sw-bar" class="sw-bar"></div>
+        <div id="sw-orb" class="sw-orb"></div>
+      </div>
+    </div>
+
+    <!-- R1C2 (#EFEFF4): Tabs -->
+    <div class="cell g">
+      <div class="seg">
+        <div id="seg-thumb" class="seg-thumb"></div>
+        <div id="seg-0" class="seg-item">Today</div>
+        <div id="seg-1" class="seg-item">Agents</div>
+        <div id="seg-2" class="seg-item">Models</div>
+      </div>
+    </div>
+
+    <!-- R1C3 (#FFFFFF): Action Done -->
+    <div class="cell w">
+      <div id="act-pill" class="act-pill">
+        <svg id="act-chk" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.5L10 17.5L19 7"/>
+        </svg>
+        <span id="act-txt">Done</span>
+      </div>
+    </div>
+
+    <!-- R2C1 (#EFEFF4): Slider Lens -->
+    <div class="cell g">
+      <div class="sl-wrap">
+        <svg width="30" height="30" viewBox="0 0 20 20" fill="#6e6e73">
+          <path d="M9.5 4.8L5.8 7.8H3.2C2.6 7.8 2.2 8.2 2.2 8.8V11.2C2.2 11.8 2.6 12.2 3.2 12.2H5.8L9.5 15.2C10 15.6 10.8 15.2 10.8 14.5V5.5C10.8 4.8 10 4.4 9.5 4.8Z"/>
+          <path d="M13.2 7.5C14.2 8.3 14.8 9.1 14.8 10C14.8 10.9 14.2 11.7 13.2 12.5" stroke="#6e6e73" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="sl-track">
+          <div id="sl-fill" class="sl-fill"></div>
+          <div id="sl-thumb" class="sl-thumb">
+            <div id="sl-beam" class="sl-beam"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- R2C2 (#FFFFFF): Blue Dual-Freq Spring Pill -->
+    <div class="cell w">
+      <div id="blue-pill" class="blue-pill">Get Started</div>
+    </div>
+
+    <!-- R2C3 (#EFEFF4): Search Pinch-Out × -->
+    <div class="cell g">
+      <div class="sr-wrap">
+        <div class="sr-pill">
+          <svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="#6e6e73" stroke-width="1.7">
+            <circle cx="7" cy="7" r="4.8"></circle>
+            <path d="M10.8 10.8L14 14" stroke-linecap="round"></path>
+          </svg>
+          <span id="sr-text">HaizhuAI</span><span id="sr-caret" class="sr-caret"></span>
+        </div>
+        <div id="sr-x" class="sr-x">
+          <svg width="20" height="20" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Analytical damped second-order spring step response (seamless deterministic 6.0s loop)
+    function springStep(dt, omega, zeta) {
+      if (dt <= 0) return 0;
+      if (dt > 1.8) return 1;
+      const wd = omega * Math.sqrt(Math.max(0.0001, 1 - zeta * zeta));
+      const env = Math.exp(-zeta * omega * dt);
+      return 1 - env * (Math.cos(wd * dt) + (zeta * omega / wd) * Math.sin(wd * dt));
+    }
+
+    function springImpulse(dt, omega, zeta) {
+      if (dt <= 0 || dt > 1.9) return 0;
+      const wd = omega * Math.sqrt(Math.max(0.0001, 1 - zeta * zeta));
+      return (Math.exp(-zeta * omega * dt) / wd) * Math.sin(wd * dt);
+    }
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function smooth(a, b, x) {
+      const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    }
+
+    const WORD = 'HaizhuAI';
+
+    window.__setTime = (tRaw) => {
+      const T = 6.0;
+      const t = ((tRaw % T) + T) % T;
+
+      // 1. Switch: OFF -> ON at t=0.8s, ON -> OFF at t=3.8s (seamless wrap!)
+      let swP = 0;
+      if (t >= 0.8 && t < 3.8) swP = springStep(t - 0.8, 20, 0.62);
+      else if (t >= 3.8) swP = 1 - springStep(t - 3.8, 20, 0.62);
+      const swC = Math.max(0, Math.min(1, swP));
+      const r = Math.round(lerp(220, 44, swC));
+      const g = Math.round(lerp(220, 199, swC));
+      const b = Math.round(lerp(226, 86, swC));
+      const swEl = document.getElementById('sw');
+      swEl.style.background = `rgb(${r},${g},${b})`;
+      swEl.style.boxShadow = `inset 0 3px 6px rgba(255,255,255,${(swC*0.32).toFixed(2)}), 0 16px 34px rgba(52,199,89,${(swC*0.18).toFixed(2)}), 0 4px 10px rgba(15,23,42,${(0.08*(1-swC)+0.06*swC).toFixed(2)})`;
+      document.getElementById('sw-bar').style.opacity = swC.toFixed(3);
+      const swVel = Math.abs(Math.sin(Math.min(Math.PI, ((t >= 0.8 && t < 1.2) ? (t-0.8)/0.4 : (t >= 3.8 && t < 4.2) ? (t-3.8)/0.4 : 0) * Math.PI)));
+      const swSX = 1 + swVel * 0.18;
+      const swSY = 1 / Math.sqrt(swSX);
+      document.getElementById('sw-orb').style.transform = `translate3d(${(swP * 80).toFixed(2)}px, 0, 0) scale(${swSX.toFixed(3)}, ${swSY.toFixed(3)})`;
+
+      // 2. Tabs: 0 -> 1 at 1.0s, 1 -> 2 at 2.8s, 2 -> 0 at 4.6s
+      let tabPos = 0;
+      let tabVel = 0;
+      if (t >= 1.0 && t < 2.8) {
+        tabPos = springStep(t - 1.0, 18, 0.72);
+        tabVel = Math.abs(springImpulse(t - 1.0, 18, 0.72));
+      } else if (t >= 2.8 && t < 4.6) {
+        tabPos = 1 + springStep(t - 2.8, 18, 0.72);
+        tabVel = Math.abs(springImpulse(t - 2.8, 18, 0.72));
+      } else if (t >= 4.6) {
+        tabPos = 2 - 2 * springStep(t - 4.6, 18, 0.72);
+        tabVel = Math.abs(springImpulse(t - 4.6, 18, 0.72)) * 1.4;
+      }
+      const segSX = 1 + Math.min(0.16, tabVel * 2.2);
+      document.getElementById('seg-thumb').style.transform = `translate3d(${(tabPos * 146).toFixed(2)}px, 0, 0) scaleX(${segSX.toFixed(3)})`;
+      const near = Math.round(Math.max(0, Math.min(2, tabPos)));
+      [0, 1, 2].forEach((i) => document.getElementById('seg-' + i).classList.toggle('on', i === near));
+
+      // 3. Action Pill: "Save Issue" -> "✓ Done" at 1.2s, morph back at 4.1s
+      const isDone = t >= 1.2 && t < 4.1;
+      let doneMorph = 0;
+      if (t >= 1.2 && t < 4.1) doneMorph = springStep(t - 1.2, 18, 0.64);
+      else if (t >= 4.1) doneMorph = 1 - springStep(t - 4.1, 18, 0.64);
+      const aDt = isDone ? (t - 1.2) : (t >= 4.1 ? t - 4.1 : t + 1.9);
+      const aPress = 1 - 1.55 * springImpulse(aDt, 16, 0.6);
+      const actEl = document.getElementById('act-pill');
+      actEl.style.width = `${lerp(224, 182, Math.max(0, Math.min(1.06, doneMorph))).toFixed(1)}px`;
+      actEl.style.transform = `scale(${aPress.toFixed(4)})`;
+      const chk = document.getElementById('act-chk');
+      const chkS = isDone ? Math.max(0, springStep(t - 1.2, 20, 0.55)) : 0;
+      chk.style.display = isDone ? 'block' : 'none';
+      chk.style.transform = `scale(${chkS.toFixed(3)})`;
+      document.getElementById('act-txt').textContent = isDone ? 'Done' : 'Save Issue';
+
+      // 4. Slider: smooth glide 28% -> 78% -> 28%, expanding into refracting lens while moving
+      const moveFwd = smooth(0.6, 2.7, t);
+      const moveBack = smooth(3.3, 5.4, t);
+      const slPct = 28 + 50 * (moveFwd - moveBack);
+      const lensAmt = Math.max(
+        smooth(0.45, 0.75, t) * (1 - smooth(2.65, 2.98, t)),
+        smooth(3.15, 3.45, t) * (1 - smooth(5.35, 5.65, t))
+      );
+      document.getElementById('sl-fill').style.width = `${slPct.toFixed(2)}%`;
+      const th = document.getElementById('sl-thumb');
+      th.style.left = `${slPct.toFixed(2)}%`;
+      th.style.width = `${lerp(72, 118, lensAmt).toFixed(1)}px`;
+      th.style.height = `${lerp(46, 74, lensAmt).toFixed(1)}px`;
+      th.style.background = lensAmt > 0.05
+        ? `radial-gradient(ellipse 52% 85% at 15% 50%, rgba(50,145,255,${(0.48*lensAmt).toFixed(2)}) 0%, rgba(90,200,250,${(0.2*lensAmt).toFixed(2)}) 54%, transparent 78%), linear-gradient(180deg, rgba(255,255,255,${lerp(0.97,0.88,lensAmt).toFixed(2)}) 0%, rgba(242,248,255,${lerp(0.88,0.68,lensAmt).toFixed(2)}) 100%)`
+        : 'linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(245,248,253,0.88) 100%)';
+      th.style.boxShadow = `inset ${(5*lensAmt).toFixed(1)}px 0 ${(7*lensAmt).toFixed(1)}px rgba(50,145,255,${(0.7*lensAmt).toFixed(2)}), inset 1px ${(3*lensAmt).toFixed(1)}px ${(4*lensAmt).toFixed(1)}px rgba(90,200,250,${(0.72*lensAmt).toFixed(2)}), inset 0 -${(3*lensAmt).toFixed(1)}px ${(5*lensAmt).toFixed(1)}px rgba(90,200,250,${(0.42*lensAmt).toFixed(2)}), 0 ${lerp(12,24,lensAmt).toFixed(1)}px ${lerp(28,54,lensAmt).toFixed(1)}px rgba(15,23,42,0.16)`;
+      const bm = document.getElementById('sl-beam');
+      bm.style.opacity = (lensAmt * 0.96).toFixed(3);
+      bm.style.height = `${lerp(11, 16, lensAmt).toFixed(1)}px`;
+
+      // 5. Apple Blue Pill: EXACT dual-frequency X (ω=17, ζ=0.42) / Y (ω=12, ζ=0.34) wobble + press (ω=16, ζ=0.6)
+      const hit1 = t >= 0.9 ? t - 0.9 : -1;
+      const hit2 = t >= 2.6 ? t - 2.6 : -1;
+      const hit3 = t >= 4.0 ? t - 4.0 : -1;
+      const bx = 1
+        + 2.35 * springImpulse(hit1, 17, 0.42)
+        - 1.85 * springImpulse(hit2, 17, 0.42)
+        + 1.95 * springImpulse(hit3, 17, 0.42);
+      const by = 1
+        - 1.85 * springImpulse(hit1, 12, 0.34)
+        + 1.55 * springImpulse(hit2, 12, 0.34)
+        - 1.50 * springImpulse(hit3, 12, 0.34);
+      const bp = 1 - 1.65 * springImpulse(hit2, 16, 0.6);
+      document.getElementById('blue-pill').style.transform = `scale(${(bx * bp).toFixed(4)}, ${(by * bp).toFixed(4)})`;
+
+      // 6. Search Bar: type "HaizhuAI" [0.5..2.1], hold [2.1..4.2], clear & pinch × back in [4.2..5.0]
+      let chars = 0;
+      if (t >= 0.5 && t < 4.2) {
+        chars = Math.min(WORD.length, Math.floor(((t - 0.5) / 1.4) * WORD.length) + 1);
+      }
+      document.getElementById('sr-text').textContent = chars > 0 ? WORD.slice(0, chars) : 'Search';
+      document.getElementById('sr-text').style.color = chars > 0 ? '#1d1d1f' : '#8e8e93';
+      document.getElementById('sr-caret').style.opacity = (Math.floor(t * 2.2) % 2 === 0 && chars > 0) ? '1' : '0';
+
+      let xAmt = 0;
+      if (t >= 0.55 && t < 4.2) xAmt = Math.max(0, springStep(t - 0.55, 18, 0.56));
+      else if (t >= 4.2) xAmt = Math.max(0, 1 - springStep(t - 4.2, 18, 0.68));
+      const xClamp = Math.max(0, Math.min(1.12, xAmt));
+      const sxEl = document.getElementById('sr-x');
+      sxEl.style.width = `${(Math.min(1, xClamp) * 86).toFixed(1)}px`;
+      sxEl.style.marginLeft = `${(Math.min(1, xClamp) * 18).toFixed(1)}px`; /* proportional >= 8px gap at 2x scale */
+      sxEl.style.opacity = Math.min(1, xClamp * 1.4).toFixed(3);
+      sxEl.style.transform = `scale(${Math.max(0.01, xClamp).toFixed(3)})`;
+      sxEl.style.borderWidth = xClamp > 0.05 ? '2px' : '0px';
+    };
+
+    window.__setTime(1.85);
+  </script>
+</body>
+</html>

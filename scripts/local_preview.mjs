@@ -35,9 +35,9 @@ const MIME = {
 const notes = [
   {
     id: 1,
-    message: 'Welcome aboard the HaizhuAI Floral Express. Every issue here is edited in Notion and served from the Cloudflare edge.',
-    post_slug: 'haizhuai-is-now-live-floral-express',
-    created_at: '2026-12-08T09:30:00.000Z',
+    message: '欢迎来到 HaizhuAI 2.0。全站已采用纯白 #FFFFFF 与苹果浅灰 #EFEFF4 液态玻璃规范重构，所有文章由 Notion 编排并经 Cloudflare 边缘网络实时送达。',
+    post_slug: 'haizhuai-ios-liquid-glass-redesign',
+    created_at: '2026-12-09T01:30:00.000Z',
   },
 ];
 
@@ -107,7 +107,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname === '/api/meta') {
     sendJson(res, 200, {
-      siteTitle: 'HaizhuAI · Floral Express Journal',
+      siteTitle: 'HaizhuAI · AI Journal & Liquid Glass Studio',
       notionDatabaseId: '4307683e-a178-81a8-9bc1-f76e0ed422a3',
       notionDatabaseUrl: 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3',
       githubRepoUrl: 'https://github.com/HaizhuAI/floral-express-blog',
@@ -137,7 +137,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname.startsWith('/api/posts/')) {
     let slug = decodeURIComponent(pathname.slice('/api/posts/'.length));
-    if (slug === 'ai-office-is-now-live-floral-express') slug = 'haizhuai-is-now-live-floral-express';
+    if (slug === 'ai-office-is-now-live-floral-express' || slug === 'haizhuai-is-now-live-floral-express') slug = 'haizhuai-ios-liquid-glass-redesign';
     const idx = posts.findIndex((p) => p.slug === slug);
     if (idx < 0) return sendJson(res, 404, { error: 'Post not found' });
     sendJson(res, 200, {
@@ -183,9 +183,9 @@ const server = http.createServer((req, res) => {
 
   const html = fs
     .readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf8')
-    .replace(/content="__OG_TITLE__"/g, 'content="HaizhuAI Is Now Live · Floral Express Journal"')
-    .replace(/content="__OG_DESC__"/g, 'content="Minimalist seasonal showcase and Notion-backed journal."')
-    .replace(/content="__OG_IMAGE__"/g, 'content="/media/poster-spring.jpg"');
+    .replace(/content="__OG_TITLE__"/g, 'content="HaizhuAI · AI 深度资讯与 iOS 液态玻璃动效站"')
+    .replace(/content="__OG_DESC__"/g, 'content="Pure-light Apple iOS Liquid Glass AI newsroom and journal."')
+    .replace(/content="__OG_IMAGE__"/g, 'content="/media/haizhuai-cover-liquid.jpg"');
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end(html);
 });
