@@ -223,8 +223,11 @@ async function handleApiPosts(url, env) {
 }
 
 async function handleApiSinglePost(slug, env) {
-  const clean = decodeURIComponent(slug).trim();
+  let clean = decodeURIComponent(slug).trim();
   if (!clean) return jsonResponse({ error: 'Invalid slug' }, 400);
+  if (clean === 'ai-office-is-now-live-floral-express') {
+    clean = 'haizhuai-is-now-live-floral-express';
+  }
 
   const row = await env.DB.prepare(
     `SELECT * FROM posts WHERE slug = ? AND status = 'Published' LIMIT 1`
@@ -265,7 +268,7 @@ async function handleApiMeta(env) {
   ]);
 
   return jsonResponse({
-    siteTitle: env.SITE_TITLE || 'AI Office · Floral Express Journal',
+    siteTitle: env.SITE_TITLE || 'HaizhuAI · Floral Express Journal',
     siteUrl: env.SITE_URL || '',
     notionDatabaseId: env.NOTION_DATABASE_ID || '',
     notionDataSourceId: env.NOTION_DATA_SOURCE_ID || '',
@@ -474,7 +477,7 @@ async function handleRss(env) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${escapeXml(env.SITE_TITLE || 'AI Office · Floral Express Journal')}</title>
+    <title>${escapeXml(env.SITE_TITLE || 'HaizhuAI · Floral Express Journal')}</title>
     <link>${siteUrl}</link>
     <description>Minimalist editorial journal synced from Notion and hosted on Cloudflare Workers.</description>
     <language>zh-CN</language>${items}
@@ -524,12 +527,15 @@ async function serveSpa(request, env, url) {
   const match = url.pathname.match(/^\/journal\/([^/]+)\/?$/);
 
   if (match && env.DB) {
-    const slug = decodeURIComponent(match[1]);
+    let slug = decodeURIComponent(match[1]);
+    if (slug === 'ai-office-is-now-live-floral-express') {
+      slug = 'haizhuai-is-now-live-floral-express';
+    }
     const row = await env.DB.prepare(
       `SELECT title, excerpt, cover_image FROM posts WHERE slug = ? AND status = 'Published' LIMIT 1`
     ).bind(slug).first();
     if (row) {
-      const fullTitle = `${row.title} | AI Office Journal`;
+      const fullTitle = `${row.title} | HaizhuAI Journal`;
       const imgUrl = row.cover_image?.startsWith('http')
         ? row.cover_image
         : `${siteUrl}${row.cover_image || '/media/poster-spring.jpg'}`;
@@ -541,8 +547,8 @@ async function serveSpa(request, env, url) {
     }
   }
   html = html
-    .replace(/content="__OG_TITLE__"/g, 'content="AI Office Is Now Live · Floral Express Journal"')
-    .replace(/content="__OG_DESC__"/g, 'content="A full-screen seasonal botanical subway brand stage and minimalist Notion-backed journal on Cloudflare Workers."')
+    .replace(/content="__OG_TITLE__"/g, 'content="HaizhuAI Is Now Live · Floral Express Journal"')
+    .replace(/content="__OG_DESC__"/g, 'content="A globally interactive seasonal botanical subway brand stage and minimalist Notion-backed journal by HaizhuAI."')
     .replace(/content="__OG_IMAGE__"/g, `content="${siteUrl}/media/poster-spring.jpg"`);
 
   return new Response(html, {

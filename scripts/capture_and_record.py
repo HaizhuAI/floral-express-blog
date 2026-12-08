@@ -1,13 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated visual QA + high-precision 1080p MP4 showcase recorder for Floral Express.
-1. Serves local preview (expects http://127.0.0.1:8788 running) & optionally Workbench UI (http://127.0.0.1:47891).
-2. Audits console errors, broken images, nav wrapping, font loading, and horizontal overflow (desktop & mobile).
-3. Captures crisp PNG screenshots for visual inspection and GitHub README.
-4. Composites real Playwright-rendered 4-act scroll typography overlays (Cormorant Garamond + Plus Jakarta Sans)
-   onto the native 1920x1080 Veo 3.1 seasonal flower train video via FFmpeg, producing:
-   - media-stage/floral-express-showcase.mp4 (1920x1080, 24fps, 14.8s synchronized 4-season scroll reel)
-   - docs/screenshots/floral-express-preview.gif (960x540 animated preview for GitHub README)
+Automated interactive QA + visual capture + 1080p MP4 showcase recorder for HaizhuAI Floral Express.
 """
 
 import json
@@ -24,10 +17,9 @@ MEDIA_RAW = ROOT / "media-raw"
 MEDIA_STAGE = ROOT / "media-stage"
 TMP_OVERLAY = ROOT / "media-raw" / "_reel_overlay"
 BASE_URL = os.environ.get("PREVIEW_URL", "http://127.0.0.1:8788")
-WB_URL = os.environ.get("WORKBENCH_URL", "http://127.0.0.1:47891")
 
 FPS = 24
-DURATION = 14.0  # seconds
+DURATION = 14.0
 TOTAL_FRAMES = int(FPS * DURATION)
 
 
@@ -41,13 +33,7 @@ def smoothstep(a: float, b: float, x: float) -> float:
 
 
 def progress_for_time(t: float) -> float:
-    """Choreographed scroll curve with calm reading holds on all 4 acts."""
-    # Act 0 hold [0..2.7], glide to Act 1 [2.7..3.6], hold [3.6..6.1],
-    # glide to Act 2 [6.1..7.0], hold [7.0..9.6], glide to Act 3 [9.6..10.5], hold [10.5..14.0]
-    p0 = 0.02
-    p1 = 0.375
-    p2 = 0.625
-    p3 = 0.92
+    p0, p1, p2, p3 = 0.02, 0.375, 0.625, 0.92
     if t < 2.7:
         return p0
     if t < 3.6:
@@ -68,25 +54,21 @@ def audit_page(page, label: str) -> dict:
         """(label) => {
           const docW = document.documentElement.scrollWidth;
           const winW = window.innerWidth;
-          const imgs = [...document.querySelectorAll('img')].filter(el => el.offsetParent !== null);
-          const brokenImgs = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'));
-          const navLinks = [...document.querySelectorAll('.site-nav a')].filter(el => el.offsetParent !== null);
-          const navTops = navLinks.map(a => Math.round(a.getBoundingClientRect().top));
-          const navSingleLine = navTops.length === 0 || (Math.max(...navTops) - Math.min(...navTops) <= 4);
+          const navLinks = [...document.querySelectorAll('.site-nav a, .site-nav button')].filter(el => el.offsetParent !== null);
+          const navMids = navLinks.map(a => { const r = a.getBoundingClientRect(); return Math.round(r.top + r.height / 2); });
+          const navSingleLine = navMids.length === 0 || (Math.max(...navMids) - Math.min(...navMids) <= 6);
           const loadedFonts = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family);
           const h1 = document.querySelector('h1');
-          const h1Style = h1 ? getComputedStyle(h1) : null;
           return {
             label,
             viewport: { w: winW, h: window.innerHeight },
             scrollWidth: docW,
             overflowX: docW > winW + 1,
-            visibleImages: imgs.length,
-            brokenImgs,
             navSingleLine,
             loadedFonts: [...new Set(loadedFonts)],
-            h1Visible: h1 ? getComputedStyle(h1.closest('.film-act') || h1).opacity : null,
-            h1Font: h1Style ? h1Style.fontFamily : null,
+            h1Text: h1 ? h1.textContent.replace(/\\s+/g, ' ').trim() : null,
+            h1Opacity: h1 ? getComputedStyle(h1.closest('.film-act') || h1).opacity : null,
+            mood: document.documentElement.getAttribute('data-season-mood'),
           };
         }""",
         label,
@@ -112,15 +94,15 @@ def seek_video(page, seconds: float):
 
 def main():
     SHOTS_DIR.mkdir(parents=True, exist_ok=True)
-    record_only = "--skip-reel" in sys.argv
+    skip_reel = "--skip-reel" in sys.argv
     console_errors = []
     failed_requests = []
     audits = []
+    interactions = {}
 
     chrome_exe = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
     launch_kwargs = {"headless": True}
     if Path(chrome_exe).exists():
-        # System Chrome supports native H.264 MP4 decoding inside <video>!
         launch_kwargs["executable_path"] = chrome_exe
 
     with sync_playwright() as p:
@@ -134,60 +116,98 @@ def main():
 
         page.goto(BASE_URL, wait_until="networkidle", timeout=45000)
         page.evaluate("() => document.fonts.ready")
-        page.wait_for_timeout(900)
-
-        # Wait briefly for video metadata
+        page.wait_for_timeout(1000)
         page.evaluate("() => new Promise(r => { const v = document.getElementById('hero-video'); if (!v || v.readyState >= 2) return r(); v.addEventListener('loadeddata', r, {once:true}); setTimeout(r, 3500); })")
 
-        # Act 1 (Spring hydrangeas — video frame near spring start)
+        # Act 1 (Spring — HaizhuAI IS NOW Live)
         page.evaluate("() => window.__setFilmProgress(0)")
         seek_video(page, 0.08)
         page.screenshot(path=str(SHOTS_DIR / "01-hero-act1-desktop.png"))
         audits.append(audit_page(page, "desktop-hero-act1"))
 
-        # Act 2 (Late Spring / Summer)
+        # Act 2 (Summer)
         page.evaluate("() => window.__setFilmProgress(0.375)")
         seek_video(page, 1.4)
         page.screenshot(path=str(SHOTS_DIR / "02-hero-act2-summer.png"))
 
-        # Act 3 (Golden Autumn)
+        # Act 3 (Autumn)
         page.evaluate("() => window.__setFilmProgress(0.625)")
         seek_video(page, 3.6)
         page.screenshot(path=str(SHOTS_DIR / "03-hero-act3-autumn.png"))
 
-        # Act 4 (Frosted Winter — late carriage frost frames)
-        page.evaluate("() => window.__setFilmProgress(0.92)")
-        seek_video(page, 7.25)
-        page.screenshot(path=str(SHOTS_DIR / "04-hero-act4-winter.png"))
-
-        # Scrolled below fold: Lead story (align neatly below sticky 68px header)
+        # Below fold: Lead story
         page.evaluate("() => window.scrollTo(0, document.getElementById('featured').offsetTop - 68)")
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(650)
         page.screenshot(path=str(SHOTS_DIR / "05-lead-story-desktop.png"))
 
-        # Four seasons cinematography study (switch to Autumn plate for rich visual contrast!)
+        # Seasons study — Single plate (Autumn)
         page.evaluate("() => window.scrollTo(0, document.getElementById('seasons').offsetTop - 68)")
-        page.locator('.plate-controls [data-plate="autumn"]').click()
+        page.locator('#plate-tabs [data-plate="autumn"]').click()
         page.wait_for_timeout(550)
         page.screenshot(path=str(SHOTS_DIR / "06-seasons-study-desktop.png"))
 
-        # Journal archive (Notion-synced rows — full heading + filter toolbar visible)
+        # Interactive check 1: Before/After Split-Curtain Comparator (Spring vs Winter at 50%)
+        page.locator('[data-plate-mode="compare"]').click()
+        page.wait_for_timeout(450)
+        page.evaluate("() => { const vp = document.getElementById('compare-viewport'); vp.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); }")
+        page.wait_for_timeout(200)
+        interactions["compareCurtainValue"] = page.locator("#compare-viewport").get_attribute("aria-valuenow")
+        page.screenshot(path=str(SHOTS_DIR / "06b-seasons-compare-desktop.png"))
+
+        # Interactive check 2: Switch back to single, test Journal season filter tab & sliding ink bar
+        page.locator('[data-plate-mode="single"]').click()
         page.evaluate("() => window.scrollTo(0, document.getElementById('journal').offsetTop - 68)")
-        page.wait_for_timeout(600)
+        page.wait_for_timeout(650)
         page.screenshot(path=str(SHOTS_DIR / "07-journal-archive-desktop.png"))
+        page.locator('#season-tabs [data-season="Autumn"]').click()
+        page.wait_for_timeout(450)
+        interactions["autumnFilterCount"] = page.locator("#journal-count").text_content()
+        page.locator('#season-tabs [data-season="All"]').click()
+        page.wait_for_timeout(350)
         audits.append(audit_page(page, "desktop-journal"))
 
-        # Workbench section
+        # Interactive check 3: MCP Workbench Live Trace Simulator (studio-video-a)
         page.evaluate("() => window.scrollTo(0, document.getElementById('workbench').offsetTop - 68)")
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(400)
+        page.locator('.alias-row[data-alias="studio-video-a"]').click()
+        page.wait_for_timeout(2300)
+        page.evaluate("() => window.scrollTo(0, document.getElementById('workbench').offsetTop - 68)")
+        page.mouse.move(40, 40)
+        page.wait_for_timeout(250)
+        interactions["workbenchTraceLabel"] = page.locator("#trace-step-label").text_content()
         page.screenshot(path=str(SHOTS_DIR / "08-workbench-desktop.png"))
 
-        # Test clicking lead article -> Article reader view
-        page.goto(f"{BASE_URL}/journal/ai-office-is-now-live-floral-express", wait_until="networkidle", timeout=30000)
+        # Interactive check 4: Global Season Mood switcher
+        page.locator("#mood-trigger").click()
+        page.locator('[data-set-mood="autumn"]').click()
+        page.wait_for_timeout(200)
+        interactions["moodLocked"] = page.evaluate("() => document.documentElement.getAttribute('data-season-mood')")
+        page.locator("#mood-trigger").click()
+        page.locator('[data-set-mood="auto"]').click()
+        page.wait_for_timeout(200)
+
+        # Interactive check 5: Global Ctrl+K Command Palette
+        page.evaluate("() => window.scrollTo(0, document.getElementById('journal').offsetTop - 68)")
+        page.wait_for_timeout(250)
+        page.keyboard.press("Control+k")
+        page.wait_for_timeout(350)
+        interactions["cmdPaletteOpen"] = page.evaluate("() => document.getElementById('cmd-dialog').open")
+        page.screenshot(path=str(SHOTS_DIR / "13-command-palette-desktop.png"))
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(200)
+
+        # Article Reader view (/journal/haizhuai-is-now-live-floral-express) with sticky TOC
+        page.goto(f"{BASE_URL}/journal/haizhuai-is-now-live-floral-express", wait_until="networkidle", timeout=30000)
         page.evaluate("() => document.fonts.ready")
         page.wait_for_timeout(600)
+        interactions["articleTocCount"] = page.locator("#art-toc-list a").count()
         page.screenshot(path=str(SHOTS_DIR / "09-article-reader-desktop.png"))
         audits.append(audit_page(page, "desktop-article-reader"))
+
+        # Also verify legacy slug alias redirects seamlessly
+        page.goto(f"{BASE_URL}/journal/ai-office-is-now-live-floral-express", wait_until="networkidle", timeout=20000)
+        page.wait_for_timeout(300)
+        interactions["legacySlugTitle"] = page.locator("#art-title").text_content()
         ctx.close()
 
         # ---- 2. MOBILE (390x844) ----
@@ -195,32 +215,20 @@ def main():
         mpage = mctx.new_page()
         mpage.goto(BASE_URL, wait_until="networkidle", timeout=45000)
         mpage.evaluate("() => document.fonts.ready")
-        mpage.wait_for_timeout(700)
-        seek_video(mpage, 0.25)
+        mpage.wait_for_timeout(800)
+        seek_video(mpage, 0.08)
         mpage.evaluate("() => window.__setFilmProgress(0)")
         mpage.screenshot(path=str(SHOTS_DIR / "10-mobile-hero.png"))
         audits.append(audit_page(mpage, "mobile-hero"))
 
         mpage.evaluate("() => window.scrollTo(0, document.getElementById('journal').offsetTop - 68)")
-        mpage.wait_for_timeout(500)
+        mpage.wait_for_timeout(600)
         mpage.screenshot(path=str(SHOTS_DIR / "11-mobile-journal.png"))
         audits.append(audit_page(mpage, "mobile-journal"))
         mctx.close()
 
-        # ---- 3. LOCAL WORKBENCH UI (Optional if running) ----
-        try:
-            wctx = browser.new_context(viewport={"width": 1360, "height": 860}, device_scale_factor=1)
-            wpage = wctx.new_page()
-            wpage.goto(WB_URL, wait_until="domcontentloaded", timeout=10000)
-            wpage.wait_for_selector("#profiles-body tr td strong", timeout=8000)
-            wpage.wait_for_timeout(700)
-            wpage.screenshot(path=str(SHOTS_DIR / "12-mcp-workbench-ui.png"))
-            wctx.close()
-        except Exception as e:
-            print(f"INFO: Skipped Workbench UI screenshot ({e})")
-
-        # ---- 4. RECORD FRAME-ACCURATE 1080p MP4 SCROLL REEL ----
-        if not record_only:
+        # ---- 3. RE-RECORD 1080p MP4 SCROLL REEL WITH HaizhuAI BRAND ----
+        if not skip_reel:
             if TMP_OVERLAY.exists():
                 shutil.rmtree(TMP_OVERLAY)
             TMP_OVERLAY.mkdir(parents=True, exist_ok=True)
@@ -229,18 +237,17 @@ def main():
             rpage = rctx.new_page()
             rpage.goto(f"{BASE_URL}/?reel=1", wait_until="networkidle", timeout=45000)
             rpage.evaluate("() => document.fonts.ready")
-            rpage.wait_for_timeout(500)
+            rpage.wait_for_timeout(950)
 
-            # Hide backdrop media & make root transparent so we overlay onto native 1080p Veo 3.1 frames with ZERO quality loss
             rpage.add_style_tag(content="""
               html, body, .film-track, .film-sticky { background: transparent !important; }
               #hero-video, #hero-fallback-img { visibility: hidden !important; opacity: 0 !important; }
               #featured, #seasons, #journal, #workbench, #notes, .site-footer { visibility: hidden !important; }
-              .site-header { opacity: 0.92 !important; background: linear-gradient(180deg, rgba(14,18,15,0.38) 0%, transparent 100%) !important; }
+              .site-header { opacity: 0.94 !important; background: linear-gradient(180deg, rgba(14,18,15,0.4) 0%, transparent 100%) !important; }
+              .hero-title { animation: none !important; }
             """)
             rpage.wait_for_timeout(200)
 
-            # Cache identical hold frames so rendering 336 frames finishes in seconds!
             last_p = None
             last_bytes = None
             rendered_unique = 0
@@ -260,11 +267,10 @@ def main():
             rctx.close()
             print(f"Rendered {TOTAL_FRAMES} overlay frames ({rendered_unique} unique).")
 
-            # Composite over full native 1920x1080 Veo 3.1 video stretched gently to 14.0s (spring -> autumn -> winter synced!)
             src_veo = MEDIA_RAW / "floral-train-veo31.mp4"
             out_mp4 = MEDIA_STAGE / "floral-express-showcase.mp4"
             ratio = DURATION / 7.833333
-            cmd_mp4 = [
+            subprocess.run([
                 "ffmpeg", "-y", "-v", "error",
                 "-i", str(src_veo),
                 "-framerate", str(FPS),
@@ -278,32 +284,40 @@ def main():
                 "-profile:v", "high", "-level", "4.1",
                 "-movflags", "+faststart",
                 str(out_mp4),
-            ]
-            subprocess.run(cmd_mp4, check=True)
+            ], check=True)
             print(f"Saved showcase MP4: {out_mp4} ({out_mp4.stat().st_size} bytes)")
 
-            # Also build a crisp lightweight animated GIF preview (560x315 @ 6fps, ~3.5MB) for fast GitHub README playback!
+            # Extract crisp unclipped 16:9 frosted-winter frame for Act IV screenshot
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error",
+                "-ss", "12.6",
+                "-i", str(out_mp4),
+                "-frames:v", "1",
+                "-vf", "scale=1440:810:flags=lanczos",
+                str(SHOTS_DIR / "04-hero-act4-winter.png"),
+            ], check=True)
+
+            # Compact animated GIF (<5 MB) for instant GitHub README inline playback
             out_gif = SHOTS_DIR / "floral-express-preview.gif"
-            cmd_gif = [
+            subprocess.run([
                 "ffmpeg", "-y", "-v", "error",
                 "-i", str(out_mp4),
-                "-vf", "fps=6,scale=560:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=64:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3",
+                "-vf", "fps=5,scale=480:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=64:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3",
                 str(out_gif),
-            ]
-            subprocess.run(cmd_gif, check=True)
+            ], check=True)
             print(f"Saved README GIF: {out_gif} ({out_gif.stat().st_size} bytes)")
 
             shutil.rmtree(TMP_OVERLAY, ignore_errors=True)
 
         browser.close()
 
-    report = {
+    print("=== QA REPORT ===")
+    print(json.dumps({
         "audits": audits,
+        "interactions": interactions,
         "consoleErrors": console_errors,
         "failedRequests": failed_requests,
-    }
-    print("=== QA REPORT ===")
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    }, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

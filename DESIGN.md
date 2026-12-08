@@ -1,7 +1,7 @@
 ---
 version: "alpha"
-name: "Floral Express — AI Office Journal"
-description: "Minimalist luxury editorial brand stage and Notion-backed technical journal anchored by a full-bleed seasonal flower-train film loop."
+name: "HaizhuAI · Floral Express Journal"
+description: "Global dynamic interactive brand stage and Notion-backed minimalist editorial blog for HaizhuAI, anchored by a full-bleed seasonal flower-train film loop."
 colors:
   primary: "#1E3A2F"
   primaryHover: "#152B22"
@@ -113,7 +113,7 @@ components:
 
 ## Overview
 
-Floral Express pairs an uninterrupted, full-bleed seasonal subway film stage (`100dvh`, anchored by a centered ochre-yellow carriage door) with a serene gallery-white editorial blog synced from Notion and served on Cloudflare Workers. Every layout decision favors stillness, architectural whitespace, hairline separation, and unmistakable serif/sans contrast over boxed card templates.
+HaizhuAI pairs an uninterrupted, full-bleed seasonal subway film stage (`100dvh`, anchored by a centered ochre-yellow carriage door) with a globally interactive, gallery-white editorial blog synced from Notion and served on Cloudflare Workers. Every layout decision favors stillness, architectural whitespace, hairline separation, and unmistakable serif/sans contrast over boxed card templates.
 
 ## Colors
 
@@ -132,7 +132,7 @@ Seasonal semantic text marks used in journal metadata: Spring `#9E5C6B`, Summer 
 
 Strictly two font families across the entire site:
 
-1. **Serif (`Cormorant Garamond` + `Noto Serif SC` / `Songti SC` CJK fallback)** for display scale, sweeping calligraphic italics inside `AI Office IS NOW Live`, section headings, and article titles.
+1. **Serif (`Cormorant Garamond` + `Noto Serif SC` / `Songti SC` CJK fallback)** for display scale, sweeping calligraphic italics inside `Haizhu AI IS NOW Live`, section headings, and article titles.
 2. **Sans (`Plus Jakarta Sans` + `PingFang SC` / `Microsoft YaHei UI` CJK fallback)** for crisp structural tension inside the mixed hero display, navigation links, body prose, and metadata. Use `font-variant-numeric: tabular-nums` instead of adding a third monospace face for dates, issue numbers, and reading durations.
 
 Below the opening hero and navbar brand wordmark, every element locks onto three consistent body sizes: `heading` (`2.125rem`), `body` (`1rem`), and `small` (`0.875rem`). Zero text above the fold falls below `14px`.
@@ -153,13 +153,14 @@ Sharp `0px` architectural corners for photography, video frames, tables, and jou
 
 ## Motion & Micro-interaction
 
-- **Scroll-Linked Acts**: `requestAnimationFrame`-throttled vertical scroll calculation drives continuous `opacity` and subtle `translate3d` transitions between the 4 text blocks overlaid on the looping flower train video (`200ms` UI easing, `520ms` act reveal curve, `680ms` optical plate zoom, all using `cubic-bezier(0.22, 1, 0.36, 1)`).
-- **Explicit Properties Only**: Never write `transition: all`; name `opacity`, `transform`, `color`, `border-color`, or `background-color`.
-- **Reduced Motion**: Under `@media (prefers-reduced-motion: reduce)`, pause video autoplay to the spring poster plate and stack all four editorial acts at full opacity.
+- **Scroll-Linked Acts & Parallax**: `requestAnimationFrame`-throttled vertical scroll calculation drives continuous `opacity`, `translate3d`, and subtle dolly-zoom depth across the 4 text blocks overlaid on the looping flower train video (`200ms` UI easing, `520ms` act reveal curve, `680ms` optical plate zoom, all using `cubic-bezier(0.22, 1, 0.36, 1)`).
+- **Global Kinetic Interactions**: Smooth seasonal bokeh canvas reacting to scroll velocity and pointer breeze, spring-interpolated desktop optical cursor lens, magnetic pill buttons, draggable before/after season comparison curtain, sliding tab ink indicator, `Ctrl+K` command palette, interactive MCP pipeline trace simulator, and native View Transitions.
+- **Explicit Properties Only**: Never write `transition: all`; name `opacity`, `transform`, `color`, `border-color`, `clip-path`, or `background-color`.
+- **Reduced Motion**: Under `@media (prefers-reduced-motion: reduce)`, pause video autoplay, hide ambient canvas motes and custom cursor lens, disable parallax, and render all sections cleanly at full opacity.
 
 ## Voice & Content Strategy
 
-Direct, calm, concrete prose. Preserve the user-supplied brand headline **AI OFFICE IS NOW LIVE** with calligraphic italic serif and clean sans-serif mixing. Avoid pre-heading eyebrow labels, ALL-CAPS micro-kickers, decorative non-interactive pills, synthetic live dots, and em-dashes in generated UI copy.
+Direct, calm, concrete prose. Feature the brand headline **Haizhu AI IS NOW Live** with calligraphic italic serif and clean sans-serif mixing. Avoid pre-heading eyebrow labels, ALL-CAPS micro-kickers, decorative non-interactive pills, synthetic live dots, and em-dashes in generated UI copy.
 
 ## Components
 
@@ -170,7 +171,7 @@ Direct, calm, concrete prose. Preserve the user-supplied brand headline **AI OFF
 
 ## Do's and Don'ts
 
-- **Do** let the centered yellow subway door breathe beneath `AI Office IS NOW Live`.
+- **Do** let the centered yellow subway door breathe beneath `Haizhu AI IS NOW Live`.
 - **Do** keep consecutive paragraphs and bullet lists at identical `1rem` body sizing.
 - **Do** isolate all media API keys behind the local DPAPI-sealed `haizhu-media-workbench` MCP plugin.
 - **Don't** add eyebrow kickers, decorative rounded tags over photography, fake status dots, or decorative `01 / 04` prefixes above section headings.

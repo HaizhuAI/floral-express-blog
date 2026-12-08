@@ -35,8 +35,8 @@ const MIME = {
 const notes = [
   {
     id: 1,
-    message: 'Welcome aboard the Floral Express. Every issue here is edited in Notion and served from the Cloudflare edge.',
-    post_slug: 'ai-office-is-now-live-floral-express',
+    message: 'Welcome aboard the HaizhuAI Floral Express. Every issue here is edited in Notion and served from the Cloudflare edge.',
+    post_slug: 'haizhuai-is-now-live-floral-express',
     created_at: '2026-12-08T09:30:00.000Z',
   },
 ];
@@ -107,7 +107,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname === '/api/meta') {
     sendJson(res, 200, {
-      siteTitle: 'AI Office · Floral Express Journal',
+      siteTitle: 'HaizhuAI · Floral Express Journal',
       notionDatabaseId: '4307683e-a178-81a8-9bc1-f76e0ed422a3',
       notionDatabaseUrl: 'https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3',
       githubRepoUrl: 'https://github.com/HaizhuAI/floral-express-blog',
@@ -136,7 +136,8 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname.startsWith('/api/posts/')) {
-    const slug = decodeURIComponent(pathname.slice('/api/posts/'.length));
+    let slug = decodeURIComponent(pathname.slice('/api/posts/'.length));
+    if (slug === 'ai-office-is-now-live-floral-express') slug = 'haizhuai-is-now-live-floral-express';
     const idx = posts.findIndex((p) => p.slug === slug);
     if (idx < 0) return sendJson(res, 404, { error: 'Post not found' });
     sendJson(res, 200, {
@@ -182,7 +183,7 @@ const server = http.createServer((req, res) => {
 
   const html = fs
     .readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf8')
-    .replace(/content="__OG_TITLE__"/g, 'content="AI Office Is Now Live · Floral Express Journal"')
+    .replace(/content="__OG_TITLE__"/g, 'content="HaizhuAI Is Now Live · Floral Express Journal"')
     .replace(/content="__OG_DESC__"/g, 'content="Minimalist seasonal showcase and Notion-backed journal."')
     .replace(/content="__OG_IMAGE__"/g, 'content="/media/poster-spring.jpg"');
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });

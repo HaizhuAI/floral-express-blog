@@ -119,7 +119,7 @@ const ARTICLE_MAP = [
   },
 ];
 
-const FLAGSHIP_MD = `一节稳步向前推进的复古花店列车，是我们为 **AI Office** 打造的第一期发刊号。从单镜头四季切换的电影背景，到克制留白的四段滚动文案，再到零密钥暴露的本地 MCP 工作台插件，这篇文章完整记录了整套作品的设计思路、提示词结构与工程实现。
+const FLAGSHIP_MD = `一节稳步向前推进的复古花店列车，是我们为 **HaizhuAI** 打造的第一期发刊号。从单镜头四季切换的电影背景，到克制留白的四段滚动文案、可拖拽四季对比幕布、全局季节光尘画布与 \`⌘K\` 快捷命令面板，再到零密钥暴露的本地 MCP 工作台插件，这篇文章完整记录了整套作品的设计思路、提示词结构与工程实现。
 
 ![春季车厢：粉白绣球与黄铜扶手围绕居中赭黄色车门](/media/poster-spring.jpg)
 *图 1：春季车厢关键帧（16:9 对称一点透视，居中哑光赭黄色车门作为视觉锚点）。*
@@ -148,15 +148,15 @@ const FLAGSHIP_MD = `一节稳步向前推进的复古花店列车，是我们�
 
 | 幕次 | 季节氛围 | 主句 | 叙事落点 |
 | :--- | :--- | :--- | :--- |
-| **Act I** | 春 · 绣球 | \`AI Office IS NOW Live\` | 花体斜体衬线与极细无衬线混排主视觉 |
+| **Act I** | 春 · 绣球 | \`Haizhu AI IS NOW Live\` | 花体斜体衬线与极细无衬线混排主视觉 |
 | **Act II** | 夏 · 蕨类 | \`Work blooms where noise recedes.\` | 把繁杂工具与提示词整理为安静工作流 |
 | **Act III** | 秋 · 麦穗 | \`Every draft matures in season.\` | 以 Notion 为唯一稿库，边缘网络即时送达 |
 | **Act IV** | 冬 · 霜枝 | \`Private keys stay beneath the frost.\` | 密钥封存于本机加密库，与 AI 上下文彻底隔离 |
 
 整站严格遵守两套字体与三阶正文字号：
 
-- **花体衬线（Cormorant Garamond + 宋体衬线回退）**：承担 \`Office\`、\`Live\` 与章节标题的情绪张力。
-- **几何无衬线（Plus Jakarta Sans + 中文无衬线回退）**：承担 \`AI\`、\`IS NOW\`、正文段落与导航链接的秩序感，数字列统一开启 \`tabular-nums\`。
+- **花体衬线（Cormorant Garamond + 宋体衬线回退）**：承担 \`AI\`、\`Live\` 与章节标题的情绪张力。
+- **几何无衬线（Plus Jakarta Sans + 中文无衬线回退）**：承担 \`Haizhu\`、\`IS NOW\`、正文段落与导航链接的秩序感，数字列统一开启 \`tabular-nums\`。
 - **零装饰噪点**：不堆叠无意义的胶囊标签、眉题 kicker、虚假呼吸灯或套娃卡片边框，所有层级仅靠留白、明度与 \`1px\` 细线拉开。
 
 ![冬季绿丝绒座椅与覆霜白枝车厢](/media/plate-winter.jpg)
@@ -262,12 +262,12 @@ function main() {
   const syncedAt = new Date().toISOString();
   const posts = [
     {
-      slug: 'ai-office-is-now-live-floral-express',
+      slug: 'haizhuai-is-now-live-floral-express',
       notionPageId: null,
       notionUrl: NOTION_DB_URL,
       issue: 'No. 10',
-      title: 'AI Office Is Now Live：花店列车换季全屏品牌站与脱敏 MCP 工作台实录',
-      excerpt: '从 Veo 3.1 四季花店列车匀速推进镜头，到花体衬线与无衬线混排的四段滚动文案，再到 Windows DPAPI 加密封存的本地 MCP 工作台与 Notion + Cloudflare 边缘博客全链路复盘。',
+      title: 'HaizhuAI Is Now Live：花店列车换季全屏品牌站与脱敏 MCP 工作台实录',
+      excerpt: '从 Veo 3.1 四季花店列车匀速推进镜头，到花体衬线与无衬线混排的四段滚动文案、全局动态交互引擎，再到 Windows DPAPI 加密封存的本地 MCP 工作台与 Notion + Cloudflare 边缘博客全链路复盘。',
       season: 'Spring',
       category: 'Editorial',
       status: 'Published',
