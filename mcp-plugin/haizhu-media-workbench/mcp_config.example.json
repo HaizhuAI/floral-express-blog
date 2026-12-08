@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "haizhu-media-workbench": {
+      "command": "node",
+      "args": [
+        "<YOUR_HOME>/.gemini/config/plugins/haizhu-media-workbench/server/mcp_server.mjs"
+      ],
+      "env": {
+        "HAIZHU_WORKBENCH_PORT": "47891"
+      }
+    }
+  }
+}

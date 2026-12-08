@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haizhu Media Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-subtle: #edeae2;
+      --ink: #161815;
+      --muted: #5a5d55;
+      --line: rgba(22, 24, 21, 0.12);
+      --accent: #214032;
+      --accent-ink: #f6f4ef;
+      --signal: #c99420;
+      --ok: #1f6b48;
+      --err: #9c342b;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-heading: 1.5rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+    .wordmark span { font-style: italic; font-weight: 400; color: var(--accent); }
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+    .tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+    }
+    h1, h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    h1 { font-size: clamp(2.1rem, 3.2vw, 2.8rem); }
+    h2 { font-size: var(--text-heading); }
+    .muted { color: var(--muted); font-size: var(--text-sm); }
+    .btn {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.56rem 1.25rem;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.44rem 0.95rem;
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--surface); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--line);
+      font-size: var(--text-sm);
+      vertical-align: middle;
+    }
+    th { font-weight: 600; color: var(--muted); }
+    .status-cell { font-weight: 500; }
+    .status-online { color: var(--ok); }
+    .status-error { color: var(--err); }
+    .status-disabled { color: var(--muted); }
+    .form-grid {
+      margin-top: 2.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.25rem;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      border-radius: 6px;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    .preview-stage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .preview-stage img, .preview-stage video {
+      max-width: 100%;
+      max-height: 440px;
+      display: block;
+    }
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .history-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .history-thumb {
+      aspect-ratio: 16 / 9;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .history-thumb img, .history-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .history-meta {
+      padding: 0.9rem 1rem;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .history-meta p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .notice {
+      margin-top: 1rem;
+      font-size: var(--text-sm);
+      color: var(--accent);
+      min-height: 1.3em;
+    }
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+    .switch input { width: auto; }
+    @media (max-width: 820px) {
+      .form-grid, .studio-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="wordmark">Haizhu <span>Media Workbench</span></div>
+      <div class="tabs" role="tablist" aria-label="Workbench sections">
+        <button class="tab" role="tab" aria-selected="true" data-tab="vault">Sealed vault</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="studio">Playground</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="history">Output ledger</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel-vault" class="panel active">
+      <div class="section-head">
+        <div>
+          <h1>Sealed provider aliases</h1>
+          <div class="muted" id="encryption-info">Loading local vault encryption status...</div>
+        </div>
+        <button class="btn" id="btn-health">Check reachability</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Alias</th>
+            <th>Studio label</th>
+            <th>Capabilities</th>
+            <th>Endpoint</th>
+            <th>Key fingerprint</th>
+            <th>Default model</th>
+            <th>Status</th>
+            <th>Enabled</th>
+          </tr>
+        </thead>
+        <tbody id="profiles-body">
+          <tr><td colspan="8" class="muted">Loading sealed aliases...</td></tr>
+        </tbody>
+      </table>
+
+      <form class="form-grid" id="profile-form" autocomplete="off">
+        <div class="full">
+          <h2>Add or rotate credential (write-only)</h2>
+          <div class="muted">Existing endpoints and API keys are never transmitted back to this browser or to any AI model.</div>
+        </div>
+        <div>
+          <label for="f-id">Profile alias</label>
+          <input id="f-id" name="id" placeholder="studio-image-a" required />
+        </div>
+        <div>
+          <label for="f-label">Studio label</label>
+          <input id="f-label" name="label" placeholder="Primary Image Studio" />
+        </div>
+        <div>
+          <label for="f-caps">Capabilities</label>
+          <select id="f-caps" name="caps">
+            <option value="image,edit">Image + edit</option>
+            <option value="image">Image only</option>
+            <option value="video,image">Video + image</option>
+            <option value="video">Video only</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-model">Default model ID</label>
+          <input id="f-model" name="defaultModel" placeholder="banana_pro or veo-3.1-fast" />
+        </div>
+        <div>
+          <label for="f-url">API base URL (leave blank to keep existing)</label>
+          <input id="f-url" name="baseUrl" type="password" placeholder="https://example/v1" autocomplete="new-password" />
+        </div>
+        <div>
+          <label for="f-key">API key (leave blank to keep existing)</label>
+          <input id="f-key" name="apiKey" type="password" placeholder="Write-only secret" autocomplete="new-password" />
+        </div>
+        <div class="full" style="display:flex;align-items:center;gap:1rem;">
+          <button class="btn" type="submit">Seal into local vault</button>
+          <span class="notice" id="vault-notice" style="margin:0;"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="panel-studio" class="panel">
+      <div class="section-head">
+        <div>
+          <h1>Direct generation studio</h1>
+          <div class="muted">Invoke any sealed alias directly from localhost without passing credentials through chat.</div>
+        </div>
+        <button class="btn-ghost" id="btn-refresh-models">Refresh model list</button>
+      </div>
+      <div class="studio-grid">
+        <form id="gen-form" class="form-grid" style="margin-top:0;">
+          <div>
+            <label for="g-kind">Media type</label>
+            <select id="g-kind">
+              <option value="image">Image</option>
+              <option value="video">Video (MP4)</option>
+            </select>
+          </div>
+          <div>
+            <label for="g-profile">Studio alias</label>
+            <select id="g-profile">
+              <option value="auto">auto (curated fallback)</option>
+            </select>
+          </div>
+          <div>
+            <label for="g-model">Model ID</label>
+            <input id="g-model" list="model-suggestions" placeholder="Leave blank for profile default" />
+            <datalist id="model-suggestions"></datalist>
+          </div>
+          <div>
+            <label for="g-ratio">Aspect ratio</label>
+            <select id="g-ratio">
+              <option value="16:9">16:9</option>
+              <option value="3:2">3:2</option>
+              <option value="4:3">4:3</option>
+              <option value="1:1">1:1</option>
+              <option value="9:16">9:16</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="g-prompt">Prompt</label>
+            <textarea id="g-prompt" placeholder="Describe composition, lens movement, lighting, and seasonal palette..."></textarea>
+          </div>
+          <div class="full" style="display:flex;align-items:center;gap:1rem;">
+            <button class="btn" id="btn-generate" type="submit">Run generation</button>
+            <span class="notice" id="gen-notice" style="margin:0;"></span>
+          </div>
+        </form>
+        <div class="preview-stage" id="preview-stage">
+          <div class="muted">Generated image or video preview will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-history" class="panel">
+      <div class="section-head">
+        <div>
+          <h1>Sanitized output ledger</h1>
+          <div class="muted">All recorded runs omit keys, upstream endpoints, and signed remote URLs.</div>
+        </div>
+        <button class="btn-ghost" id="btn-refresh-history">Refresh ledger</button>
+      </div>
+      <div class="history-grid" id="history-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+        if (t.dataset.tab === 'history') loadHistory();
+      });
+    });
+
+    function renderProfiles(list) {
+      const tbody = document.getElementById('profiles-body');
+      const sel = document.getElementById('g-profile');
+      const currentVal = sel.value;
+      sel.innerHTML = '<option value="auto">auto (curated fallback)</option>';
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="muted">No sealed profiles yet. Add one below.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((p) => {
+        const st = p.status || (p.enabled ? p.credentialStatus : 'disabled');
+        const cls = st === 'online' ? 'status-online' : st === 'error' ? 'status-error' : 'status-disabled';
+        const extra = p.latencyMs != null ? ` (${p.latencyMs} ms, ${p.modelCount || 0} models)` : '';
+        return `<tr>
+          <td><strong>${p.id}</strong></td>
+          <td>${p.label}</td>
+          <td>${(p.capabilities || []).join(', ')}</td>
+          <td class="muted">${p.endpointMask}</td>
+          <td class="muted">${p.keyFingerprint}</td>
+          <td>${p.defaultModel || 'auto'}</td>
+          <td class="status-cell ${cls}">${st}${extra}</td>
+          <td>
+            <label class="switch">
+              <input type="checkbox" ${p.enabled ? 'checked' : ''} data-toggle-id="${p.id}" />
+              <span>${p.enabled ? 'On' : 'Off'}</span>
+            </label>
+          </td>
+        </tr>`;
+      }).join('');
+      list.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.id} (${p.label})`;
+        sel.appendChild(opt);
+      });
+      if ([...sel.options].some((o) => o.value === currentVal)) sel.value = currentVal;
+
+      tbody.querySelectorAll('input[data-toggle-id]').forEach((cb) => {
+        cb.addEventListener('change', async () => {
+          const r = await fetch('/api/profiles/toggle', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: cb.dataset.toggleId, enabled: cb.checked }),
+          });
+          const data = await r.json();
+          if (data.profiles) renderProfiles(data.profiles);
+        });
+      });
+    }
+
+    async function loadProfiles() {
+      const r = await fetch('/api/profiles');
+      const data = await r.json();
+      document.getElementById('encryption-info').textContent = `Vault: ${data.encryption} | Policy: zero agent credential read`;
+      renderProfiles(data.profiles || []);
+    }
+
+    async function checkHealth() {
+      const btn = document.getElementById('btn-health');
+      btn.disabled = true;
+      btn.textContent = 'Checking...';
+      try {
+        const r = await fetch('/api/health');
+        const data = await r.json();
+        renderProfiles(data.profiles || []);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Check reachability';
+      }
+    }
+
+    async function loadModels() {
+      const r = await fetch('/api/models');
+      const data = await r.json();
+      const dl = document.getElementById('model-suggestions');
+      dl.innerHTML = '';
+      const seen = new Set();
+      (data.results || []).forEach((g) => {
+        (g.models || []).forEach((m) => {
+          if (!seen.has(m.id)) {
+            seen.add(m.id);
+            const o = document.createElement('option');
+            o.value = m.id;
+            o.label = `${g.profile} · ${m.kind}`;
+            dl.appendChild(o);
+          }
+        });
+      });
+    }
+
+    async function loadHistory() {
+      const r = await fetch('/api/history?limit=30');
+      const data = await r.json();
+      const grid = document.getElementById('history-grid');
+      const items = data.entries || [];
+      if (!items.length) {
+        grid.innerHTML = '<div class="muted">No generation runs recorded yet.</div>';
+        return;
+      }
+      grid.innerHTML = items.map((e) => {
+        const mediaUrl = `/api/media?path=${encodeURIComponent(e.outputPath || '')}`;
+        const thumb = e.exists && e.status === 'ok'
+          ? (e.kind === 'video'
+              ? `<video src="${mediaUrl}" muted loop playsinline autoplay></video>`
+              : `<img src="${mediaUrl}" alt="Generated media" loading="lazy" />`)
+          : `<span class="muted">${e.status === 'ok' ? 'File moved' : 'Failed'}</span>`;
+        const kb = e.bytes ? `${(e.bytes / 1024 / (e.bytes > 1024 * 1024 ? 1024 : 1)).toFixed(1)} ${e.bytes > 1024 * 1024 ? 'MB' : 'KB'}` : '';
+        return `<article class="history-item">
+          <div class="history-thumb">${thumb}</div>
+          <div class="history-meta">
+            <div><strong>${e.profile}</strong> / ${e.model}</div>
+            <div class="muted">${new Date(e.timestamp).toLocaleString()} ${kb ? '· ' + kb : ''} · ${(e.durationMs / 1000).toFixed(1)}s</div>
+            <p>${e.promptExcerpt || ''}</p>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    document.getElementById('btn-health').addEventListener('click', checkHealth);
+    document.getElementById('btn-refresh-models').addEventListener('click', loadModels);
+    document.getElementById('btn-refresh-history').addEventListener('click', loadHistory);
+
+    document.getElementById('profile-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const notice = document.getElementById('vault-notice');
+      notice.textContent = 'Sealing into DPAPI vault...';
+      const body = {
+        id: document.getElementById('f-id').value.trim(),
+        label: document.getElementById('f-label').value.trim(),
+        capabilities: document.getElementById('f-caps').value.split(','),
+        defaultModel: document.getElementById('f-model').value.trim(),
+        baseUrl: document.getElementById('f-url').value.trim() || undefined,
+        apiKey: document.getElementById('f-key').value.trim() || undefined,
+      };
+      const r = await fetch('/api/profiles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        notice.textContent = data.error || 'Failed to save profile.';
+        return;
+      }
+      document.getElementById('f-url').value = '';
+      document.getElementById('f-key').value = '';
+      notice.textContent = `Sealed '${body.id}' successfully.`;
+      renderProfiles(data.profiles || []);
+    });
+
+    document.getElementById('gen-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const btn = document.getElementById('btn-generate');
+      const notice = document.getElementById('gen-notice');
+      const stage = document.getElementById('preview-stage');
+      const kind = document.getElementById('g-kind').value;
+      btn.disabled = true;
+      notice.textContent = kind === 'video' ? 'Submitting video job and polling...' : 'Generating image...';
+      try {
+        const r = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            kind,
+            profile: document.getElementById('g-profile').value,
+            model: document.getElementById('g-model').value.trim(),
+            aspectRatio: document.getElementById('g-ratio').value,
+            prompt: document.getElementById('g-prompt').value.trim(),
+          }),
+        });
+        const data = await r.json();
+        if (!r.ok || !data.ok) {
+          notice.textContent = data.error || 'Generation failed.';
+          return;
+        }
+        notice.textContent = `Saved (${(data.durationMs / 1000).toFixed(1)}s) via ${data.profile}/${data.model}`;
+        const url = `/api/media?path=${encodeURIComponent(data.savedPath)}`;
+        stage.innerHTML = kind === 'video'
+          ? `<video src="${url}" controls autoplay loop muted playsinline></video><div class="muted" style="margin-top:0.75rem;">${data.savedPath}</div>`
+          : `<img src="${url}" alt="Generated result" /><div class="muted" style="margin-top:0.75rem;">${data.savedPath}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadProfiles();
+    loadModels();
+  </script>
+</body>
+</html>

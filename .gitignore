@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+.wrangler/
+dist/
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Raw/temporary video captures (final web-optimized assets hosted on Cloudflare R2 & GitHub Releases)
+media-raw/
+media-stage/
+*.tmp
+*.log
+*.dpapi
+*.salt
+vault.key
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

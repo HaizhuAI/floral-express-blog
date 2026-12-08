@@ -1,0 +1,16 @@
+{
+  "name": "haizhu-media-workbench",
+  "displayName": "Haizhu Media Workbench",
+  "version": "1.0.0",
+  "description": "Sanitized image and video generation workbench MCP plugin. Keeps API endpoints and keys sealed inside an OS-encrypted local vault so AI models invoke opaque aliases without reading credentials.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "HaizhuAI",
+    "url": "https://github.com/HaizhuAI"
+  },
+  "suggestedPrompts": [
+    "Check status of all configured media workbench profiles and list available models",
+    "Generate a 16:9 editorial hero image using studio-image-a without exposing API settings",
+    "Generate a cinematic 16:9 video clip with veo-3.1 via the sealed video studio profile"
+  ]
+}

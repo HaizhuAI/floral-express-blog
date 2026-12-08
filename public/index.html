@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Office Is Now Live · Floral Express Journal</title>
+  <meta name="description" content="A full-screen seasonal botanical subway brand stage and minimalist Notion-backed journal deployed on Cloudflare Workers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="__OG_TITLE__" />
+  <meta property="og:description" content="__OG_DESC__" />
+  <meta property="og:image" content="__OG_IMAGE__" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="AI Office Journal RSS" href="/rss.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Noto+Serif+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <header id="site-header" class="site-header on-film">
+    <div class="header-inner">
+      <a href="/" class="wordmark" data-nav="home">
+        <span class="wordmark-sans">AI</span> <span class="wordmark-serif">Office</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#film" data-scroll="film">Film</a>
+        <a href="#seasons" data-scroll="seasons">Seasons</a>
+        <a href="#journal" data-scroll="journal">Journal</a>
+        <a href="#workbench" data-scroll="workbench">Workbench</a>
+        <a id="nav-notion-link" href="https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3" target="_blank" rel="noopener noreferrer">Notion DB</a>
+        <a id="nav-github-link" href="https://github.com/HaizhuAI/floral-express-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <a href="#film" data-scroll="film">Film</a>
+      <a href="#seasons" data-scroll="seasons">Seasons</a>
+      <a href="#journal" data-scroll="journal">Journal</a>
+      <a href="#workbench" data-scroll="workbench">Workbench</a>
+      <a href="https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3" target="_blank" rel="noopener noreferrer">Notion DB</a>
+      <a href="https://github.com/HaizhuAI/floral-express-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main id="home-view">
+    <!-- Full-bleed 4-act pinned seasonal subway film stage -->
+    <section id="film" class="film-track" aria-label="Seasonal flower shop train film showcase">
+      <div class="film-sticky">
+        <div class="film-backdrop">
+          <img
+            id="hero-fallback-img"
+            class="film-fallback-img"
+            src="/media/poster-spring.jpg"
+            alt="Vintage subway carriage filled with spring pink and white hydrangeas facing a centered yellow door"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <video
+            id="hero-video"
+            class="film-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="/media/poster-spring.jpg"
+          >
+            <source src="/media/floral-express-loop.mp4" type="video/mp4" />
+          </video>
+          <div id="film-grade" class="film-grade" aria-hidden="true"></div>
+          <div class="film-vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="acts-layer">
+          <!-- Act 0: Hero Display Title -->
+          <article class="film-act is-active" data-act="0">
+            <h1 class="hero-title" aria-label="AI OFFICE IS NOW LIVE">
+              <span class="hero-line">
+                <span class="t-sans">AI</span>
+                <span class="t-serif">Office</span>
+              </span>
+              <span class="hero-line">
+                <span class="t-sans">IS NOW</span>
+                <span class="t-serif">Live</span>
+              </span>
+            </h1>
+            <p class="act-copy hero-sub">A serene workspace carried through four seasons of open models, calm writing, and private tooling.</p>
+            <a href="#journal" class="cta-hero" data-scroll="journal">Enter the journal</a>
+          </article>
+
+          <!-- Act 1: Spring to Summer -->
+          <article class="film-act" data-act="1" aria-hidden="true">
+            <h2 class="act-title">
+              <span class="t-serif">Work blooms</span> <span class="t-sans-act">where noise recedes.</span>
+            </h2>
+            <p class="act-copy">穿过粉白绣球与蕨类铺满的车厢，把零散提示词、脚本与模型工作流收束成安静可复用的日常。</p>
+          </article>
+
+          <!-- Act 2: Golden Autumn -->
+          <article class="film-act" data-act="2" aria-hidden="true">
+            <h2 class="act-title">
+              <span class="t-serif">Every draft</span> <span class="t-sans-act">matures in season.</span>
+            </h2>
+            <p class="act-copy">在金黄秋日与麦穗光影间落笔。以 Notion 为唯一稿库，同步至 Cloudflare 全球边缘节点即时发布。</p>
+          </article>
+
+          <!-- Act 3: Frosted Winter -->
+          <article class="film-act" data-act="3" aria-hidden="true">
+            <h2 class="act-title">
+              <span class="t-serif">Private keys</span> <span class="t-sans-act">stay beneath the frost.</span>
+            </h2>
+            <p class="act-copy">踏入覆霜白枝的静谧冬日。本地 DPAPI 加密 MCP 工作台将密钥与模型彻底隔离，创作自由穿越四季。</p>
+          </article>
+        </div>
+
+        <!-- Minimal season rail (interactive, zero fake telemetry) -->
+        <nav class="season-rail" aria-label="Jump to film season">
+          <button type="button" class="rail-step is-active" data-jump-act="0" aria-current="step">
+            <span class="rail-label">Spring</span>
+            <span class="rail-bar"></span>
+          </button>
+          <button type="button" class="rail-step" data-jump-act="1">
+            <span class="rail-label">Summer</span>
+            <span class="rail-bar"></span>
+          </button>
+          <button type="button" class="rail-step" data-jump-act="2">
+            <span class="rail-label">Autumn</span>
+            <span class="rail-bar"></span>
+          </button>
+          <button type="button" class="rail-step" data-jump-act="3">
+            <span class="rail-label">Winter</span>
+            <span class="rail-bar"></span>
+          </button>
+        </nav>
+
+        <button id="film-toggle" class="film-toggle" type="button" aria-label="Pause background video">
+          <svg id="icon-pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+            <rect x="2.5" y="2" width="3" height="10" rx="0.5"></rect>
+            <rect x="8.5" y="2" width="3" height="10" rx="0.5"></rect>
+          </svg>
+          <svg id="icon-play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden>
+            <polygon points="3,1.8 12,7 3,12.2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Editorial Flagship Lead Story -->
+    <section id="featured" class="section-band section-lead">
+      <div class="container">
+        <div id="featured-slot" class="lead-grid">
+          <div class="lead-skeleton">Loading lead essay from Notion archive...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four Seasons Cinematography Plate Study -->
+    <section id="seasons" class="section-band section-mist">
+      <div class="container">
+        <div class="section-top">
+          <h2>Four seasons in one corridor</h2>
+          <p class="section-note">One centered yellow carriage door anchors every seasonal transition across camera dolly movement and still plates.</p>
+        </div>
+
+        <div class="plate-controls" role="tablist" aria-label="Seasonal carriage plates">
+          <button type="button" class="underline-tab" role="tab" aria-selected="true" data-plate="spring">Spring hydrangeas</button>
+          <button type="button" class="underline-tab" role="tab" aria-selected="false" data-plate="summer">Summer conservatory</button>
+          <button type="button" class="underline-tab" role="tab" aria-selected="false" data-plate="autumn">Autumn harvest</button>
+          <button type="button" class="underline-tab" role="tab" aria-selected="false" data-plate="winter">Winter frost</button>
+        </div>
+
+        <div class="plate-stage">
+          <figure class="plate-figure">
+            <img id="plate-main-img" src="/media/poster-spring.jpg" alt="Spring carriage filled with blush pink and ivory hydrangeas" loading="lazy" />
+          </figure>
+          <div class="plate-caption-grid">
+            <div>
+              <h3 id="plate-title" class="plate-heading">Spring hydrangeas and trailing eucalyptus</h3>
+              <p id="plate-desc">Soft morning daylight glides over blush-pink and ivory hydrangeas spilling off slatted timber benches around brass straps and the ochre-yellow door.</p>
+            </div>
+            <div class="plate-specs">
+              <div class="spec-row">
+                <span class="spec-key">Aspect</span>
+                <span class="spec-val">16:9 widescreen</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Focal anchor</span>
+                <span class="spec-val">Centered ochre door</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Motion loop</span>
+                <span class="spec-val">Seamless forward dolly</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Video reel</span>
+                <a class="text-link" href="/media/floral-express-showcase.mp4" target="_blank" rel="noopener noreferrer">Open showcase MP4</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plate-strip" aria-label="All seasonal plates overview">
+          <button type="button" class="strip-thumb is-active" data-plate="spring" aria-label="Select spring plate">
+            <img src="/media/poster-spring.jpg" alt="Spring plate thumbnail" loading="lazy" />
+            <span>Spring</span>
+          </button>
+          <button type="button" class="strip-thumb" data-plate="summer" aria-label="Select summer plate">
+            <img src="/media/plate-summer.jpg" alt="Summer plate thumbnail" loading="lazy" />
+            <span>Summer</span>
+          </button>
+          <button type="button" class="strip-thumb" data-plate="autumn" aria-label="Select autumn plate">
+            <img src="/media/plate-autumn.jpg" alt="Autumn plate thumbnail" loading="lazy" />
+            <span>Autumn</span>
+          </button>
+          <button type="button" class="strip-thumb" data-plate="winter" aria-label="Select winter plate">
+            <img src="/media/plate-winter.jpg" alt="Winter plate thumbnail" loading="lazy" />
+            <span>Winter</span>
+          </button>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <h3 class="plate-heading">Director prompt reference</h3>
+            <button id="copy-prompt-btn" class="text-action" type="button">Copy prompt</button>
+          </div>
+          <p id="director-prompt-text" class="prompt-quote">镜头以稳定匀速向前推进，穿过一节复古地铁车厢内部；车厢座椅、扶手、车顶被茂密鲜花与绿植填满，黄色车门居中作为视觉锚点；柔和自然光，浅景深，电影感。随镜头推进花卉换季：从春夏的粉白绣球与绿植，过渡到秋季金黄色花束，再到冬季覆霜的白色花枝。写实、高级、氛围感强，无文字。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notion-backed Journal Index -->
+    <section id="journal" class="section-band">
+      <div class="container">
+        <div class="section-top">
+          <h2>Journal archive</h2>
+          <p id="journal-sync-meta" class="section-note">Synced from Notion database to Cloudflare D1 and R2 edge storage.</p>
+        </div>
+
+        <div class="journal-toolbar">
+          <div id="season-tabs" class="season-tabs" role="tablist" aria-label="Filter posts by season">
+            <button type="button" class="underline-tab" role="tab" aria-selected="true" data-season="All">All</button>
+            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-season="Spring">Spring</button>
+            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-season="Summer">Summer</button>
+            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-season="Autumn">Autumn</button>
+            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-season="Winter">Winter</button>
+          </div>
+          <div class="journal-controls">
+            <label class="sr-only" for="category-select">Category</label>
+            <select id="category-select" class="clean-select" aria-label="Filter by category">
+              <option value="All">All categories</option>
+              <option value="Editorial">Editorial</option>
+              <option value="AI Workflows">AI Workflows</option>
+              <option value="Open Source">Open Source</option>
+              <option value="Hardware & Video">Hardware & Video</option>
+              <option value="Design Craft">Design Craft</option>
+            </select>
+            <label class="sr-only" for="search-input">Search journal</label>
+            <input id="search-input" class="clean-search" type="search" placeholder="Search issues..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div id="journal-list" class="journal-list" aria-live="polite">
+          <div class="lead-skeleton">Loading articles...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sanitized MCP Media Workbench Section -->
+    <section id="workbench" class="section-band section-mist">
+      <div class="container">
+        <div class="workbench-grid">
+          <div class="workbench-copy">
+            <h2>Private model calls without exposed keys</h2>
+            <p>Every seasonal frame on this site was created through <strong>haizhu-media-workbench</strong>, a zero-dependency local Antigravity MCP plugin. Upstream base URLs and API keys stay encrypted inside Windows DPAPI with a 256-bit local entropy file outside every repository.</p>
+            <p>Agents request images and videos solely by opaque alias. Error logs, stdout streams, and task tokens pass through automatic redaction before returning to the model context.</p>
+            <a class="cta-primary" href="https://github.com/HaizhuAI/floral-express-blog/tree/main/mcp-plugin/haizhu-media-workbench" target="_blank" rel="noopener noreferrer">Inspect plugin source</a>
+          </div>
+          <div class="workbench-diagram">
+            <svg class="flow-svg" viewBox="0 0 560 156" role="img" aria-label="Credential isolation flow from agent to sealed vault to local disk">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#525852"/>
+                </marker>
+              </defs>
+              <rect x="8" y="34" width="118" height="72" fill="#FFFFFF" stroke="#141815" stroke-opacity="0.18"/>
+              <text x="67" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#141815">AI Agent</text>
+              <text x="67" y="83" text-anchor="middle" font-size="11" fill="#525852">Alias only</text>
+
+              <line x1="126" y1="70" x2="154" y2="70" stroke="#525852" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+              <rect x="158" y="22" width="144" height="96" fill="#1E3A2F"/>
+              <text x="230" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="#F8F7F4">MCP Server</text>
+              <text x="230" y="76" text-anchor="middle" font-size="11" fill="#E5B842">DPAPI Vault</text>
+              <text x="230" y="95" text-anchor="middle" font-size="10.5" fill="#F8F7F4" fill-opacity="0.78">In-memory sign</text>
+
+              <line x1="302" y1="70" x2="330" y2="70" stroke="#525852" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+              <rect x="334" y="34" width="102" height="72" fill="#FFFFFF" stroke="#141815" stroke-opacity="0.18"/>
+              <text x="385" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#141815">Redactor</text>
+              <text x="385" y="83" text-anchor="middle" font-size="11" fill="#525852">Zero secret out</text>
+
+              <line x1="436" y1="70" x2="464" y2="70" stroke="#525852" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+              <rect x="468" y="34" width="84" height="72" fill="#FFFFFF" stroke="#C79218" stroke-width="1.2"/>
+              <text x="510" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#141815">Local File</text>
+              <text x="510" y="83" text-anchor="middle" font-size="11" fill="#525852">MP4 / Image</text>
+
+              <text x="230" y="139" text-anchor="middle" font-size="11" fill="#525852">Human edits keys strictly via 127.0.0.1 write-only UI</text>
+            </svg>
+
+            <div class="alias-table-wrap">
+            <table class="alias-table">
+              <thead>
+                <tr>
+                  <th>Studio alias</th>
+                  <th>Role</th>
+                  <th>Credentials</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>studio-image-a</td>
+                  <td>Primary image & edit</td>
+                  <td class="muted-cell">[SEALED]</td>
+                  <td class="status-sealed">DPAPI locked</td>
+                </tr>
+                <tr>
+                  <td>studio-image-b</td>
+                  <td>Secondary image</td>
+                  <td class="muted-cell">[SEALED]</td>
+                  <td class="status-sealed">DPAPI locked</td>
+                </tr>
+                <tr>
+                  <td>studio-video-a</td>
+                  <td>Video & hybrid image</td>
+                  <td class="muted-cell">[SEALED]</td>
+                  <td class="status-sealed">DPAPI locked</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Reader Notes (Cloudflare D1 backed) -->
+    <section id="notes" class="section-band">
+      <div class="container notes-layout">
+        <div>
+          <h2>Station guestbook</h2>
+          <p class="section-note">Leave a quiet note or project question. Entries store directly inside Cloudflare D1; email remains private and optional.</p>
+          <form id="home-note-form" class="note-form">
+            <div class="field">
+              <label for="note-message">Note</label>
+              <textarea id="note-message" rows="3" maxlength="480" placeholder="Share a thought about this issue or workflow..." required></textarea>
+            </div>
+            <div class="field">
+              <label for="note-email">Email (optional, never shown publicly)</label>
+              <input id="note-email" type="email" maxlength="140" placeholder="name@example.com" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="cta-primary">Leave a note</button>
+              <span id="home-note-status" class="form-status" role="status"></span>
+            </div>
+          </form>
+        </div>
+        <div>
+          <h3 class="notes-list-title">Recent dispatches</h3>
+          <div id="home-notes-list" class="notes-list">
+            <p class="muted-cell">Loading notes...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARTICLE READER VIEW -->
+  <main id="article-view" class="article-view" hidden>
+    <article class="article-shell">
+      <div class="container-narrow">
+        <a href="/#journal" class="back-link" data-nav="journal">&larr; Back to journal</a>
+        <header class="article-header">
+          <h1 id="art-title" class="article-title"></h1>
+          <div id="art-meta" class="article-meta"></div>
+          <p id="art-excerpt" class="article-excerpt"></p>
+        </header>
+      </div>
+      <div class="container-wide">
+        <figure id="art-cover-wrap" class="article-cover">
+          <img id="art-cover" src="" alt="" />
+        </figure>
+      </div>
+      <div class="container-narrow">
+        <div id="art-body" class="prose"></div>
+        <div id="art-source-bar" class="article-source-bar"></div>
+        <nav id="art-pager" class="article-pager" aria-label="Adjacent issues"></nav>
+
+        <section class="article-notes">
+          <h2>Reader notes on this issue</h2>
+          <form id="art-note-form" class="note-form">
+            <div class="field">
+              <label for="art-note-message">Note</label>
+              <textarea id="art-note-message" rows="2" maxlength="480" placeholder="Add a comment or takeaway..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="cta-primary">Post note</button>
+              <span id="art-note-status" class="form-status" role="status"></span>
+            </div>
+          </form>
+          <div id="art-notes-list" class="notes-list"></div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="wordmark-sans">AI</span> <span class="wordmark-serif">Office</span>
+        <span class="footer-sep">·</span>
+        <span>Floral Express Journal</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3" target="_blank" rel="noopener noreferrer">Notion Database</a>
+        <a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a>
+        <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer">Sitemap</a>
+        <a href="https://github.com/HaizhuAI/floral-express-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div class="footer-meta">Powered by Notion, Cloudflare Workers, D1 & R2 · HaizhuAI 2026</div>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

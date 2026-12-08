@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "floral-express",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.2
+    }
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "haizhu-floral-journal-db",
+      "database_id": "d8841ceb-1324-44a2-97b6-ee141876ee10"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "haizhu-floral-express-media"
+    }
+  ],
+  "vars": {
+    "SITE_TITLE": "AI Office · Floral Express Journal",
+    "SITE_URL": "https://floral-express.1569757091.workers.dev",
+    "NOTION_DATABASE_ID": "4307683e-a178-81a8-9bc1-f76e0ed422a3",
+    "NOTION_DATA_SOURCE_ID": "4307683e-a178-81b4-9fcd-000bc1f7334e",
+    "NOTION_DATABASE_URL": "https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3",
+    "GITHUB_REPO_URL": "https://github.com/HaizhuAI/floral-express-blog"
+  }
+}

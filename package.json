@@ -1,0 +1,17 @@
+{
+  "name": "floral-express-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Full-screen seasonal Floral Express brand site and Notion-backed minimalist editorial blog on Cloudflare Workers, R2, and D1.",
+  "scripts": {
+    "dev:local": "node scripts/local_preview.mjs",
+    "content:prepare": "node scripts/prepare_content.mjs",
+    "sync:notion": "node scripts/sync_notion_rest.mjs",
+    "design:lint": "npx -y -p \"@google/design.md\" designmd lint DESIGN.md",
+    "deploy": "npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
