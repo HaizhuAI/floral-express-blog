@@ -712,20 +712,91 @@ function toggleSpeaking(text) {
 }
 
 /* ============================================================
-   8. HERO VIDEO PLAY / PAUSE + COPY PROMPTS
+   8. GLOBAL IMMERSIVE VIDEO BACKDROP + CAUSTICS + COPY PROMPTS
    ============================================================ */
+const BACKDROP_SCENES = {
+  waves: {
+    label: 'Liquid Waves',
+    src: '/media/haizhuai-immersive-bg.mp4',
+    poster: '/media/haizhuai-immersive-poster.jpg',
+  },
+  optics: {
+    label: 'Crystal Optics',
+    src: '/media/haizhuai-hero-loop.mp4',
+    poster: '/media/haizhuai-cover-liquid.jpg',
+  },
+};
+
+function initAmbientCaustics() {
+  const canvas = document.getElementById('ambient-caustics');
+  if (!canvas || state.reducedMotion) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0;
+  let h = 0;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    w = Math.max(320, Math.floor(window.innerWidth * 0.5));
+    h = Math.max(240, Math.floor(window.innerHeight * 0.5));
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  let px = 0.5;
+  let py = 0.42;
+  let tx = 0.5;
+  let ty = 0.42;
+  window.addEventListener('pointermove', (ev) => {
+    tx = ev.clientX / Math.max(1, window.innerWidth);
+    ty = ev.clientY / Math.max(1, window.innerHeight);
+  }, { passive: true });
+
+  let t = 0;
+  const draw = () => {
+    if (!document.hidden) {
+      t += 0.006;
+      px += (tx - px) * 0.035;
+      py += (ty - py) * 0.035;
+      ctx.clearRect(0, 0, w, h);
+
+      const orbs = [
+        { x: (0.28 + Math.sin(t) * 0.09 + (px - 0.5) * 0.14) * w, y: (0.26 + Math.cos(t * 0.8) * 0.08 + (py - 0.5) * 0.12) * h, r: Math.max(w, h) * 0.44, c0: 'rgba(255,255,255,0.62)', c1: 'rgba(90,200,250,0.22)' },
+        { x: (0.76 + Math.cos(t * 0.7) * 0.10 - (px - 0.5) * 0.12) * w, y: (0.68 + Math.sin(t * 0.9) * 0.09 - (py - 0.5) * 0.10) * h, r: Math.max(w, h) * 0.48, c0: 'rgba(255,255,255,0.52)', c1: 'rgba(50,145,255,0.18)' },
+      ];
+      for (const o of orbs) {
+        const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+        g.addColorStop(0, o.c0);
+        g.addColorStop(0.45, o.c1);
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+    }
+    window.requestAnimationFrame(draw);
+  };
+  window.requestAnimationFrame(draw);
+}
+
 function initHeroVideoAndPrompts() {
+  initAmbientCaustics();
   const hv = document.getElementById('hero-video');
+  const pIc = document.getElementById('hv-pause');
+  const rIc = document.getElementById('hv-play');
   if (hv) {
-    const ready = () => hv.classList.add('is-ready');
-    hv.addEventListener('loadeddata', ready, { once: true });
-    hv.addEventListener('playing', ready, { once: true });
+    const ready = () => {
+      hv.classList.add('is-ready');
+      hv.classList.remove('is-switching');
+    };
+    hv.addEventListener('loadeddata', ready);
+    hv.addEventListener('playing', ready);
     if (hv.readyState >= 2) ready();
     if (!state.reducedMotion) hv.play().catch(() => {});
   }
   const toggle = document.getElementById('hero-video-toggle');
-  const pIc = document.getElementById('hv-pause');
-  const rIc = document.getElementById('hv-play');
   toggle?.addEventListener('click', () => {
     if (!hv) return;
     if (hv.paused) {
@@ -738,6 +809,28 @@ function initHeroVideoAndPrompts() {
       rIc.hidden = false;
     }
     playTick(600, 0.018);
+  });
+
+  const sceneBtn = document.getElementById('bg-scene-btn');
+  const sceneLabel = document.getElementById('bg-scene-label');
+  sceneBtn?.addEventListener('click', () => {
+    if (!hv) return;
+    const nextKey = sceneBtn.dataset.scene === 'waves' ? 'optics' : 'waves';
+    const spec = BACKDROP_SCENES[nextKey];
+    sceneBtn.dataset.scene = nextKey;
+    if (sceneLabel) sceneLabel.textContent = spec.label;
+    hv.classList.add('is-switching');
+    hv.poster = spec.poster;
+    const srcEl = hv.querySelector('source');
+    if (srcEl) srcEl.src = spec.src;
+    else hv.src = spec.src;
+    hv.load();
+    if (!state.reducedMotion) {
+      hv.play().catch(() => {});
+      if (pIc && rIc) { pIc.hidden = false; rIc.hidden = true; }
+    }
+    playTick(760, 0.02);
+    showToast(`Backdrop: ${spec.label}`);
   });
 
   document.querySelectorAll('[data-copy-target]').forEach((btn) => {
@@ -1246,6 +1339,16 @@ function updateScrollState() {
   document.getElementById('scroll-progress').style.width = `${pct.toFixed(2)}%`;
   const dp = document.getElementById('dock-pct');
   if (dp) dp.textContent = `${Math.round(pct)}%`;
+
+  // Drive global immersive backdrop depth: crystal clear at Hero (y=0), gentle optical depth on scroll
+  const backdrop = document.getElementById('immersive-backdrop');
+  if (backdrop) {
+    const depth = state.currentSlug ? 0.85 : Math.min(0.85, Math.max(0, (sy - 140) / 560) * 0.85);
+    const scale = 1.01 + (pct / 100) * 0.065;
+    backdrop.style.setProperty('--bg-veil', depth.toFixed(3));
+    backdrop.style.setProperty('--bg-scale', scale.toFixed(4));
+  }
+  document.body.classList.toggle('in-reader', Boolean(state.currentSlug));
 
   const links = document.querySelectorAll('.nav-links a[data-scroll]');
   if (state.currentSlug) {

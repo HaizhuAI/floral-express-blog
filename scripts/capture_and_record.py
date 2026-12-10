@@ -128,13 +128,22 @@ def main():
             page.screenshot(path=str(SHOTS_DIR / "01-hero-desktop.png"))
 
             # Verify hero video loaded
-            checks["heroVideoReady"] = page.evaluate("() => { const v = document.getElementById('hero-video'); return v ? { readyState: v.readyState, w: v.videoWidth, h: v.videoHeight, dur: Number((v.duration||0).toFixed(2)) } : null; }")
+            checks["heroVideoReady"] = page.evaluate("() => { const v = document.getElementById('hero-video'); return v ? { readyState: v.readyState, w: v.videoWidth, h: v.videoHeight, dur: Number((v.duration||0).toFixed(2)), opacity: getComputedStyle(v).opacity, src: v.currentSrc } : null; }")
 
-            # Band 2: Today briefing + Audio Deck
+            # Band 2: Today briefing + Audio Deck (before toggling backdrop toast)
             page.evaluate("() => { const el = document.getElementById('today'); window.scrollTo(0, el.offsetTop - 8); }")
             page.wait_for_timeout(450)
             page.screenshot(path=str(SHOTS_DIR / "02-today-desktop.png"))
             checks["todayCardCount"] = page.locator("#today-grid .today-hero-card, #today-grid .today-side-card, #today-grid article").count()
+
+            # Test backdrop scene switcher (waves <-> optics)
+            page.locator("#bg-scene-btn").click()
+            page.wait_for_timeout(260)
+            switched_label = page.locator("#bg-scene-label").text_content()
+            page.locator("#bg-scene-btn").click()
+            page.wait_for_timeout(350)
+            seek_hero_video(page, 2.2)
+            checks["backdropSwitch"] = {"toggledTo": switched_label, "restoredTo": page.locator("#bg-scene-label").text_content()}
 
             # Band 3: Pure 3x2 Checkerboard
             page.evaluate("() => { const el = document.getElementById('motion'); window.scrollTo(0, el.offsetTop - 8); }")

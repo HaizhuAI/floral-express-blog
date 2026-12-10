@@ -32,6 +32,24 @@
   <!-- Subtle Top Reading / Scroll Progress Hairline -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
+  <!-- Global Fixed Immersive Apple iOS 26 Liquid Glass Video Backdrop -->
+  <div id="immersive-backdrop" class="immersive-backdrop" aria-hidden="true">
+    <video
+      id="hero-video"
+      class="immersive-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="/media/haizhuai-immersive-poster.jpg"
+    >
+      <source src="/media/haizhuai-immersive-bg.mp4" type="video/mp4" />
+    </video>
+    <canvas id="ambient-caustics" class="ambient-caustics"></canvas>
+    <div id="immersive-veil" class="immersive-veil"></div>
+  </div>
+
   <!-- Floating iOS 26 Liquid Glass Pill Navigation Bar (48px height, >=8px gaps) -->
   <header class="nav-shell">
     <div class="glass-nav" id="glass-nav">
@@ -77,24 +95,8 @@
 
   <!-- HOME VIEW -->
   <main id="home-view">
-    <!-- Pure-Light Apple Studio Hero Stage (y = 0) with live video backdrop & interactive refracting Liquid Glass collage -->
+    <!-- Pure-Light Apple Studio Hero Stage (y = 0) over global living Liquid Glass video backdrop -->
     <section id="hero" class="hero-stage" aria-label="HaizhuAI showcase">
-      <div class="hero-video-layer" aria-hidden="true">
-        <video
-          id="hero-video"
-          class="hero-video"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          poster="/media/haizhuai-cover-liquid.jpg"
-        >
-          <source src="/media/haizhuai-hero-loop.mp4" type="video/mp4" />
-        </video>
-        <div class="hero-wash"></div>
-      </div>
-
       <div class="hero-inner">
         <!-- Layered Display Wordmark refracted live behind interactive iOS 26 Liquid Glass tiles -->
         <div id="hero-collage" class="hero-collage">
@@ -181,21 +183,11 @@
           <a href="#today" data-scroll="today" class="glass-pill glass-pill-lg glass-blue" data-liquid-spring>Explore Today's Brief</a>
         </div>
       </div>
-
-      <button id="hero-video-toggle" class="video-mute-btn" type="button" aria-label="Pause ambient background video" title="Play / Pause video">
-        <svg id="hv-pause" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-          <rect x="2.5" y="2" width="3" height="10" rx="0.8"></rect>
-          <rect x="8.5" y="2" width="3" height="10" rx="0.8"></rect>
-        </svg>
-        <svg id="hv-play" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden>
-          <polygon points="3.2,1.8 12.2,7 3.2,12.2"></polygon>
-        </svg>
-      </button>
     </section>
 
-    <!-- BAND 2: iOS Today Featured AI Briefing (Pure #FFFFFF) -->
+    <!-- BAND 2: iOS Today Featured AI Briefing (Floating Translucent Liquid Glass Stage) -->
     <section id="today" class="band band-white">
-      <div class="container">
+      <div class="container glass-stage">
         <div class="band-head">
           <h2>Today on HaizhuAI</h2>
           <p id="today-sync-note" class="band-sub">Synced from Notion Database to Cloudflare D1 and R2.</p>
@@ -235,7 +227,7 @@
 
     <!-- BAND 3: Pure 3×2 iOS 26 Liquid Glass Motion Checkerboard (#FFFFFF / #EFEFF4, 1 Control, 1 Verb) -->
     <section id="motion" class="band band-gray">
-      <div class="container">
+      <div class="container glass-stage">
         <div class="band-head">
           <div>
             <h2>One component, one verb</h2>
@@ -399,9 +391,9 @@
       </div>
     </section>
 
-    <!-- BAND 4: HaizhuAI AI News & Article Library (Pure #FFFFFF, Notion + D1) -->
+    <!-- BAND 4: HaizhuAI AI News & Article Library (Floating Translucent Glass Stage, Notion + D1) -->
     <section id="library" class="band band-white">
-      <div class="container">
+      <div class="container glass-stage">
         <div class="band-head">
           <div>
             <h2>Article library</h2>
@@ -441,9 +433,9 @@
       </div>
     </section>
 
-    <!-- BAND 5: iOS Settings Inset Grouped Sheet — Sealed MCP Media Studio (#EFEFF4) -->
+    <!-- BAND 5: iOS Settings Inset Grouped Sheet — Sealed MCP Media Studio -->
     <section id="studio" class="band band-gray">
-      <div class="container">
+      <div class="container glass-stage">
         <div class="studio-layout">
           <div class="studio-intro">
             <h2>Private model studio</h2>
@@ -563,9 +555,9 @@
       </div>
     </section>
 
-    <!-- BAND 6: Dispatch & Reader Notes (Pure #FFFFFF, Cloudflare D1) -->
+    <!-- BAND 6: Dispatch & Reader Notes (Cloudflare D1) -->
     <section id="subscribe" class="band band-white">
-      <div class="container notes-grid">
+      <div class="container glass-stage notes-grid">
         <div>
           <h2>Reader dispatch</h2>
           <p class="band-sub">Leave a note, submit an AI topic, or drop an email for weekly HaizhuAI digests. Stored directly in Cloudflare D1; emails stay private.</p>
@@ -599,7 +591,7 @@
 
   <!-- ARTICLE READER VIEW (/journal/:slug) -->
   <main id="article-view" class="article-view" hidden>
-    <article class="container">
+    <article class="container glass-stage reader-stage">
       <div class="reader-head">
         <a href="/#library" class="back-pill glass-pill glass-pill-sm glass-white" data-nav="library">&larr; Library</a>
         <h1 id="art-title" class="reader-title"></h1>
@@ -713,6 +705,26 @@
       <figcaption id="img-cap"></figcaption>
     </figure>
   </dialog>
+
+  <!-- Global Floating Immersive Backdrop Controls (32px height, >=8px gap) -->
+  <div id="backdrop-dock" class="backdrop-dock" role="group" aria-label="Immersive backdrop controls">
+    <button id="bg-scene-btn" class="backdrop-pill" type="button" data-scene="waves" aria-label="Switch immersive background video">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M1.5 6.2C3.3 4.2 5.2 4.2 7 6.2C8.8 8.2 10.7 8.2 14.5 5.4"/>
+        <path d="M1.5 10.8C3.3 8.8 5.2 8.8 7 10.8C8.8 12.8 10.7 12.8 14.5 10"/>
+      </svg>
+      <span id="bg-scene-label">Liquid Waves</span>
+    </button>
+    <button id="hero-video-toggle" class="backdrop-icon-btn" type="button" aria-label="Pause ambient background video" title="Play / Pause video">
+      <svg id="hv-pause" width="12" height="12" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+        <rect x="2.5" y="2" width="3" height="10" rx="0.8"></rect>
+        <rect x="8.5" y="2" width="3" height="10" rx="0.8"></rect>
+      </svg>
+      <svg id="hv-play" width="12" height="12" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden>
+        <polygon points="3.2,1.8 12.2,7 3.2,12.2"></polygon>
+      </svg>
+    </button>
+  </div>
 
   <!-- Minimal iOS Glass Toast -->
   <div id="toast" class="ios-toast" role="status" aria-live="polite" hidden></div>

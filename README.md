@@ -10,7 +10,7 @@
 - **在线站点**：[https://floral-express.1569757091.workers.dev](https://floral-express.1569757091.workers.dev)
 - **纯 3×2 60fps 动效画布**：[https://floral-express.1569757091.workers.dev/motion-reel.html](https://floral-express.1569757091.workers.dev/motion-reel.html)
 - **Notion 数据库**：[HaizhuAI Journal · Floral Express DB](https://app.notion.com/p/4307683ea17881a89bc1f76e0ed422a3)
-- **1080p MP4 视频下载（v2.0.0 Release）**：[`haizhuai-liquid-glass-60fps.mp4`](https://github.com/HaizhuAI/floral-express-blog/releases/tag/v2.0.0)（60fps 无缝循环 UI 动效片） · [`haizhuai-hero-loop.mp4`](https://github.com/HaizhuAI/floral-express-blog/releases/tag/v2.0.0)（纯白高调光学液态玻璃背景循环片）
+- **1080p MP4 视频下载（v2.0.0 Release）**：[`haizhuai-immersive-bg.mp4`](https://github.com/HaizhuAI/floral-express-blog/releases/tag/v2.0.0)（全局沉浸式液态玻璃流体光波循环背景） · [`haizhuai-liquid-glass-60fps.mp4`](https://github.com/HaizhuAI/floral-express-blog/releases/tag/v2.0.0)（60fps 无缝循环 UI 动效片） · [`haizhuai-hero-loop.mp4`](https://github.com/HaizhuAI/floral-express-blog/releases/tag/v2.0.0)（纯白高调光学晶体背景循环片）
 - **设计方法论致谢**：参考不叫韦恩 **[@VaneAILab](https://x.com/VaneAILab/status/2130228591401251178)**《怎么让 Gemini 4 Neon 做出苹果风的 UI 动效》五步量化工作流（给参考 → 写成数字 → 说不要什么 → 先看截图 → 短反馈迭代），以及 [dinggao.design](https://dinggao.design/) / [dinggao-ui](https://github.com/VaneAi888/dinggao-ui)。
 
 ---
@@ -25,9 +25,9 @@
 
 ## 首屏视觉与桌面端界面截图
 
-### 1. 纯白高调视频首屏 · 实时折射 `HaizhuAI` 钴蓝主字标
+### 1. 全局沉浸式液态玻璃流动背景 · 实时折射 `HaizhuAI` 钴蓝主字标
 
-背景自动循环 `veo-3.1-fast` 生成并去暗角调色的 `haizhuai-hero-loop.mp4`（9.21s 无缝淡入循环）；巨幅 `#0C35C0` 字标上方悬浮 **6 块真实可交互的 iOS 26 液态玻璃控件**（全局 Web Audio 轻触音效开关、分段切换器、放大透镜滑块、`✓ Synced` 确认胶囊、`Get Started` 异频蓝胶囊、可捏出 `×` 的搜索框），全部实时触发 `backdrop-filter` 折射与鼠标视差。
+全站采用 `position: fixed` 全局沉浸式循环视频背景（默认播放 `veo-3.1-fast` 生成并 16:9 精裁的 `haizhuai-immersive-bg.mp4` 蓝青液态玻璃光波，右下角可一键切换 `Liquid Waves` / `Crystal Optics` 及播放暂停），叠加鼠标响应焦散光影与滚动深度渐变。巨幅 `#0C35C0` 字标上方悬浮 **6 块真实可交互的 iOS 26 液态玻璃控件**，下方 Today、文章库、MCP 设置页与文章阅读器均以半透明 iOS 26 液态玻璃窗口悬浮于流动光影之上，实时触发 `backdrop-filter` 折射。
 
 ![HaizhuAI Hero Desktop](./docs/screenshots/01-hero-desktop.png)
 

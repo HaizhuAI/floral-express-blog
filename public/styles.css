@@ -79,7 +79,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--white);
+  background-color: #eaf3ff;
   color: var(--ink);
   font-size: var(--text-body);
   line-height: 1.65;
@@ -172,15 +172,15 @@ button, input, textarea {
   height: var(--ctrl-lg);
   padding: 0 8px 0 12px;
   border-radius: var(--r-pill);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(250, 250, 253, 0.7) 100%);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 251, 255, 0.56) 100%);
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
   border: 1px solid rgba(255, 255, 255, 0.86);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 1px rgba(15, 23, 42, 0.05),
-    0 10px 30px rgba(15, 23, 42, 0.075),
-    0 1px 3px rgba(15, 23, 42, 0.04);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(12, 35, 84, 0.06),
+    0 12px 34px rgba(12, 35, 84, 0.10),
+    0 2px 6px rgba(12, 35, 84, 0.05);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -757,46 +757,77 @@ button, input, textarea {
 }
 
 /* ============================================================
-   OPENING HERO STAGE (Pure-Light Studio Video + Cobalt Wordmark
-   Refracted Through 6 Live Floating iOS 26 Liquid Glass Tiles)
+   GLOBAL FIXED IMMERSIVE APPLE LIQUID GLASS VIDEO BACKDROP
    ============================================================ */
-.hero-stage {
-  position: relative;
-  min-height: min(94dvh, 860px);
-  padding: 96px var(--gutter) 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, #f6f6f9 0%, #ffffff 100%);
-  overflow: hidden;
-}
-
-.hero-video-layer {
-  position: absolute;
+.immersive-backdrop {
+  position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 70% at 22% 24%, rgba(90, 200, 250, 0.42) 0%, transparent 62%),
+    radial-gradient(ellipse 80% 70% at 82% 72%, rgba(50, 145, 255, 0.34) 0%, transparent 65%),
+    linear-gradient(155deg, #e8f2ff 0%, #f5f9ff 46%, #ddecff 100%);
 }
 
-.hero-video {
+.immersive-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 700ms var(--ease);
+  transform: scale(var(--bg-scale, 1.02));
+  filter: saturate(1.06) brightness(1.02);
+  transition: opacity 650ms var(--ease);
+  will-change: transform, opacity;
 }
 
-.hero-video.is-ready {
-  opacity: 0.42;
+.immersive-video.is-ready {
+  opacity: 1;
 }
 
-/* Keep the hero decisively pure bright Apple light */
-.hero-wash {
+.immersive-video.is-switching {
+  opacity: 0.15;
+}
+
+.ambient-caustics {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 80% 65% at 50% 48%, rgba(248, 248, 251, 0.56) 0%, rgba(255, 255, 255, 0.88) 78%),
-    linear-gradient(180deg, rgba(246, 246, 249, 0.42) 0%, rgba(255, 255, 255, 0) 40%, #ffffff 100%);
+  width: 100%;
+  height: 100%;
+  opacity: 0.38;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.immersive-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(244, 248, 255, 0.18) 0%, rgba(246, 250, 255, 0.32) 100%);
+  opacity: var(--bg-veil, 0);
+  transition: opacity 280ms var(--ease);
+}
+
+#home-view,
+#article-view,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   OPENING HERO STAGE (Full-Bleed Immersive Video + Refracting
+   Cobalt/Crystal Wordmark & 6 Live Floating Liquid Glass Tiles)
+   ============================================================ */
+.hero-stage {
+  position: relative;
+  min-height: 100dvh;
+  padding: 96px var(--gutter) 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: hidden;
 }
 
 .hero-inner {
@@ -826,27 +857,28 @@ button, input, textarea {
   line-height: 0.9;
   letter-spacing: -0.052em;
   color: var(--blue-deep);
+  text-shadow: 0 12px 42px rgba(255, 255, 255, 0.45);
   user-select: none;
   white-space: nowrap;
   position: relative;
   z-index: 1;
 }
 
-/* Floating translucent Liquid Glass cards that genuinely blur & refract cobalt HaizhuAI behind them */
+/* Floating translucent Liquid Glass cards that genuinely blur & refract both video waves and HaizhuAI */
 .float-glass {
   position: absolute;
   z-index: 3;
   padding: 16px 20px;
   border-radius: 26px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.52) 0%, rgba(244, 247, 255, 0.34) 100%);
-  backdrop-filter: blur(18px) saturate(195%);
-  -webkit-backdrop-filter: blur(18px) saturate(195%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.48) 0%, rgba(242, 247, 255, 0.28) 100%);
+  backdrop-filter: blur(22px) saturate(210%);
+  -webkit-backdrop-filter: blur(22px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
   box-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92),
-    inset 0 -2px 4px rgba(12, 53, 192, 0.08),
-    0 20px 44px rgba(15, 23, 42, 0.1),
-    0 4px 12px rgba(12, 53, 192, 0.06);
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+    inset 0 -2px 4px rgba(12, 53, 192, 0.1),
+    0 22px 48px rgba(12, 35, 84, 0.14),
+    0 4px 14px rgba(12, 53, 192, 0.08);
   will-change: transform;
   transition: box-shadow 260ms var(--ease);
 }
@@ -855,8 +887,8 @@ button, input, textarea {
   z-index: 6;
   box-shadow:
     inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
-    0 26px 56px rgba(15, 23, 42, 0.14),
-    0 6px 16px rgba(12, 53, 192, 0.08);
+    0 28px 60px rgba(12, 35, 84, 0.18),
+    0 6px 18px rgba(12, 53, 192, 0.1);
 }
 
 .fg-switch {
@@ -908,9 +940,16 @@ button, input, textarea {
 
 .hero-copy {
   margin: 18px auto 0;
-  max-width: 56ch;
+  max-width: 58ch;
+  padding: 12px 22px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 251, 255, 0.58) 100%);
+  backdrop-filter: blur(22px) saturate(195%);
+  -webkit-backdrop-filter: blur(22px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 30px rgba(12, 35, 84, 0.08);
   font-size: var(--text-body);
-  color: var(--ink-muted);
+  color: var(--ink);
   line-height: 1.65;
 }
 
@@ -918,44 +957,85 @@ button, input, textarea {
   margin-top: 22px;
 }
 
-.video-mute-btn {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 22px;
-  z-index: 5;
-  width: var(--ctrl-sm);
+/* Floating Global Immersive Backdrop Controls (32px height, >=8px gap) */
+.backdrop-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.backdrop-pill,
+.backdrop-icon-btn {
   height: var(--ctrl-sm);
   border-radius: var(--r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(12px);
-  color: var(--ink-muted);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(246, 250, 255, 0.62) 100%);
+  backdrop-filter: blur(20px) saturate(195%);
+  -webkit-backdrop-filter: blur(20px) saturate(195%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 24px rgba(12, 35, 84, 0.12);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease);
 }
 
-.video-mute-btn:hover {
+.backdrop-pill {
+  padding: 0 14px;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.backdrop-icon-btn {
+  width: var(--ctrl-sm);
+  padding: 0;
+  color: var(--ink-muted);
+}
+
+.backdrop-pill:hover,
+.backdrop-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
-  background: var(--white);
 }
 
 /* ============================================================
-   ALTERNATING PURE #FFFFFF / #EFEFF4 SECTION BANDS
+   FLOATING TRANSLUCENT iOS 26 LIQUID GLASS SECTION STAGES
    ============================================================ */
 .band {
-  padding-block: clamp(4.25rem, 7.5vw, 6.5rem);
+  padding-block: clamp(1.75rem, 3.4vw, 2.75rem);
+  padding-inline: clamp(12px, 3vw, 32px);
+  background: transparent;
+  scroll-margin-top: 24px;
 }
 
-.band-white {
-  background-color: var(--white);
+.glass-stage {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: clamp(2.15rem, 4.4vw, 3.4rem) clamp(1.35rem, 3.4vw, 2.75rem);
+  border-radius: 34px;
+  backdrop-filter: blur(30px) saturate(195%);
+  -webkit-backdrop-filter: blur(30px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    0 24px 64px rgba(12, 35, 84, 0.10),
+    0 4px 16px rgba(12, 35, 84, 0.05);
 }
 
-.band-gray {
-  background-color: var(--gray);
+.band-white .glass-stage {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(250, 252, 255, 0.68) 100%);
+}
+
+.band-gray .glass-stage {
+  background: linear-gradient(160deg, rgba(239, 241, 248, 0.76) 0%, rgba(235, 239, 248, 0.66) 100%);
 }
 
 .band h2 {
@@ -1029,7 +1109,9 @@ button, input, textarea {
 
 .today-hero-card {
   border-radius: var(--r-sheet);
-  background-color: var(--soft);
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 24px rgba(12, 35, 84, 0.06);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1107,7 +1189,9 @@ button, input, textarea {
 .today-side-card {
   flex: 1;
   border-radius: var(--r-sheet);
-  background-color: var(--gray);
+  background-color: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 20px rgba(12, 35, 84, 0.05);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1157,7 +1241,9 @@ button, input, textarea {
   margin-top: 24px;
   padding: 16px 22px;
   border-radius: var(--r-sheet);
-  background-color: var(--gray);
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   display: flex;
   align-items: center;
   gap: 20px;
@@ -1779,10 +1865,15 @@ button, input, textarea {
    ARTICLE READER VIEW + FLOATING LIQUID GLASS DOCK
    ============================================================ */
 .article-view {
-  padding-top: 104px;
+  padding-top: 94px;
   padding-bottom: 120px;
-  background-color: var(--white);
-  min-height: 85vh;
+  padding-inline: var(--gutter);
+  background: transparent;
+  min-height: 92vh;
+}
+
+.reader-stage {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 252, 255, 0.82) 100%);
 }
 
 .reader-head {
@@ -2189,7 +2280,11 @@ button, input, textarea {
 
 /* Footer */
 .site-footer {
-  background-color: var(--gray);
+  margin-top: 28px;
+  background: linear-gradient(180deg, rgba(246, 249, 255, 0.72) 0%, rgba(239, 243, 252, 0.82) 100%);
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  border-top: 1px solid rgba(255, 255, 255, 0.84);
   padding: 36px 0;
   font-size: var(--text-sm);
   color: var(--ink-muted);
@@ -2488,14 +2583,23 @@ dialog::backdrop {
   .dock-sep:nth-of-type(2) {
     display: none;
   }
-  .video-mute-btn {
+  .glass-stage {
+    border-radius: 26px;
+    padding: 28px 18px;
+  }
+  .backdrop-dock {
+    right: 12px;
     bottom: 12px;
+  }
+  body.in-reader .backdrop-dock {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-video { display: none; }
+  .immersive-video,
+  .ambient-caustics { display: none; }
   .float-glass,
   .glass-pill,
   .switch-orb,
